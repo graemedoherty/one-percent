@@ -1,0 +1,139 @@
+[
+  {
+    "id": "q65-01",
+    "tier": 65,
+    "text": "How many months of the year have 28 days?",
+    "explanation": "Every month has at least 28 days, so the answer is all 12.",
+    "input": "number",
+    "answers": [
+      "12"
+    ]
+  },
+  {
+    "id": "q65-02",
+    "tier": 65,
+    "text": "A farmer has 17 sheep. All but 9 run away. How many sheep does the farmer have left?",
+    "explanation": "'All but 9' means 9 stayed behind, so 9 are left.",
+    "input": "number",
+    "answers": [
+      "9"
+    ]
+  },
+  {
+    "id": "q65-03",
+    "tier": 65,
+    "text": "Which of these numbers is the odd one out? 16, 25, 36, 48",
+    "explanation": "16, 25 and 36 are all square numbers (4x4, 5x5, 6x6). 48 is not.",
+    "input": "number",
+    "answers": [
+      "48"
+    ]
+  },
+  {
+    "id": "q65-04",
+    "tier": 65,
+    "text": "How many times can you subtract 5 from 25?",
+    "explanation": "Only once. After that you would be subtracting 5 from 20, not from 25.",
+    "input": "text",
+    "answers": [
+      "once",
+      "1",
+      "one",
+      "1 time",
+      "one time",
+      "1 times"
+    ]
+  },
+  {
+    "id": "q65-05",
+    "tier": 65,
+    "text": "What number comes next? 1, 1, 2, 3, 5, 8, ...",
+    "explanation": "Each number is the sum of the two before it (the Fibonacci sequence): 5 + 8 = 13.",
+    "input": "number",
+    "answers": [
+      "13"
+    ]
+  },
+  {
+    "id": "q65-06",
+    "tier": 65,
+    "text": "You walk into a dark room carrying a single match. In the room there is a candle, an oil lamp and a fireplace. What do you light first?",
+    "explanation": "You have to light the match before you can light anything else.",
+    "input": "text",
+    "answers": [
+      "match",
+      "the match",
+      "a match",
+      "my match"
+    ]
+  },
+  {
+    "id": "q50-01",
+    "tier": 50,
+    "text": "A bat and a ball cost €1.10 in total. The bat costs €1.00 more than the ball. How many cent does the ball cost?",
+    "explanation": "If the ball is 5c, the bat is €1.05 and together they cost €1.10. A 10c ball would make the total €1.20.",
+    "input": "number",
+    "answers": [
+      "5",
+      "0.05"
+    ]
+  },
+  {
+    "id": "q50-02",
+    "tier": 50,
+    "text": "How many of each kind of animal did Moses take on the ark?",
+    "explanation": "It was Noah who built the ark, not Moses.",
+    "input": "text",
+    "answers": [
+      "none",
+      "zero",
+      "0",
+      "nothing",
+      "nil",
+      "no animals"
+    ]
+  },
+  {
+    "id": "q50-03",
+    "tier": 50,
+    "text": "Which is greater: 2 to the power of 5, or 5 to the power of 2?",
+    "options": [
+      "2 to the power of 5",
+      "5 to the power of 2",
+      "They are equal"
+    ],
+    "answer": 0,
+    "explanation": "2 x 2 x 2 x 2 x 2 = 32, while 5 x 5 = 25."
+  },
+  {
+    "id": "q50-04",
+    "tier": 50,
+    "text": "What is the total when you add up every whole number from 1 to 10?",
+    "explanation": "Pair them up: 1+10, 2+9, 3+8, 4+7, 5+6 gives five pairs of 11, which is 55.",
+    "input": "number",
+    "answers": [
+      "55"
+    ]
+  },
+  {
+    "id": "q50-05",
+    "tier": 50,
+    "text": "Mary's father has five daughters: Nana, Nene, Nini and Nono. What is the name of the fifth daughter?",
+    "explanation": "The question says Mary's father, so Mary is the fifth daughter.",
+    "input": "text",
+    "answers": [
+      "mary"
+    ]
+  },
+  {
+    "id": "q50-06",
+    "tier": 50,
+    "text": "A doctor gives you three pills and tells you to take one every half hour. How many minutes until all three are gone?",
+    "explanation": "You take the first pill straight away, the second at 30 minutes and the third at 60 minutes.",
+    "input": "number",
+    "answers": [
+      "60",
+      "1"
+    ]
+  }
+]

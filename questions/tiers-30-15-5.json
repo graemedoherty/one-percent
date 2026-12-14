@@ -1,0 +1,186 @@
+[
+  {
+    "id": "q30-01",
+    "tier": 30,
+    "text": "A clock takes 5 seconds to strike 6 o'clock. How many seconds does it take to strike 12 o'clock?",
+    "explanation": "Six strikes have 5 gaps, so each gap is 1 second. Twelve strikes have 11 gaps, so 11 seconds.",
+    "input": "number",
+    "answers": [
+      "11"
+    ]
+  },
+  {
+    "id": "q30-02",
+    "tier": 30,
+    "text": "How many times does the digit 9 appear when you write out every number from 1 to 100?",
+    "explanation": "9 appears in the units place 10 times (9, 19, ... 99) and in the tens place 10 times (90 to 99). 99 counts twice, so 20.",
+    "input": "number",
+    "answers": [
+      "20"
+    ]
+  },
+  {
+    "id": "q30-03",
+    "tier": 30,
+    "text": "A patch of lily pads doubles in size every day. It takes 48 days to cover the whole pond. On which day was the pond half covered? (Type the day number.)",
+    "explanation": "If it doubles each day and is full on day 48, it was half full the day before: day 47.",
+    "input": "number",
+    "answers": [
+      "47"
+    ]
+  },
+  {
+    "id": "q30-04",
+    "tier": 30,
+    "text": "5 machines take 5 minutes to make 5 widgets. How many minutes would 100 machines take to make 100 widgets?",
+    "explanation": "Each machine makes one widget in 5 minutes. 100 machines each make one, so it still takes 5 minutes.",
+    "input": "number",
+    "answers": [
+      "5"
+    ]
+  },
+  {
+    "id": "q30-05",
+    "tier": 30,
+    "text": "How many months of the year have at least 30 days?",
+    "explanation": "Only February has fewer than 30 days, so 11 months have 30 or more.",
+    "input": "number",
+    "answers": [
+      "11"
+    ]
+  },
+  {
+    "id": "q30-06",
+    "tier": 30,
+    "text": "What is the smallest number that can be divided exactly by each of 1, 2, 3, 4, 5 and 6?",
+    "explanation": "It needs 4 (2 x 2), 3 and 5, so 4 x 3 x 5 = 60. 30 fails because it can't be divided by 4.",
+    "input": "number",
+    "answers": [
+      "60"
+    ]
+  },
+  {
+    "id": "q15-01",
+    "tier": 15,
+    "text": "How many squares of any size are on a standard 8 by 8 chessboard?",
+    "explanation": "Count squares of each size: 64 + 49 + 36 + 25 + 16 + 9 + 4 + 1 = 204.",
+    "input": "number",
+    "answers": [
+      "204"
+    ]
+  },
+  {
+    "id": "q15-02",
+    "tier": 15,
+    "text": "I am an odd number. Take away one letter and I become even. What number am I?",
+    "explanation": "Take the letter S away from 'seven' and you are left with 'even'.",
+    "input": "text",
+    "answers": [
+      "seven",
+      "7"
+    ]
+  },
+  {
+    "id": "q15-03",
+    "tier": 15,
+    "text": "How many prime numbers are there between 1 and 30?",
+    "explanation": "2, 3, 5, 7, 11, 13, 17, 19, 23 and 29. That is 10.",
+    "input": "number",
+    "answers": [
+      "10"
+    ]
+  },
+  {
+    "id": "q15-04",
+    "tier": 15,
+    "text": "How many times in a full 24 hour day do the hour hand and the minute hand of a clock overlap?",
+    "explanation": "They overlap 11 times every 12 hours (the 12th overlap is the start of the next cycle), so 22 times a day.",
+    "input": "number",
+    "answers": [
+      "22"
+    ]
+  },
+  {
+    "id": "q15-05",
+    "tier": 15,
+    "text": "In a room of 23 random people, roughly what is the chance that at least two of them share a birthday?",
+    "options": [
+      "About 6%",
+      "About 25%",
+      "About 50%",
+      "About 90%"
+    ],
+    "answer": 2,
+    "explanation": "This is the birthday paradox. With 23 people there are 253 possible pairs, which pushes the chance to just over 50%."
+  },
+  {
+    "id": "q15-06",
+    "tier": 15,
+    "text": "What do the interior angles of a pentagon add up to, in degrees?",
+    "explanation": "A pentagon splits into 3 triangles, and 3 x 180 = 540 degrees.",
+    "input": "number",
+    "answers": [
+      "540"
+    ]
+  },
+  {
+    "id": "q05-01",
+    "tier": 5,
+    "text": "How many different ways can the letters of the word BOOK be arranged?",
+    "explanation": "4 letters give 24 arrangements, but the two Os are identical, so divide by 2: 12.",
+    "input": "number",
+    "answers": [
+      "12"
+    ]
+  },
+  {
+    "id": "q05-02",
+    "tier": 5,
+    "text": "What is the last digit of 7 multiplied by itself 100 times (7 to the power of 100)?",
+    "explanation": "The last digits of the powers of 7 repeat in a cycle of four: 7, 9, 3, 1. 100 is a multiple of 4, so the last digit is 1.",
+    "input": "number",
+    "answers": [
+      "1"
+    ]
+  },
+  {
+    "id": "q05-03",
+    "tier": 5,
+    "text": "A snail at the bottom of a 10 metre well climbs 3 metres each day and slips back 2 metres each night. On which day does it reach the top? (Type the day number.)",
+    "explanation": "It gains 1 metre a day overall, so it is at 7 metres after the night of day 7. On day 8 it climbs 3 more and is out before it can slip back.",
+    "input": "number",
+    "answers": [
+      "8"
+    ]
+  },
+  {
+    "id": "q05-04",
+    "tier": 5,
+    "text": "20 factorial (20 x 19 x 18 x ... x 2 x 1) ends in how many zeros?",
+    "explanation": "Each trailing zero needs a factor of 5 (paired with a 2). The multiples of 5 up to 20 are 5, 10, 15 and 20, giving 4 zeros.",
+    "input": "number",
+    "answers": [
+      "4"
+    ]
+  },
+  {
+    "id": "q05-05",
+    "tier": 5,
+    "text": "How many diagonals does a ten-sided shape (a decagon) have?",
+    "explanation": "Each of the 10 corners connects to 7 non-neighbours, and each diagonal is counted twice: 10 x 7 / 2 = 35.",
+    "input": "number",
+    "answers": [
+      "35"
+    ]
+  },
+  {
+    "id": "q05-06",
+    "tier": 5,
+    "text": "How many two-digit numbers have digits that add up to 9?",
+    "explanation": "18, 27, 36, 45, 54, 63, 72, 81 and 90. That is 9 numbers.",
+    "input": "number",
+    "answers": [
+      "9"
+    ]
+  }
+]

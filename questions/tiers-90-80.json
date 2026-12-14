@@ -1,0 +1,137 @@
+[
+  {
+    "id": "q90-01",
+    "tier": 90,
+    "text": "Three cats and two birds are sitting on a wall. How many legs are there altogether?",
+    "input": "number",
+    "answers": [
+      "16"
+    ],
+    "explanation": "Cats have 4 legs and birds have 2: 12 + 4 = 16."
+  },
+  {
+    "id": "q90-02",
+    "tier": 90,
+    "text": "How many letters are in the word ALPHABET?",
+    "input": "number",
+    "answers": [
+      "8"
+    ],
+    "explanation": "A-L-P-H-A-B-E-T is 8 letters."
+  },
+  {
+    "id": "q90-03",
+    "tier": 90,
+    "text": "What is the smallest number you can make using the digits 3, 0 and 7 once each? (A number can't start with 0.)",
+    "input": "number",
+    "answers": [
+      "307"
+    ],
+    "explanation": "0 can't go first, so 3 goes first: 307."
+  },
+  {
+    "id": "q90-04",
+    "tier": 90,
+    "text": "How many times does the letter E appear in the words ELEVEN EGGS?",
+    "input": "number",
+    "answers": [
+      "4"
+    ],
+    "explanation": "ELEVEN has three Es and EGGS has one."
+  },
+  {
+    "id": "q90-05",
+    "tier": 90,
+    "text": "Which letter comes next? A, C, E, G, ...",
+    "input": "text",
+    "answers": [
+      "I"
+    ],
+    "explanation": "Every second letter: A, C, E, G, I."
+  },
+  {
+    "id": "q90-06",
+    "tier": 90,
+    "text": "Which is heavier: a kilogram of feathers or a kilogram of steel?",
+    "options": [
+      "Feathers",
+      "Steel",
+      "They weigh the same"
+    ],
+    "answer": 2,
+    "explanation": "A kilogram is a kilogram."
+  },
+  {
+    "id": "q80-01",
+    "tier": 80,
+    "text": "You are in a race and you overtake the person in second place. What position are you in now?",
+    "input": "text",
+    "answers": [
+      "second",
+      "2nd",
+      "2",
+      "2nd place"
+    ],
+    "explanation": "You took second place from them. You are still behind the leader."
+  },
+  {
+    "id": "q80-02",
+    "tier": 80,
+    "text": "Which English word becomes shorter when you add two letters to it?",
+    "input": "text",
+    "answers": [
+      "short"
+    ],
+    "explanation": "SHORT + ER = SHORTER."
+  },
+  {
+    "id": "q80-03",
+    "tier": 80,
+    "text": "How many words are in this question?",
+    "input": "number",
+    "answers": [
+      "7"
+    ],
+    "explanation": "How, many, words, are, in, this, question."
+  },
+  {
+    "id": "q80-04",
+    "tier": 80,
+    "text": "Spell the word LISTEN backwards.",
+    "input": "text",
+    "answers": [
+      "netsil"
+    ],
+    "explanation": "LISTEN reversed is NETSIL."
+  },
+  {
+    "id": "q80-05",
+    "tier": 80,
+    "text": "What do you get when you add up all the digits in the year 2026?",
+    "input": "number",
+    "answers": [
+      "10"
+    ],
+    "explanation": "2 + 0 + 2 + 6 = 10."
+  },
+  {
+    "id": "q80-06",
+    "tier": 80,
+    "text": "What is the result of multiplying together every digit from 0 to 9?",
+    "input": "number",
+    "answers": [
+      "0"
+    ],
+    "explanation": "Anything multiplied by 0 is 0."
+  },
+  {
+    "id": "q80-07",
+    "tier": 80,
+    "text": "How many times does the letter L appear in HELLO WORLD?",
+    "input": "number",
+    "answers": [
+      "3"
+    ],
+    "explanation": "HELLO has two Ls and WORLD has one."
+  }
+]

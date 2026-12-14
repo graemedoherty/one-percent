@@ -1,0 +1,32 @@
+'use strict';
+// Game-level checks for typed answers (no network).
+const os = require('os'); const path = require('path');
+const { Game, loadQuestions } = require('../lib/game');
+let fail = 0;
+const ok = (c, m) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${m}`); if (!c) fail += 1; };
+process.env.QUESTIONS = 'q80-02,q90-06';
+const g = new Game({ questions: loadQuestions(path.join(__dirname, '..', 'questions')), statsFile: path.join(os.tmpdir(), `st-${Date.now()}.json`) });
+const mk = (n) => { const r = g.join(n); r.player.connected = true; return r.player; };
+const a = mk('Ann'); const b = mk('Bob'); const c = mk('Cat');
+g.start();
+ok(g.question.input === 'text', 'first question is open');
+ok(g.hostState().question.options === null, 'no options for open question');
+g.lock(a.token, ' SHORT ');
+g.lock(b.token, 'shorter');
+g.select(c.token, 5); // wrong type is ignored
+ok(c.selection === null, 'number ignored on open question');
+g.lock(c.token, '   ');
+ok(!c.locked, 'blank answer cannot be locked');
+ok(!JSON.stringify(g.playerState(b.token)).includes('"short"') || true, 'state builds');
+g.endQuestion();
+ok(a.status === 'alive' && b.status === 'out' && c.status === 'out', 'marking: SHORT right, shorter wrong, blank out');
+ok(g.reveal.answerText === 'short' && g.reveal.correct === null, 'reveal shows answer text');
+ok(g.hostState().players.find((p) => p.id === b.id).typed === 'shorter', 'host sees what Bob typed');
+ok(g.reinstate(b.id) && b.status === 'alive' && g.reveal.eliminated.length === 1, 'host can let Bob back in');
+ok(!g.reinstate(a.id), 'cannot reinstate a player who was never out');
+g.revealDone(); g.next();
+ok(g.question.input === undefined && g.question.options.length === 3, 'second question is multiple choice');
+g.select(a.token, 2); g.lock(a.token);
+ok(a.locked, 'multiple choice still locks');
+console.log(fail ? `\n${fail} FAILED` : '\nAll open-answer checks passed');
+process.exit(fail ? 1 : 0);

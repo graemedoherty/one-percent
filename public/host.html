@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family 1% Quiz - Host</title>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/host.css">
+</head>
+<body>
+  <div class="tv">
+    <main id="app" class="main"></main>
+    <div id="stage" class="stage" aria-label="Players" hidden></div>
+  </div>
+  <div id="unlock" class="unlock" role="status">Click anywhere or press any key to turn the sound on</div>
+  <div class="hud">
+    <button id="music" type="button">Music on (N)</button>
+    <button id="mute" type="button">Effects on (M)</button>
+    <button id="fs" type="button">Full screen (F)</button>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/common.js"></script>
+  <script src="/audio.js"></script>
+  <script src="/host.js"></script>
+</body>
+</html>

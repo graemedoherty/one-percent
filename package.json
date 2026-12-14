@@ -1,0 +1,19 @@
+{
+  "name": "family-one-percent-club",
+  "version": "0.1.0",
+  "description": "A family-night, 1% Club-style quiz game. Host on a Mac, play on phones.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/simulate.js",
+    "make-questions": "node tools/make-visual-questions.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.7.5"
+  }
+}

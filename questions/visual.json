@@ -1,0 +1,303 @@
+[
+  {
+    "id": "v-grid-mouse",
+    "tier": 65,
+    "text": "Every word in this grid appears twice, except one. Which word appears only once?",
+    "image": "/qimg/v-grid-mouse.svg",
+    "explanation": "MOUSE is the only word with no twin. The others look very similar, so check them letter by letter.",
+    "input": "text",
+    "answers": [
+      "MOUSE"
+    ]
+  },
+  {
+    "id": "v-grid-stop",
+    "tier": 30,
+    "text": "Every word in this grid appears twice, except one. Which word appears only once?",
+    "image": "/qimg/v-grid-stop.svg",
+    "explanation": "All five words use the same four letters, but only STOP appears once.",
+    "input": "text",
+    "answers": [
+      "STOP"
+    ]
+  },
+  {
+    "id": "v-grid-numbers",
+    "tier": 15,
+    "text": "Every number in this grid has a twin, except one. Which number is on its own?",
+    "image": "/qimg/v-grid-numbers.svg",
+    "explanation": "Each pair is a number and its digits swapped, which makes them easy to mix up. 32 appears once, and its swap, 23, appears twice.",
+    "input": "number",
+    "answers": [
+      "32"
+    ]
+  },
+  {
+    "id": "v-holes-fish",
+    "tier": 30,
+    "text": "Sam's shopping list has a secret fifth item. Lay the sheet with holes over the list and read the letters in the holes from top to bottom. What is the secret item?",
+    "image": "/qimg/v-holes-fish.svg",
+    "explanation": "The holes land on F in FLOUR, I in PICKLES, S in PEAS and H in CHEESE: FISH.",
+    "input": "text",
+    "answers": [
+      "FISH"
+    ]
+  },
+  {
+    "id": "v-holes-mango",
+    "tier": 15,
+    "text": "Here is another shopping list with a hidden item. Lay the sheet with holes over the list and read the letters in the holes from top to bottom. What is the secret item?",
+    "image": "/qimg/v-holes-mango.svg",
+    "explanation": "The holes land on M in TOMATOES, A in BANANAS, N in ONIONS, G in EGGS and O in BROCCOLI: MANGO.",
+    "input": "text",
+    "answers": [
+      "MANGO"
+    ]
+  },
+  {
+    "id": "v-pal-pets",
+    "tier": 50,
+    "text": "This sentence reads the same forwards and backwards. What is the missing word? \"Step on no ***!\"",
+    "explanation": "Backwards, \"Step on no pets\" spells the same letters in the same order.",
+    "input": "text",
+    "answers": [
+      "pets"
+    ]
+  },
+  {
+    "id": "v-pal-eden",
+    "tier": 30,
+    "text": "Read this carefully. What is the missing word? \"Madam, in *** I'm Adam\"",
+    "explanation": "The whole sentence is a palindrome: MADAMINEDENIMADAM reads the same in both directions, so the middle word is EDEN.",
+    "input": "text",
+    "answers": [
+      "Eden"
+    ]
+  },
+  {
+    "id": "v-pal-cave",
+    "tier": 15,
+    "text": "Read this carefully. What is the missing word? \"Eva, can I see bees in a ***?\"",
+    "explanation": "The sentence is a palindrome: EVACANISEEBEESINACAVE reads the same backwards. Only \"cave\" keeps that true.",
+    "input": "text",
+    "answers": [
+      "cave"
+    ]
+  },
+  {
+    "id": "v-seq-months",
+    "tier": 65,
+    "text": "What is the next letter in this sequence?",
+    "image": "/qimg/v-seq-months.svg",
+    "explanation": "These are the first letters of the months in order. After November comes December: D.",
+    "input": "text",
+    "answers": [
+      "D"
+    ]
+  },
+  {
+    "id": "v-seq-numbers",
+    "tier": 30,
+    "text": "What is the next letter in this sequence?",
+    "image": "/qimg/v-seq-numbers.svg",
+    "explanation": "These are the first letters of the numbers counting up: One, Two, Three... After Nine comes Ten: T.",
+    "input": "text",
+    "answers": [
+      "T"
+    ]
+  },
+  {
+    "id": "v-emoji-eye",
+    "tier": 30,
+    "text": "Three of these have something in common. Which one doesn't?",
+    "options": [
+      "Needle",
+      "Potato",
+      "Hurricane",
+      "Onion"
+    ],
+    "optionEmoji": [
+      "🪡",
+      "🥔",
+      "🌀",
+      "🧅"
+    ],
+    "answer": 3,
+    "explanation": "A needle, a potato and a hurricane all have an eye. An onion does not."
+  },
+  {
+    "id": "v-emoji-neck",
+    "tier": 50,
+    "text": "Three of these have something in common. Which one doesn't?",
+    "options": [
+      "Bottle",
+      "Guitar",
+      "Giraffe",
+      "Chair"
+    ],
+    "optionEmoji": [
+      "🍾",
+      "🎸",
+      "🦒",
+      "🪑"
+    ],
+    "answer": 3,
+    "explanation": "A bottle, a guitar and a giraffe all have a neck. A chair has legs, arms and a back, but no neck."
+  },
+  {
+    "id": "v-rot-quarter",
+    "tier": 50,
+    "text": "What comes next in this sequence?",
+    "image": "/qimg/v-rot-quarter.svg",
+    "options": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "optionImages": [
+      "/qimg/v-rot-quarter-opt0.svg",
+      "/qimg/v-rot-quarter-opt1.svg",
+      "/qimg/v-rot-quarter-opt2.svg",
+      "/qimg/v-rot-quarter-opt3.svg"
+    ],
+    "answer": 3,
+    "explanation": "Each picture is the one before turned a quarter turn clockwise. The next is another quarter turn. Beware of the mirror image: it is flipped, not turned."
+  },
+  {
+    "id": "v-rot-growing",
+    "tier": 15,
+    "text": "What comes next in this sequence?",
+    "image": "/qimg/v-rot-growing.svg",
+    "options": [
+      "",
+      "",
+      "",
+      ""
+    ],
+    "optionImages": [
+      "/qimg/v-rot-growing-opt0.svg",
+      "/qimg/v-rot-growing-opt1.svg",
+      "/qimg/v-rot-growing-opt2.svg",
+      "/qimg/v-rot-growing-opt3.svg"
+    ],
+    "answer": 1,
+    "explanation": "The turn gets bigger each time: 30 degrees, then 60, so the next turn is 90 degrees. That takes the shape from 90 to 180 degrees, which is upside down."
+  },
+  {
+    "id": "v-count-fan",
+    "tier": 30,
+    "text": "How many triangles of any size can you find in this picture?",
+    "image": "/qimg/v-count-fan.svg",
+    "explanation": "The base has 5 points. The top point plus any 2 of them makes a triangle, and there are 10 ways to pick 2 of 5 (4 + 3 + 2 + 1).",
+    "input": "number",
+    "answers": [
+      "10"
+    ]
+  },
+  {
+    "id": "v-count-fan-big",
+    "tier": 15,
+    "text": "How many triangles of any size can you find in this picture?",
+    "image": "/qimg/v-count-fan-big.svg",
+    "explanation": "The base has 6 points. The top point plus any 2 of them makes a triangle: 5 + 4 + 3 + 2 + 1 = 15.",
+    "input": "number",
+    "answers": [
+      "15"
+    ]
+  },
+  {
+    "id": "v-count-squares-3",
+    "tier": 15,
+    "text": "How many squares of any size are in this grid?",
+    "image": "/qimg/v-count-squares-3.svg",
+    "explanation": "There are 9 small squares, 4 squares that are 2 by 2, and 1 big square: 9 + 4 + 1 = 14.",
+    "input": "number",
+    "answers": [
+      "14"
+    ]
+  },
+  {
+    "id": "v-count-squares-4",
+    "tier": 5,
+    "text": "How many squares of any size are in this grid?",
+    "image": "/qimg/v-count-squares-4.svg",
+    "explanation": "Count each size: 16 small, 9 that are 2 by 2, 4 that are 3 by 3 and 1 big square: 16 + 9 + 4 + 1 = 30.",
+    "input": "number",
+    "answers": [
+      "30"
+    ]
+  },
+  {
+    "id": "v-loops",
+    "tier": 30,
+    "text": "A closed loop is a completely enclosed space, like the inside of a zero. How many closed loops are there in these digits altogether?",
+    "image": "/qimg/v-loops.svg",
+    "explanation": "The 8 has two loops. The 0, 6 and 9 have one each. The 3 and 5 have none. 2 + 1 + 1 + 1 = 5.",
+    "input": "number",
+    "answers": [
+      "5"
+    ]
+  },
+  {
+    "id": "v-clocks",
+    "tier": 15,
+    "text": "Which of these digital clocks has the fewest lit segments?",
+    "image": "/qimg/v-clocks.svg",
+    "options": [
+      "Clock A",
+      "Clock B",
+      "Clock C",
+      "Clock D"
+    ],
+    "answer": 1,
+    "explanation": "Count the lit bars: A has 10, B has 9, C has 11 and D has 13. A 1 uses 2 bars, a 7 uses 3 and a 4 uses 4, so B wins with 9."
+  },
+  {
+    "id": "v-overlay",
+    "tier": 15,
+    "text": "Stack these two see-through cards on top of each other. Dark squares show through. Which letter appears?",
+    "image": "/qimg/v-overlay.svg",
+    "explanation": "Put the dark squares from both cards together and they spell F: a full top bar, a left edge, and a short middle bar.",
+    "input": "text",
+    "answers": [
+      "F"
+    ]
+  },
+  {
+    "id": "v-hidden",
+    "tier": 50,
+    "text": "Which of these words can NOT be found hiding, letters side by side in order, inside the word STRAWBERRY?",
+    "options": [
+      "TRAY",
+      "RAW",
+      "BERRY",
+      "STRAW"
+    ],
+    "answer": 0,
+    "explanation": "STRAW, RAW and BERRY all sit together inside STRAWBERRY. TRAY would need the letters T, R, A, Y side by side, but they are spread out."
+  },
+  {
+    "id": "v-alphabet",
+    "tier": 30,
+    "text": "Which of these words has its letters in alphabetical order, reading from left to right?",
+    "options": [
+      "ALMOST",
+      "CLIMBS",
+      "BASKET",
+      "ALMOND"
+    ],
+    "answer": 0,
+    "explanation": "A, L, M, O, S, T are in alphabet order. ALMOND breaks the pattern because N comes before O."
+  },
+  {
+    "id": "v-words",
+    "tier": 15,
+    "text": "Sam has 7 red marbles and 5 blue marbles, and then loses 3 of them. How many words are in this whole question? (Count every word and number.)",
+    "explanation": "The marbles are a red herring: no sums needed. Just count the words and numbers in the question itself, which is 28.",
+    "input": "number",
+    "answers": [
+      "28"
+    ]
+  }
+]
