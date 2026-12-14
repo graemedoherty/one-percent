@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <pattern id="ht" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="7" cy="7" r="2.6" fill="#0b2b3a" opacity="0.35"/></pattern>
+    <pattern id="ht2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="4.5" cy="4.5" r="1.7" fill="#7a3b1c" opacity="0.45"/></pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff8a2a"/></linearGradient>
+    <clipPath id="face"><path id="facePath" d="M255 380 C255 250 330 190 410 190 C500 190 560 260 555 380 C555 500 500 620 405 640 C310 620 255 500 255 380 Z"/></clipPath>
+  </defs>
+  <style>
+    .o { stroke: #150d06; stroke-width: 7; stroke-linejoin: round; stroke-linecap: round; }
+    .t { font-family: Impact, 'Arial Black', 'Helvetica Neue', sans-serif; }
+  </style>
+  <!-- backdrop: burst + halftone -->
+  <rect width="800" height="1000" fill="#1c7c94"/>
+  <g opacity="0.55" fill="#27a0b6">
+    <path d="M400 460 L-100 -200 L120 -200Z"/><path d="M400 460 L300 -200 L520 -200Z"/><path d="M400 460 L700 -200 L900 -200Z"/>
+    <path d="M400 460 L900 150 L900 380Z"/><path d="M400 460 L900 600 L900 820Z"/><path d="M400 460 L-100 150 L-100 380Z"/><path d="M400 460 L-100 600 L-100 820Z"/>
+  </g>
+  <rect width="800" height="1000" fill="url(#ht)"/>
+  <!-- stage lights -->
+  <g fill="#ffe27a" stroke="#150d06" stroke-width="5">
+    <circle cx="90" cy="110" r="26"/><circle cx="710" cy="110" r="26"/><circle cx="90" cy="250" r="18"/><circle cx="710" cy="250" r="18"/>
+  </g>
+
+  <!-- body -->
+  <path class="o" fill="#1b2748" d="M40 1000 C40 800 170 720 320 700 L480 700 C630 720 760 800 760 1000Z"/>
+  <path fill="#26375f" d="M60 1000 C62 830 170 745 322 715 L300 1000Z"/>
+  <path class="o" fill="#e3a27a" d="M335 600 L335 715 Q405 770 465 715 L465 600Z"/>
+  <path fill="#b8764e" d="M335 640 Q405 700 465 640 L465 600 L335 600Z"/>
+  <!-- black shirt + open collar -->
+  <path class="o" fill="#0e0e12" d="M322 698 L400 905 L478 698 Q400 770 322 698Z"/>
+  <path class="o" fill="#0e0e12" d="M322 698 L352 668 L405 740Z"/><path class="o" fill="#0e0e12" d="M478 698 L448 668 L395 740Z"/>
+  <!-- lapels -->
+  <path class="o" fill="#2c3f6e" d="M322 698 L400 905 L330 1000 L215 1000 L255 790Z"/>
+  <path class="o" fill="#2c3f6e" d="M478 698 L400 905 L470 1000 L585 1000 L545 790Z"/>
+  <!-- mic on lapel -->
+  <circle cx="540" cy="840" r="12" fill="#0a0a0a" stroke="#150d06" stroke-width="4"/>
+  <path d="M540 852 Q520 900 470 940" fill="none" stroke="#0a0a0a" stroke-width="5"/>
+
+  <!-- ears -->
+  <ellipse class="o" cx="254" cy="410" rx="22" ry="40" fill="#e3a27a"/><ellipse class="o" cx="556" cy="410" rx="22" ry="40" fill="#e3a27a"/>
+  <!-- head -->
+  <path class="o" fill="#e8ab82" d="M255 380 C255 250 330 190 410 190 C500 190 560 260 555 380 C555 500 500 620 405 640 C310 620 255 500 255 380 Z"/>
+  <g clip-path="url(#face)">
+    <path fill="#c98258" d="M255 200 L330 200 C300 300 300 520 360 650 L255 650Z"/>
+    <rect x="255" y="200" width="150" height="460" fill="url(#ht2)" opacity="0.8"/>
+  </g>
+
+  <!-- beard (salt and pepper) -->
+  <path class="o" fill="#a19c95" d="M259 430 C262 560 330 668 405 676 C480 668 548 560 551 430 C530 474 500 492 468 500 C440 482 370 482 342 500 C310 492 280 474 259 430Z"/>
+  <g clip-path="url(#face)"></g>
+  <g fill="#4d463f" opacity="0.8">
+    <circle cx="300" cy="520" r="3"/><circle cx="320" cy="560" r="3"/><circle cx="345" cy="600" r="3"/><circle cx="370" cy="630" r="3"/><circle cx="410" cy="645" r="3"/>
+    <circle cx="450" cy="632" r="3"/><circle cx="480" cy="605" r="3"/><circle cx="505" cy="565" r="3"/><circle cx="520" cy="520" r="3"/><circle cx="330" cy="525" r="3"/><circle cx="395" cy="610" r="3"/><circle cx="440" cy="598" r="3"/>
+    <circle cx="360" cy="570" r="3"/><circle cx="470" cy="560" r="3"/><circle cx="288" cy="470" r="3"/><circle cx="532" cy="470" r="3"/>
+  </g>
+  <path d="M300 600 Q330 650 400 664" fill="none" stroke="#6d675f" stroke-width="5" opacity="0.7"/>
+  <!-- moustache + smirk -->
+  <path class="o" fill="#76706a" d="M338 506 C368 478 440 476 472 506 C452 530 360 530 338 506Z"/>
+  <path class="o" fill="#f3efe6" d="M358 546 Q410 570 466 536 Q430 586 392 580 Q368 572 358 546Z"/>
+  <path fill="#150d06" d="M358 546 Q410 570 466 536 Q440 548 410 552 Q380 552 358 546Z"/>
+
+  <!-- nose -->
+  <path class="o" fill="#dc9570" d="M410 410 C404 440 392 458 386 476 C398 490 426 490 440 476 C432 460 422 444 422 420Z"/>
+  <path d="M394 480 Q410 488 432 478" fill="none" stroke="#150d06" stroke-width="4"/>
+  <!-- eyes -->
+  <path class="o" fill="#fff" d="M318 392 Q350 360 386 388 Q352 410 318 392Z"/>
+  <path class="o" fill="#fff" d="M432 386 Q466 358 500 388 Q466 410 432 386Z"/>
+  <circle cx="356" cy="388" r="11" fill="#3a2a1a" stroke="#150d06" stroke-width="3"/><circle cx="470" cy="386" r="11" fill="#3a2a1a" stroke="#150d06" stroke-width="3"/>
+  <circle cx="352" cy="384" r="3.5" fill="#fff"/><circle cx="466" cy="382" r="3.5" fill="#fff"/>
+  <!-- brows: one raised, "are you sure?" -->
+  <path class="o" fill="#6a4c34" d="M306 358 Q348 318 392 348 Q350 340 306 358Z"/>
+  <path class="o" fill="#6a4c34" d="M428 356 Q468 340 510 362 Q470 352 428 356Z" stroke-width="6"/>
+  <!-- forehead lines + cheek lines -->
+  <path d="M330 292 Q410 270 490 294" fill="none" stroke="#a96a45" stroke-width="5"/>
+  <path d="M345 318 Q410 300 478 320" fill="none" stroke="#a96a45" stroke-width="4"/>
+  <path d="M300 440 Q320 470 330 494" fill="none" stroke="#a96a45" stroke-width="4"/>
+  <path d="M520 440 Q500 470 484 496" fill="none" stroke="#a96a45" stroke-width="4"/>
+
+  <!-- hair swept back, brown with grey -->
+  <path class="o" fill="#8a6a48" d="M244 376 C206 226 320 96 446 112 C566 126 606 236 564 376 C550 314 520 262 470 246 C410 230 330 248 294 300 C270 326 258 350 244 376Z"/>
+  <path fill="#bdb6aa" d="M290 200 C336 146 420 122 496 138 C430 150 362 178 318 230Z"/>
+  <path d="M300 300 C340 240 420 226 482 250" fill="none" stroke="#5a3f27" stroke-width="5"/>
+  <path d="M330 270 C380 232 440 230 500 262" fill="none" stroke="#5a3f27" stroke-width="4"/>
+
+  <!-- speech bubble -->
+  <g transform="translate(470 40)">
+    <path class="o" fill="#fff8e1" d="M20 0 H290 Q310 0 310 20 V110 Q310 130 290 130 H190 L150 185 L140 130 H20 Q0 130 0 110 V20 Q0 0 20 0Z"/>
+    <text class="t" x="155" y="58" text-anchor="middle" font-size="52" fill="#d8321c" stroke="#150d06" stroke-width="2">ARE YOU</text>
+    <text class="t" x="155" y="108" text-anchor="middle" font-size="52" fill="#d8321c" stroke="#150d06" stroke-width="2">SURE?</text>
+  </g>
+  <!-- border -->
+  <rect x="6" y="6" width="788" height="988" fill="none" stroke="#150d06" stroke-width="12"/>
+</svg>
