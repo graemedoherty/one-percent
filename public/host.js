@@ -244,6 +244,7 @@
     const html = view();
     if (html === lastKey) return;
     lastKey = html;
+    document.body.dataset.phase = state ? state.phase : 'lobby';
     $app.innerHTML = html;
     tick();
   }
