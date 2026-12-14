@@ -7,7 +7,8 @@
     "answers": [
       "16"
     ],
-    "explanation": "Cats have 4 legs and birds have 2: 12 + 4 = 16."
+    "explanation": "Cats have 4 legs and birds have 2: 12 + 4 = 16.",
+    "kind": "arith"
   },
   {
     "id": "q90-02",
@@ -17,7 +18,8 @@
     "answers": [
       "8"
     ],
-    "explanation": "A-L-P-H-A-B-E-T is 8 letters."
+    "explanation": "A-L-P-H-A-B-E-T is 8 letters.",
+    "kind": "letter-count"
   },
   {
     "id": "q90-03",
@@ -27,7 +29,8 @@
     "answers": [
       "307"
     ],
-    "explanation": "0 can't go first, so 3 goes first: 307."
+    "explanation": "0 can't go first, so 3 goes first: 307.",
+    "kind": "digit-build"
   },
   {
     "id": "q90-04",
@@ -37,7 +40,8 @@
     "answers": [
       "4"
     ],
-    "explanation": "ELEVEN has three Es and EGGS has one."
+    "explanation": "ELEVEN has three Es and EGGS has one.",
+    "kind": "letter-count"
   },
   {
     "id": "q90-05",
@@ -47,7 +51,8 @@
     "answers": [
       "I"
     ],
-    "explanation": "Every second letter: A, C, E, G, I."
+    "explanation": "Every second letter: A, C, E, G, I.",
+    "kind": "letter-seq"
   },
   {
     "id": "q90-06",
@@ -59,7 +64,8 @@
       "They weigh the same"
     ],
     "answer": 2,
-    "explanation": "A kilogram is a kilogram."
+    "explanation": "A kilogram is a kilogram.",
+    "kind": "trick"
   },
   {
     "id": "q80-01",
@@ -72,7 +78,8 @@
       "2",
       "2nd place"
     ],
-    "explanation": "You took second place from them. You are still behind the leader."
+    "explanation": "You took second place from them. You are still behind the leader.",
+    "kind": "trick"
   },
   {
     "id": "q80-02",
@@ -82,7 +89,8 @@
     "answers": [
       "short"
     ],
-    "explanation": "SHORT + ER = SHORTER."
+    "explanation": "SHORT + ER = SHORTER.",
+    "kind": "wordplay"
   },
   {
     "id": "q80-03",
@@ -92,7 +100,8 @@
     "answers": [
       "7"
     ],
-    "explanation": "How, many, words, are, in, this, question."
+    "explanation": "How, many, words, are, in, this, question.",
+    "kind": "word-count"
   },
   {
     "id": "q80-04",
@@ -102,7 +111,8 @@
     "answers": [
       "netsil"
     ],
-    "explanation": "LISTEN reversed is NETSIL."
+    "explanation": "LISTEN reversed is NETSIL.",
+    "kind": "spelling"
   },
   {
     "id": "q80-05",
@@ -112,7 +122,8 @@
     "answers": [
       "10"
     ],
-    "explanation": "2 + 0 + 2 + 6 = 10."
+    "explanation": "2 + 0 + 2 + 6 = 10.",
+    "kind": "digit-sum"
   },
   {
     "id": "q80-06",
@@ -122,7 +133,8 @@
     "answers": [
       "0"
     ],
-    "explanation": "Anything multiplied by 0 is 0."
+    "explanation": "Anything multiplied by 0 is 0.",
+    "kind": "digit-trick"
   },
   {
     "id": "q80-07",
@@ -132,6 +144,7 @@
     "answers": [
       "3"
     ],
-    "explanation": "HELLO has two Ls and WORLD has one."
+    "explanation": "HELLO has two Ls and WORLD has one.",
+    "kind": "letter-count"
   }
 ]

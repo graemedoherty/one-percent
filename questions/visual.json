@@ -5,6 +5,7 @@
     "text": "Every word in this grid appears twice, except one. Which word appears only once?",
     "image": "/qimg/v-grid-mouse.svg",
     "explanation": "MOUSE is the only word with no twin. The others look very similar, so check them letter by letter.",
+    "kind": "grid",
     "input": "text",
     "answers": [
       "MOUSE"
@@ -16,6 +17,7 @@
     "text": "Every word in this grid appears twice, except one. Which word appears only once?",
     "image": "/qimg/v-grid-stop.svg",
     "explanation": "All five words use the same four letters, but only STOP appears once.",
+    "kind": "grid",
     "input": "text",
     "answers": [
       "STOP"
@@ -27,6 +29,7 @@
     "text": "Every number in this grid has a twin, except one. Which number is on its own?",
     "image": "/qimg/v-grid-numbers.svg",
     "explanation": "Each pair is a number and its digits swapped, which makes them easy to mix up. 32 appears once, and its swap, 23, appears twice.",
+    "kind": "grid",
     "input": "number",
     "answers": [
       "32"
@@ -38,6 +41,7 @@
     "text": "Sam's shopping list has a secret fifth item. Lay the sheet with holes over the list and read the letters in the holes from top to bottom. What is the secret item?",
     "image": "/qimg/v-holes-fish.svg",
     "explanation": "The holes land on F in FLOUR, I in PICKLES, S in PEAS and H in CHEESE: FISH.",
+    "kind": "holes",
     "input": "text",
     "answers": [
       "FISH"
@@ -49,6 +53,7 @@
     "text": "Here is another shopping list with a hidden item. Lay the sheet with holes over the list and read the letters in the holes from top to bottom. What is the secret item?",
     "image": "/qimg/v-holes-mango.svg",
     "explanation": "The holes land on M in TOMATOES, A in BANANAS, N in ONIONS, G in EGGS and O in BROCCOLI: MANGO.",
+    "kind": "holes",
     "input": "text",
     "answers": [
       "MANGO"
@@ -59,6 +64,7 @@
     "tier": 50,
     "text": "This sentence reads the same forwards and backwards. What is the missing word? \"Step on no ***!\"",
     "explanation": "Backwards, \"Step on no pets\" spells the same letters in the same order.",
+    "kind": "palindrome",
     "input": "text",
     "answers": [
       "pets"
@@ -69,6 +75,7 @@
     "tier": 30,
     "text": "Read this carefully. What is the missing word? \"Madam, in *** I'm Adam\"",
     "explanation": "The whole sentence is a palindrome: MADAMINEDENIMADAM reads the same in both directions, so the middle word is EDEN.",
+    "kind": "palindrome",
     "input": "text",
     "answers": [
       "Eden"
@@ -79,6 +86,7 @@
     "tier": 15,
     "text": "Read this carefully. What is the missing word? \"Eva, can I see bees in a ***?\"",
     "explanation": "The sentence is a palindrome: EVACANISEEBEESINACAVE reads the same backwards. Only \"cave\" keeps that true.",
+    "kind": "palindrome",
     "input": "text",
     "answers": [
       "cave"
@@ -90,6 +98,7 @@
     "text": "What is the next letter in this sequence?",
     "image": "/qimg/v-seq-months.svg",
     "explanation": "These are the first letters of the months in order. After November comes December: D.",
+    "kind": "letter-seq",
     "input": "text",
     "answers": [
       "D"
@@ -101,6 +110,7 @@
     "text": "What is the next letter in this sequence?",
     "image": "/qimg/v-seq-numbers.svg",
     "explanation": "These are the first letters of the numbers counting up: One, Two, Three... After Nine comes Ten: T.",
+    "kind": "letter-seq",
     "input": "text",
     "answers": [
       "T"
@@ -123,7 +133,8 @@
       "🧅"
     ],
     "answer": 3,
-    "explanation": "A needle, a potato and a hurricane all have an eye. An onion does not."
+    "explanation": "A needle, a potato and a hurricane all have an eye. An onion does not.",
+    "kind": "common-thread"
   },
   {
     "id": "v-emoji-neck",
@@ -142,7 +153,8 @@
       "🪑"
     ],
     "answer": 3,
-    "explanation": "A bottle, a guitar and a giraffe all have a neck. A chair has legs, arms and a back, but no neck."
+    "explanation": "A bottle, a guitar and a giraffe all have a neck. A chair has legs, arms and a back, but no neck.",
+    "kind": "common-thread"
   },
   {
     "id": "v-rot-quarter",
@@ -162,7 +174,8 @@
       "/qimg/v-rot-quarter-opt3.svg"
     ],
     "answer": 3,
-    "explanation": "Each picture is the one before turned a quarter turn clockwise. The next is another quarter turn. Beware of the mirror image: it is flipped, not turned."
+    "explanation": "Each picture is the one before turned a quarter turn clockwise. The next is another quarter turn. Beware of the mirror image: it is flipped, not turned.",
+    "kind": "rotation"
   },
   {
     "id": "v-rot-growing",
@@ -182,7 +195,8 @@
       "/qimg/v-rot-growing-opt3.svg"
     ],
     "answer": 1,
-    "explanation": "The turn gets bigger each time: 30 degrees, then 60, so the next turn is 90 degrees. That takes the shape from 90 to 180 degrees, which is upside down."
+    "explanation": "The turn gets bigger each time: 30 degrees, then 60, so the next turn is 90 degrees. That takes the shape from 90 to 180 degrees, which is upside down.",
+    "kind": "rotation"
   },
   {
     "id": "v-count-fan",
@@ -190,6 +204,7 @@
     "text": "How many triangles of any size can you find in this picture?",
     "image": "/qimg/v-count-fan.svg",
     "explanation": "The base has 5 points. The top point plus any 2 of them makes a triangle, and there are 10 ways to pick 2 of 5 (4 + 3 + 2 + 1).",
+    "kind": "count-shapes",
     "input": "number",
     "answers": [
       "10"
@@ -201,6 +216,7 @@
     "text": "How many triangles of any size can you find in this picture?",
     "image": "/qimg/v-count-fan-big.svg",
     "explanation": "The base has 6 points. The top point plus any 2 of them makes a triangle: 5 + 4 + 3 + 2 + 1 = 15.",
+    "kind": "count-shapes",
     "input": "number",
     "answers": [
       "15"
@@ -212,6 +228,7 @@
     "text": "How many squares of any size are in this grid?",
     "image": "/qimg/v-count-squares-3.svg",
     "explanation": "There are 9 small squares, 4 squares that are 2 by 2, and 1 big square: 9 + 4 + 1 = 14.",
+    "kind": "count-shapes",
     "input": "number",
     "answers": [
       "14"
@@ -223,6 +240,7 @@
     "text": "How many squares of any size are in this grid?",
     "image": "/qimg/v-count-squares-4.svg",
     "explanation": "Count each size: 16 small, 9 that are 2 by 2, 4 that are 3 by 3 and 1 big square: 16 + 9 + 4 + 1 = 30.",
+    "kind": "count-shapes",
     "input": "number",
     "answers": [
       "30"
@@ -234,6 +252,7 @@
     "text": "A closed loop is a completely enclosed space, like the inside of a zero. How many closed loops are there in these digits altogether?",
     "image": "/qimg/v-loops.svg",
     "explanation": "The 8 has two loops. The 0, 6 and 9 have one each. The 3 and 5 have none. 2 + 1 + 1 + 1 = 5.",
+    "kind": "loops",
     "input": "number",
     "answers": [
       "5"
@@ -251,7 +270,8 @@
       "Clock D"
     ],
     "answer": 1,
-    "explanation": "Count the lit bars: A has 10, B has 9, C has 11 and D has 13. A 1 uses 2 bars, a 7 uses 3 and a 4 uses 4, so B wins with 9."
+    "explanation": "Count the lit bars: A has 10, B has 9, C has 11 and D has 13. A 1 uses 2 bars, a 7 uses 3 and a 4 uses 4, so B wins with 9.",
+    "kind": "clocks"
   },
   {
     "id": "v-overlay",
@@ -259,6 +279,7 @@
     "text": "Stack these two see-through cards on top of each other. Dark squares show through. Which letter appears?",
     "image": "/qimg/v-overlay.svg",
     "explanation": "Put the dark squares from both cards together and they spell F: a full top bar, a left edge, and a short middle bar.",
+    "kind": "overlay",
     "input": "text",
     "answers": [
       "F"
@@ -275,7 +296,8 @@
       "STRAW"
     ],
     "answer": 0,
-    "explanation": "STRAW, RAW and BERRY all sit together inside STRAWBERRY. TRAY would need the letters T, R, A, Y side by side, but they are spread out."
+    "explanation": "STRAW, RAW and BERRY all sit together inside STRAWBERRY. TRAY would need the letters T, R, A, Y side by side, but they are spread out.",
+    "kind": "hidden-words"
   },
   {
     "id": "v-alphabet",
@@ -288,16 +310,42 @@
       "ALMOND"
     ],
     "answer": 0,
-    "explanation": "A, L, M, O, S, T are in alphabet order. ALMOND breaks the pattern because N comes before O."
+    "explanation": "A, L, M, O, S, T are in alphabet order. ALMOND breaks the pattern because N comes before O.",
+    "kind": "alphabetical"
   },
   {
     "id": "v-words",
     "tier": 15,
     "text": "Sam has 7 red marbles and 5 blue marbles, and then loses 3 of them. How many words are in this whole question? (Count every word and number.)",
     "explanation": "The marbles are a red herring: no sums needed. Just count the words and numbers in the question itself, which is 28.",
+    "kind": "word-puzzle",
     "input": "number",
     "answers": [
       "28"
     ]
+  },
+  {
+    "id": "v-ages-priya",
+    "tier": 30,
+    "kind": "muddled-ages",
+    "input": "number",
+    "answers": [
+      "27"
+    ],
+    "image": "/qimg/v-ages-priya.svg",
+    "text": "Priya and her grandmother share the same birthday. The numbers on their birthday cake arrive muddled up. Her grandmother is 3 times as old as Priya. How old is Priya?",
+    "explanation": "27 and 81 are the only way to split these digits into two ages where one is 3 times the other."
+  },
+  {
+    "id": "v-ages-sean",
+    "tier": 15,
+    "kind": "muddled-ages",
+    "input": "number",
+    "answers": [
+      "19"
+    ],
+    "image": "/qimg/v-ages-sean.svg",
+    "text": "Seán and his dad share the same birthday. The numbers on their birthday cake arrive muddled up. His dad is twice as old as Seán. How old is Seán?",
+    "explanation": "19 and 38 are the only way to split these digits into two ages where one is double the other."
   }
 ]

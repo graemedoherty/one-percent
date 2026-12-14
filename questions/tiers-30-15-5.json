@@ -7,7 +7,8 @@
     "input": "number",
     "answers": [
       "11"
-    ]
+    ],
+    "kind": "arith-trap"
   },
   {
     "id": "q30-02",
@@ -17,7 +18,8 @@
     "input": "number",
     "answers": [
       "20"
-    ]
+    ],
+    "kind": "digit-count"
   },
   {
     "id": "q30-03",
@@ -27,7 +29,8 @@
     "input": "number",
     "answers": [
       "47"
-    ]
+    ],
+    "kind": "arith-trap"
   },
   {
     "id": "q30-04",
@@ -37,7 +40,8 @@
     "input": "number",
     "answers": [
       "5"
-    ]
+    ],
+    "kind": "arith-trap"
   },
   {
     "id": "q30-05",
@@ -47,7 +51,8 @@
     "input": "number",
     "answers": [
       "11"
-    ]
+    ],
+    "kind": "trick-months"
   },
   {
     "id": "q30-06",
@@ -57,7 +62,8 @@
     "input": "number",
     "answers": [
       "60"
-    ]
+    ],
+    "kind": "number-theory"
   },
   {
     "id": "q15-01",
@@ -67,7 +73,8 @@
     "input": "number",
     "answers": [
       "204"
-    ]
+    ],
+    "kind": "count-shapes"
   },
   {
     "id": "q15-02",
@@ -78,7 +85,8 @@
     "answers": [
       "seven",
       "7"
-    ]
+    ],
+    "kind": "wordplay"
   },
   {
     "id": "q15-03",
@@ -88,7 +96,8 @@
     "input": "number",
     "answers": [
       "10"
-    ]
+    ],
+    "kind": "number-theory"
   },
   {
     "id": "q15-04",
@@ -98,7 +107,8 @@
     "input": "number",
     "answers": [
       "22"
-    ]
+    ],
+    "kind": "clock"
   },
   {
     "id": "q15-05",
@@ -111,7 +121,8 @@
       "About 90%"
     ],
     "answer": 2,
-    "explanation": "This is the birthday paradox. With 23 people there are 253 possible pairs, which pushes the chance to just over 50%."
+    "explanation": "This is the birthday paradox. With 23 people there are 253 possible pairs, which pushes the chance to just over 50%.",
+    "kind": "probability"
   },
   {
     "id": "q15-06",
@@ -121,7 +132,8 @@
     "input": "number",
     "answers": [
       "540"
-    ]
+    ],
+    "kind": "geometry"
   },
   {
     "id": "q05-01",
@@ -131,7 +143,8 @@
     "input": "number",
     "answers": [
       "12"
-    ]
+    ],
+    "kind": "combinatorics"
   },
   {
     "id": "q05-02",
@@ -141,7 +154,8 @@
     "input": "number",
     "answers": [
       "1"
-    ]
+    ],
+    "kind": "number-theory"
   },
   {
     "id": "q05-03",
@@ -151,7 +165,8 @@
     "input": "number",
     "answers": [
       "8"
-    ]
+    ],
+    "kind": "arith-trap"
   },
   {
     "id": "q05-04",
@@ -161,7 +176,8 @@
     "input": "number",
     "answers": [
       "4"
-    ]
+    ],
+    "kind": "number-theory"
   },
   {
     "id": "q05-05",
@@ -171,7 +187,8 @@
     "input": "number",
     "answers": [
       "35"
-    ]
+    ],
+    "kind": "combinatorics"
   },
   {
     "id": "q05-06",
@@ -181,6 +198,7 @@
     "input": "number",
     "answers": [
       "9"
-    ]
+    ],
+    "kind": "digit-count"
   }
 ]

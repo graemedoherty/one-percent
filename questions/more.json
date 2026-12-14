@@ -1,0 +1,392 @@
+[
+  {
+    "id": "n90-01",
+    "tier": 90,
+    "kind": "christmas",
+    "text": "How many letters are in the word CHRISTMAS?",
+    "input": "number",
+    "answers": [
+      "9"
+    ],
+    "explanation": "C-H-R-I-S-T-M-A-S."
+  },
+  {
+    "id": "n90-02",
+    "tier": 90,
+    "kind": "homophone",
+    "text": "I sound exactly like a number, but I mean \"also\". What word am I?",
+    "input": "text",
+    "answers": [
+      "too"
+    ],
+    "explanation": "TOO sounds like TWO."
+  },
+  {
+    "id": "n90-03",
+    "tier": 90,
+    "kind": "shapes-sides",
+    "text": "How many sides do two triangles and a square have altogether?",
+    "input": "number",
+    "answers": [
+      "10"
+    ],
+    "explanation": "3 + 3 + 4 = 10."
+  },
+  {
+    "id": "n90-04",
+    "tier": 90,
+    "kind": "anagram",
+    "text": "Rearrange the letters CIFAIPC to make the name of an ocean. Which ocean?",
+    "input": "text",
+    "answers": [
+      "pacific"
+    ],
+    "explanation": "CIFAIPC rearranges to PACIFIC."
+  },
+  {
+    "id": "n90-05",
+    "tier": 90,
+    "kind": "calendar",
+    "text": "If the day after tomorrow is Sunday, what day was it yesterday?",
+    "input": "text",
+    "answers": [
+      "thursday",
+      "thurs",
+      "thu"
+    ],
+    "explanation": "Today is Friday, so yesterday was Thursday."
+  },
+  {
+    "id": "n80-01",
+    "tier": 80,
+    "kind": "logic-bus",
+    "text": "A bus has 10 passengers. At the first stop 4 get off and 3 get on. At the second stop 5 get off and 6 get on. How many passengers are on the bus now?",
+    "input": "number",
+    "answers": [
+      "10"
+    ],
+    "explanation": "10 - 4 + 3 = 9, then 9 - 5 + 6 = 10."
+  },
+  {
+    "id": "n80-02",
+    "tier": 80,
+    "kind": "trick",
+    "text": "If you have 3 apples and you take away 2, how many apples do you have?",
+    "input": "number",
+    "answers": [
+      "2"
+    ],
+    "explanation": "You took 2, so you have the 2 you took."
+  },
+  {
+    "id": "n80-03",
+    "tier": 80,
+    "kind": "riddle",
+    "text": "What can you catch but never throw?",
+    "input": "text",
+    "answers": [
+      "cold",
+      "a cold"
+    ],
+    "explanation": "A cold."
+  },
+  {
+    "id": "n80-04",
+    "tier": 80,
+    "kind": "compare",
+    "text": "Which is the bigger number: 0.7 or 0.65?",
+    "input": "number",
+    "answers": [
+      "0.7",
+      ".7"
+    ],
+    "explanation": "0.70 is bigger than 0.65."
+  },
+  {
+    "id": "n80-05",
+    "tier": 80,
+    "kind": "calendar-count",
+    "text": "How many months of the year have the letter R in their name?",
+    "input": "number",
+    "answers": [
+      "8"
+    ],
+    "explanation": "January, February, March, April, September, October, November and December."
+  },
+  {
+    "id": "n80-06",
+    "tier": 80,
+    "kind": "clock-time",
+    "text": "A train leaves at 9:45 and the journey takes 2 hours 30 minutes. What time does it arrive?",
+    "input": "text",
+    "answers": [
+      "12:15",
+      "12.15",
+      "1215",
+      "quarter past 12"
+    ],
+    "explanation": "9:45 plus 2 hours is 11:45, plus 30 minutes is 12:15."
+  },
+  {
+    "id": "n80-07",
+    "tier": 80,
+    "kind": "homophone",
+    "text": "I sound like a number, but I am what you did at dinner. What word am I?",
+    "input": "text",
+    "answers": [
+      "ate"
+    ],
+    "explanation": "ATE sounds like EIGHT."
+  },
+  {
+    "id": "n65-01",
+    "tier": 65,
+    "kind": "christmas",
+    "text": "If Christmas Day falls on a Thursday, what day of the week is New Year's Day?",
+    "input": "text",
+    "answers": [
+      "thursday",
+      "thurs",
+      "thu"
+    ],
+    "explanation": "7 days later is the same day of the week."
+  },
+  {
+    "id": "n65-02",
+    "tier": 65,
+    "kind": "algebra",
+    "text": "I think of a number, double it and add 6. I get 20. What was my number?",
+    "input": "number",
+    "answers": [
+      "7"
+    ],
+    "explanation": "20 - 6 = 14, and half of 14 is 7."
+  },
+  {
+    "id": "n65-03",
+    "tier": 65,
+    "kind": "trick",
+    "text": "A farmer has 5 haystacks in one field and 4 in another. If he puts them all together, how many haystacks does he have?",
+    "input": "number",
+    "answers": [
+      "1"
+    ],
+    "explanation": "Put together, they make one big haystack."
+  },
+  {
+    "id": "n65-04",
+    "tier": 65,
+    "kind": "sequence",
+    "text": "What number comes next? 1, 2, 4, 7, 11, ...",
+    "input": "number",
+    "answers": [
+      "16"
+    ],
+    "explanation": "The gaps grow by one each time: +1, +2, +3, +4, +5."
+  },
+  {
+    "id": "n65-05",
+    "tier": 65,
+    "kind": "anagram",
+    "text": "Rearrange the letters of LISTEN to make a word that means quiet.",
+    "input": "text",
+    "answers": [
+      "silent"
+    ],
+    "explanation": "LISTEN rearranges to SILENT."
+  },
+  {
+    "id": "n65-06",
+    "tier": 65,
+    "kind": "percent",
+    "text": "What is 10% of 10% of 1000?",
+    "input": "number",
+    "answers": [
+      "10"
+    ],
+    "explanation": "10% of 1000 is 100, and 10% of 100 is 10."
+  },
+  {
+    "id": "n65-07",
+    "tier": 65,
+    "kind": "odd-one-out",
+    "text": "Which of these numbers does not belong? 3, 5, 7, 9, 11",
+    "input": "number",
+    "answers": [
+      "9"
+    ],
+    "explanation": "The others are prime numbers."
+  },
+  {
+    "id": "n65-08",
+    "tier": 65,
+    "kind": "money",
+    "text": "A jacket costs 40 euro. It is reduced by 25%, then a further 5 euro is taken off. What is the final price in euro?",
+    "input": "number",
+    "answers": [
+      "25"
+    ],
+    "explanation": "25% off 40 is 30, then 5 off is 25."
+  },
+  {
+    "id": "n65-09",
+    "tier": 65,
+    "kind": "angles",
+    "text": "A right angle plus a straight line: how many degrees is that altogether?",
+    "input": "number",
+    "answers": [
+      "270"
+    ],
+    "explanation": "90 + 180 = 270."
+  },
+  {
+    "id": "n50-01",
+    "tier": 50,
+    "kind": "handshakes",
+    "text": "Five friends meet and every person shakes hands once with each of the others. How many handshakes are there?",
+    "input": "number",
+    "answers": [
+      "10"
+    ],
+    "explanation": "4 + 3 + 2 + 1 = 10."
+  },
+  {
+    "id": "n50-02",
+    "tier": 50,
+    "kind": "family-logic",
+    "text": "Anne has exactly 2 brothers, and each of her brothers has exactly 2 sisters. How many children are in the family?",
+    "input": "number",
+    "answers": [
+      "4"
+    ],
+    "explanation": "Two brothers plus two sisters (Anne and one more)."
+  },
+  {
+    "id": "n50-03",
+    "tier": 50,
+    "kind": "sequence",
+    "text": "What comes next? 3, 6, 12, 24, ...",
+    "input": "number",
+    "answers": [
+      "48"
+    ],
+    "explanation": "Each number doubles."
+  },
+  {
+    "id": "n50-04",
+    "tier": 50,
+    "kind": "sequence-letters",
+    "text": "What letter comes next? O, T, T, F, F, S, S, E, ...",
+    "input": "text",
+    "answers": [
+      "n"
+    ],
+    "explanation": "One, Two, Three, Four, Five, Six, Seven, Eight, Nine: the first letters."
+  },
+  {
+    "id": "n50-05",
+    "tier": 50,
+    "kind": "clock-time",
+    "text": "On the hour, at what time do the hands of a clock point in exactly opposite directions?",
+    "input": "text",
+    "answers": [
+      "6",
+      "6:00",
+      "6 o'clock",
+      "six",
+      "six o'clock",
+      "6pm",
+      "6am",
+      "6 oclock"
+    ],
+    "explanation": "At 6 o'clock the hands point straight up and straight down."
+  },
+  {
+    "id": "n50-06",
+    "tier": 50,
+    "kind": "lateral",
+    "text": "A man pushes his car to a hotel and immediately tells the owner he is bankrupt. What game was he playing?",
+    "input": "text",
+    "answers": [
+      "monopoly"
+    ],
+    "explanation": "Monopoly: he landed on a hotel."
+  },
+  {
+    "id": "n30-01",
+    "tier": 30,
+    "kind": "wordplay",
+    "text": "What is the only number whose name has its letters in alphabetical order?",
+    "input": "text",
+    "answers": [
+      "forty"
+    ],
+    "explanation": "F-O-R-T-Y: every letter comes later in the alphabet than the one before."
+  },
+  {
+    "id": "n30-02",
+    "tier": 30,
+    "kind": "digit-count",
+    "text": "How many times does the digit 1 appear when you write out every number from 1 to 50?",
+    "input": "number",
+    "answers": [
+      "15"
+    ],
+    "explanation": "Units: 1, 11, 21, 31, 41 (5). Tens: 10 to 19 (10)."
+  },
+  {
+    "id": "n30-03",
+    "tier": 30,
+    "kind": "wordplay",
+    "text": "Which word is always spelled wrong?",
+    "input": "text",
+    "answers": [
+      "wrong"
+    ],
+    "explanation": "The word WRONG."
+  },
+  {
+    "id": "n15-01",
+    "tier": 15,
+    "kind": "christmas",
+    "text": "In the song, how many gifts in total are given across all twelve days of Christmas? (Each day repeats every earlier gift.)",
+    "input": "number",
+    "answers": [
+      "364"
+    ],
+    "explanation": "1 + 3 + 6 + ... + 78 = 364."
+  },
+  {
+    "id": "n15-02",
+    "tier": 15,
+    "kind": "combinatorics",
+    "text": "How many different 3-digit numbers can be made from the digits 1, 2 and 3, using each digit once?",
+    "input": "number",
+    "answers": [
+      "6"
+    ],
+    "explanation": "3 x 2 x 1 = 6."
+  },
+  {
+    "id": "n05-01",
+    "tier": 5,
+    "kind": "number-theory",
+    "text": "What is the sum of all the whole numbers from 1 to 100?",
+    "input": "number",
+    "answers": [
+      "5050"
+    ],
+    "explanation": "Pair them up: 50 pairs, each adding to 101."
+  },
+  {
+    "id": "n05-02",
+    "tier": 5,
+    "kind": "combinatorics",
+    "text": "How many diagonals does a hexagon have?",
+    "input": "number",
+    "answers": [
+      "9"
+    ],
+    "explanation": "6 x 3 / 2 = 9."
+  }
+]

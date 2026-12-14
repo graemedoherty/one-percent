@@ -424,6 +424,55 @@ countSquares({
   });
 }
 
+
+// ---------- muddled ages: the digits on the candles are jumbled; whose age is whose? ----------
+// Finds a younger age `a` and an older age `k*a` whose four digits, jumbled, can be split into two 2-digit numbers
+// in exactly one way that has that ratio. Then draws the jumbled digits as gold numerals.
+function muddledAges({ id, tier, young, old, k, seedNote, explanation }) {
+  const find = [];
+  for (let a = 10; a < 100; a += 1) {
+    const b = a * k;
+    if (b < 10 || b > 99) continue;
+    const digits = `${a}${b}`.split('');
+    if (new Set(digits).size !== 4 || digits.includes('0')) continue;
+    // every way to split the 4 digits into two 2-digit numbers (x, y) where y = k * x
+    const sols = new Set();
+    const perm = (arr, cur = []) => {
+      if (!arr.length) {
+        const x = Number(cur[0] + cur[1]); const y = Number(cur[2] + cur[3]);
+        if (y === k * x) sols.add(`${x}-${y}`);
+        return;
+      }
+      arr.forEach((d, i) => perm([...arr.slice(0, i), ...arr.slice(i + 1)], [...cur, d]));
+    };
+    perm(digits);
+    if (sols.size === 1) find.push({ a, b, digits });
+  }
+    must(find.length > 0, `${id}: some ages work`);
+  const chosen = find[(hash(id) % find.length + find.length) % find.length];
+  const r = rng(hash(id));
+  let order = shuffled(chosen.digits, r);
+  let tries = 0;
+  while ((order.join('') === `${chosen.a}${chosen.b}` || order.join('') === [...chosen.digits].sort().join('')) && tries < 20) { order = shuffled(chosen.digits, r); tries += 1; }
+  must(chosen.b === chosen.a * k, `${id}: ratio holds`);
+  const W = 640; const H = 170;
+  let body = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset="0.45" stop-color="#f7c548"/><stop offset="0.55" stop-color="#c27a16"/><stop offset="1" stop-color="#ffe08a"/></linearGradient></defs>`;
+  body += `<rect width="${W}" height="${H}" rx="18" fill="#05060c"/>`;
+  order.forEach((d, i) => {
+    const x = 100 + i * 150; const rot = [-7, 5, -4, 8][i];
+    body += `<text x="${x}" y="${H / 2 + 52}" text-anchor="middle" font-size="150" fill="url(#g)" stroke="#8a5510" stroke-width="3" font-family="Georgia, Times New Roman, serif" font-weight="700" transform="rotate(${rot} ${x} ${H / 2})">${d}</text>`;
+  });
+  const image = save(`${id}.svg`, svgWrap(W, H, body));
+  Q.push({
+    id, tier, kind: 'muddled-ages', input: 'number', answers: [String(chosen.a)], image,
+    text: `${young} and ${old} share the same birthday. The numbers on their birthday cake arrive muddled up. ${old.charAt(0).toUpperCase() + old.slice(1)} is ${k === 2 ? 'twice' : `${k} times`} as old as ${young}. How old is ${young}?`,
+    explanation: explanation || `${chosen.a} and ${chosen.b} are the only way to split these digits into two ages where one is ${k === 2 ? 'double' : `${k} times`} the other.`,
+  });
+  return chosen;
+}
+muddledAges({ id: 'v-ages-priya', tier: 30, young: 'Priya', old: 'her grandmother', k: 3 });
+muddledAges({ id: 'v-ages-sean', tier: 15, young: 'Seán', old: 'his dad', k: 2 });
+
 // ---------- write ----------
 const ids = new Set();
 // Most puzzles are asked as open (typed) questions, like on the show. The answer was already verified above
@@ -434,6 +483,9 @@ const OPEN = {
   'v-count-fan': 'number', 'v-count-fan-big': 'number', 'v-count-squares-3': 'number', 'v-count-squares-4': 'number',
   'v-loops': 'number', 'v-overlay': 'text', 'v-words': 'number',
 };
+const KIND = [['v-grid', 'grid'], ['v-holes', 'holes'], ['v-pal', 'palindrome'], ['v-seq', 'letter-seq'], ['v-emoji', 'common-thread'], ['v-rot', 'rotation'],
+  ['v-count', 'count-shapes'], ['v-loops', 'loops'], ['v-clocks', 'clocks'], ['v-overlay', 'overlay'], ['v-hidden', 'hidden-words'], ['v-alphabet', 'alphabetical'], ['v-words', 'word-puzzle']];
+Q.forEach((q) => { if (!q.kind) q.kind = (KIND.find(([pre]) => q.id.startsWith(pre)) || [0, 'visual'])[1]; });
 Q.forEach((q) => {
   const kind = OPEN[q.id];
   if (!kind) return;

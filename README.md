@@ -32,7 +32,7 @@ Everyone must be on the same Wi-Fi as the Mac. Guest Wi-Fi networks often block 
 
 ## Questions
 
-There are 67 questions in `questions/*.json` (57 open-answer, 10 multiple choice), including 24 picture and brain-teaser puzzles (word and number grids, hole-in-paper cipher, stacking cards, rotations, counting shapes, digital clocks, closed loops, palindromes, hidden words and more).
+There are 103 questions in `questions/*.json` (mostly open-answer, a few multiple choice), including 24 picture and brain-teaser puzzles (word and number grids, hole-in-paper cipher, stacking cards, rotations, counting shapes, digital clocks, closed loops, palindromes, hidden words and more).
 
 An open (typed) question looks like this:
 
@@ -42,6 +42,7 @@ An open (typed) question looks like this:
 
     { "id": "q50-07", "tier": 50, "text": "...", "options": ["A", "B", "C", "D"], "answer": 1, "explanation": "..." }
 
+- `kind` (optional) names the style of puzzle, such as `letter-count` or `sequence`. A game never asks two questions of the same kind, so tag new questions to keep the mix varied.
 - `tier` is the target % of people who get it right (90, 80, 65, 50, 30, 15 or 5).
 - `answer` is the position of the right option, starting at 0.
 - Picture questions can add `image` (a picture shown under the question) to either kind. Multiple-choice ones can also add, `optionEmoji` (an emoji above each answer) or `optionImages` (a picture for each answer). Pictures live in `questions/img/` and are referred to as `/qimg/name.svg`.
