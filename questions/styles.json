@@ -1,0 +1,203 @@
+[
+  {
+    "id": "s80-01",
+    "tier": 80,
+    "kind": "word-link",
+    "text": "Which word fits in the gap to finish the first word and start the second? FOOT ____ ROOM",
+    "input": "text",
+    "answers": [
+      "ball"
+    ],
+    "explanation": "FOOTBALL and BALLROOM."
+  },
+  {
+    "id": "s80-02",
+    "tier": 80,
+    "kind": "alphabet-value",
+    "text": "If A=1, B=2, C=3 and so on, what do the letters of the word CAB add up to?",
+    "input": "number",
+    "answers": [
+      "6"
+    ],
+    "explanation": "3 + 1 + 2 = 6."
+  },
+  {
+    "id": "s80-03",
+    "tier": 80,
+    "kind": "word-surgery",
+    "text": "Take one letter out of the word BRAKE to leave something a baker does. What is the new word?",
+    "input": "text",
+    "answers": [
+      "bake"
+    ],
+    "explanation": "Remove the R: BAKE."
+  },
+  {
+    "id": "s65-01",
+    "tier": 65,
+    "kind": "word-link",
+    "text": "Which word fits in the gap to finish the first word and start the second? SUN ____ POT",
+    "input": "text",
+    "answers": [
+      "flower"
+    ],
+    "explanation": "SUNFLOWER and FLOWERPOT."
+  },
+  {
+    "id": "s65-02",
+    "tier": 65,
+    "kind": "cipher",
+    "text": "A code moves every letter one place forward in the alphabet, so HAL becomes IBM. What does the code word EPH decode to?",
+    "input": "text",
+    "answers": [
+      "dog"
+    ],
+    "explanation": "Move each letter back one: E to D, P to O, H to G."
+  },
+  {
+    "id": "s65-03",
+    "tier": 65,
+    "kind": "reversed-words",
+    "text": "Which three-letter animal spells a sticky black road material when it is read backwards?",
+    "input": "text",
+    "answers": [
+      "rat"
+    ],
+    "explanation": "RAT backwards is TAR."
+  },
+  {
+    "id": "s65-04",
+    "tier": 65,
+    "kind": "word-surgery",
+    "text": "Remove the first letter of PLEAD to leave a word that means \"guide\". What is the new word?",
+    "input": "text",
+    "answers": [
+      "lead"
+    ],
+    "explanation": "P-LEAD: take away the P."
+  },
+  {
+    "id": "s65-05",
+    "tier": 65,
+    "kind": "sequence-primes",
+    "text": "Which number is missing? 2, 3, 5, 7, 11, __, 17",
+    "input": "number",
+    "answers": [
+      "13"
+    ],
+    "explanation": "These are the prime numbers."
+  },
+  {
+    "id": "s65-06",
+    "tier": 65,
+    "kind": "word-link",
+    "text": "Which word fits in the gap to finish the first word and start the second? FIRE ____ SHOP",
+    "input": "text",
+    "answers": [
+      "work"
+    ],
+    "explanation": "FIREWORK and WORKSHOP."
+  },
+  {
+    "id": "s90-01",
+    "tier": 90,
+    "kind": "anagram-odd",
+    "text": "Three of these are jumbled-up animals. Which one is NOT?",
+    "options": [
+      "TAC",
+      "GDO",
+      "TABLE",
+      "WLO"
+    ],
+    "answer": 2,
+    "explanation": "TAC is CAT, GDO is DOG and WLO is OWL. TABLE is already a word."
+  },
+  {
+    "id": "s50-02",
+    "tier": 50,
+    "kind": "word-link",
+    "text": "Which word fits in the gap to finish the first word and start the second? STAR ____ BOWL",
+    "input": "text",
+    "answers": [
+      "fish"
+    ],
+    "explanation": "STARFISH and FISHBOWL."
+  },
+  {
+    "id": "s50-03",
+    "tier": 50,
+    "kind": "sequence-cubes",
+    "text": "What number comes next? 1, 8, 27, 64, ...",
+    "input": "number",
+    "answers": [
+      "125"
+    ],
+    "explanation": "The cube numbers: 1x1x1, 2x2x2, 3x3x3, 4x4x4, 5x5x5."
+  },
+  {
+    "id": "s50-04",
+    "tier": 50,
+    "kind": "reversed-words",
+    "text": "Spell the word STRESSED backwards.",
+    "input": "text",
+    "answers": [
+      "desserts"
+    ],
+    "explanation": "STRESSED reversed is DESSERTS."
+  },
+  {
+    "id": "s30-01",
+    "tier": 30,
+    "kind": "sequence-squares",
+    "text": "What number comes next? 2, 5, 10, 17, 26, ...",
+    "input": "number",
+    "answers": [
+      "37"
+    ],
+    "explanation": "Each is a square number plus one: 1+1, 4+1, 9+1, 16+1, 25+1, 36+1."
+  },
+  {
+    "id": "s30-02",
+    "tier": 30,
+    "kind": "cipher",
+    "text": "A code moves every letter two places forward in the alphabet. What does the code word KPVGTPGV decode to?",
+    "input": "text",
+    "answers": [
+      "internet"
+    ],
+    "explanation": "Move each letter back two: K to I, P to N, V to T, G to E, T to R..."
+  },
+  {
+    "id": "s30-03",
+    "tier": 30,
+    "kind": "alphabet-value",
+    "text": "If A=1, B=2, C=3 and so on, what do the letters of the word ZOO add up to?",
+    "input": "number",
+    "answers": [
+      "56"
+    ],
+    "explanation": "26 + 15 + 15 = 56."
+  },
+  {
+    "id": "s80-04",
+    "tier": 80,
+    "kind": "sequence-letters",
+    "text": "Which letter comes next? A, D, G, J, ...",
+    "input": "text",
+    "answers": [
+      "m"
+    ],
+    "explanation": "Skip two letters each time: A, D, G, J, M."
+  },
+  {
+    "id": "s50-01",
+    "tier": 50,
+    "kind": "cipher",
+    "text": "A code moves every letter three places forward in the alphabet, so CAT becomes FDW. What does the code word SHQ decode to?",
+    "input": "text",
+    "answers": [
+      "pen"
+    ],
+    "explanation": "Move each letter back three: S to P, H to E, Q to N."
+  }
+]

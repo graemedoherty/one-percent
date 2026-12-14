@@ -245,6 +245,8 @@
     if (html === lastKey) return;
     lastKey = html;
     document.body.dataset.phase = state ? state.phase : 'lobby';
+    const eg = document.getElementById('endgame');
+    if (eg) eg.hidden = !state || state.phase === 'lobby';
     $app.innerHTML = html;
     tick();
   }
@@ -357,8 +359,15 @@
   document.addEventListener('keydown', unlockSound, { capture: true });
   setInterval(() => { $unlock.hidden = A.isRunning(); }, 400);
 
+  function endGame() {
+    if (!state || state.phase === 'lobby') return;
+    if (state.phase === 'finished' || window.confirm('End this game and go back to the start screen? Everyone stays connected.')) emit('reset');
+  }
+  document.getElementById('endgame').addEventListener('click', endGame);
+
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
+    if (e.code === 'Escape') { endGame(); return; }
     if (e.code === 'Space' && !e.repeat) { e.preventDefault(); primary(); }
     if (e.key === 'f' || e.key === 'F') toggleFs();
     if (e.key === 'm' || e.key === 'M') toggleSfx();
