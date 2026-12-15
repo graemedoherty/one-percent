@@ -21,8 +21,10 @@
   let family = [];
   fetch('/api/family').then((r) => r.json()).then((f) => { family = f; render(); }).catch(() => {});
 
-  function tryJoin(name, portrait) {
-    socket.emit('join', { name: name || store.get('opc-name') || '', token: store.get('opc-token'), portrait: portrait || undefined }, (res) => {
+  // auto = silent re-join with a saved token only. It never sends a name, so an unknown token
+  // can't create a fresh player with a random emoji; the person just sees the face picker.
+  function tryJoin(name, portrait, auto) {
+    socket.emit('join', { name: auto ? '' : name, token: store.get('opc-token'), portrait: portrait || undefined }, (res) => {
       if (res && res.ok) {
         store.set('opc-token', res.token);
         if (name) store.set('opc-name', name);
@@ -30,7 +32,7 @@
         joinError = '';
       } else {
         joined = false;
-        joinError = (res && res.error) || 'Could not join. Try again.';
+        joinError = auto ? '' : ((res && res.error) || 'Could not join. Try again.');
         store.del('opc-token');
       }
       render();
@@ -39,7 +41,7 @@
 
   socket.on('connect', () => {
     $banner.hidden = true;
-    if (!kicked && (store.get('opc-token') || joined)) tryJoin();
+    if (!kicked && (store.get('opc-token') || joined)) tryJoin('', undefined, true);
     render();
   });
   socket.on('disconnect', () => { $banner.hidden = false; });
