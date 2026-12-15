@@ -187,3 +187,19 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .fp .ph { width: calc(var(--u) * 170); height: calc(var(--u) * 170); }
 .fp .fn { font-size: calc(var(--u) * 28); margin-top: calc(var(--u) * 10); }
 .controls { bottom: calc(var(--u) * 296); }
+
+/* title: "The Doherty Family" stacked to the left of the 1, mirroring Percent / Club on the right */
+.cover .ttl { transform: scale(.65); top: calc(var(--u) * 80); }
+.cover .bigrow { display: flex; align-items: flex-end; gap: calc(var(--u) * 26); }
+.cover .lw { display: flex; flex-direction: column; align-items: flex-end; }
+.cover .the { font-size: calc(var(--u) * 150); letter-spacing: .02em; line-height: 1; }
+.cover .fam { font-size: calc(var(--u) * 262); letter-spacing: .02em; line-height: 1; margin-top: calc(var(--u) * -6); }
+.cover .kick { display: none; }
+
+/* contestants: square frames, larger */
+.strip { height: calc(var(--u) * 330); padding-top: calc(var(--u) * 30); }
+.fp { width: calc(var(--u) * 224); }
+.fp::before { top: calc(var(--u) * -30); border-left-width: calc(var(--u) * 80); border-right-width: calc(var(--u) * 80); }
+.fp .ph { width: calc(var(--u) * 206); height: calc(var(--u) * 206); border-radius: calc(var(--u) * 14); border-width: calc(var(--u) * 5); }
+.fp .fn { font-size: calc(var(--u) * 30); }
+.controls { bottom: calc(var(--u) * 356); }
