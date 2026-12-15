@@ -118,8 +118,7 @@
     return `
       <section class="cover">
         <div class="ttl">
-          <div class="kick gold">The Doherty Family</div>
-          <div class="bigrow"><div class="one gold">1</div><div class="words"><div class="pc gold">Percent</div><div class="club gold">Club</div></div></div>
+          <div class="bigrow"><div class="lw"><div class="the gold">The Doherty</div><div class="fam gold">Family</div></div><div class="one gold">1</div><div class="words"><div class="pc gold">Percent</div><div class="club gold">Club</div></div></div>
         </div>
         <div class="joinbox">
           ${info.qr ? `<img class="qr qr-subtle" src="${info.qr}" alt="QR code to join the game">` : ''}

@@ -40,5 +40,11 @@
     "file": "p7.jpg",
     "name": "Gary",
     "note": "young man, glasses, brown hair, navy hoodie"
+  },
+  {
+    "id": "p8",
+    "file": "p8.jpg",
+    "name": "Jamie",
+    "note": "teenage boy, brown hair, freckles, pink t-shirt"
   }
 ]
