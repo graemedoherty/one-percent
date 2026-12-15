@@ -16,8 +16,8 @@
   const shuffle = (a) => { const x = [...a]; for (let i = x.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 
   // ---------- reveal sequence ----------
-  const T_CORRECT = 2100; // drum roll, then the right answer and the percentage
-  const T_FIRST_OUT = 4300; // then the first light goes out
+  const T_CORRECT = 3800; // "Time's up" and a long drum roll of tension, then the right answer and the percentage
+  const T_FIRST_OUT = 6400; // then the first light goes out
   const T_BETWEEN = 1400; // and one more every 1.4 seconds
 
   function makeSeq(done) {
@@ -30,8 +30,8 @@
   function startSeq() {
     seq = makeSeq(false);
     A.music.stop(0.3);
-    A.sfx.riser(2);
-    A.sfx.drumRoll(2);
+    A.sfx.riser(3.6);
+    A.sfx.drumRoll(3.6);
     at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); render(); renderStage(); });
     seq.outIds.forEach((id, i) => at(T_FIRST_OUT + i * T_BETWEEN, () => extinguish(id)));
     const end = seq.outIds.length ? T_FIRST_OUT + (seq.outIds.length - 1) * T_BETWEEN + 1500 : T_CORRECT + 1800;
@@ -69,6 +69,7 @@
     if (!state) return;
     const p = state.phase;
     if (p === 'lobby') A.music.play('lobby');
+    else if (p === 'intro') A.music.play('lobby');
     else if (p === 'question') A.music.play('tense');
     else if (p === 'reveal') { if (seq && seq.done) A.music.play('lobby'); else A.music.stop(0.3); }
     else if (p === 'finished') A.music.play(state.standings && state.standings.some((x) => x.survived) ? 'victory' : 'lobby');
@@ -84,7 +85,7 @@
     state = s;
     endAt = Date.now() + s.endsInMs;
     if (prev && s.phase === 'lobby' && prev.phase === 'lobby' && prev.players.length < s.players.length) A.sfx.join();
-    if (prev && prev.phase !== s.phase && s.phase === 'question') A.sfx.start();
+    if (prev && prev.phase !== s.phase && s.phase === 'intro') A.sfx.start();
     if (s.phase === 'reveal') {
       if (!seq || seq.round !== s.roundNo) {
         cancelSeq();
@@ -101,24 +102,24 @@
   function lobbyView() {
     const s = state;
     const here = s.players.filter((p) => p.connected).length;
-    const timers = [30, 45, 60, 90];
-    const rounds = [5, 7, 10];
     const family = info.family || [];
     // The strip along the bottom: every family portrait (dim until that person joins), then anyone else who joined.
-    const byAvatar = new Map(s.players.map((p) => [p.avatar, p]));
+    const byAvatar = new Map();
+    s.players.forEach((p) => String(p.avatar).split(',').forEach((u) => byAvatar.set(u, p)));
     const pods = family.map((f) => ({ f, p: byAvatar.get(f.url) }));
     const known = new Set(family.map((f) => f.url));
-    s.players.filter((p) => !known.has(p.avatar)).forEach((p) => pods.push({ f: null, p }));
+    s.players.filter((p) => !String(p.avatar).split(',').some((u) => known.has(u))).forEach((p) => pods.push({ f: null, p }));
     const podHtml = pods.map(({ f, p }) => `
       <li class="fp${p ? ' on' : ''}${p && !p.connected ? ' away' : ''}">
         <div class="ph">${f ? `<img src="${esc(f.url)}" alt="">` : avatar(p.avatar)}</div>
-        <div class="fn">${esc(p ? p.name : (f && f.name) || '')}</div>
+        <div class="fn">${esc(p ? ((f && f.name) || p.name) : (f && f.name) || '')}</div>${p && String(p.avatar).includes(',') ? `<div class="tm">with ${esc(p.name.split(/ & |, /).filter((n) => n !== (f && f.name)).join(' & '))}</div>` : ''}
         ${p ? `<button class="x" data-act="kick" data-id="${esc(p.id)}" title="Remove ${esc(p.name)}" aria-label="Remove ${esc(p.name)}">&times;</button>` : ''}
       </li>`).join('');
     return `
       <section class="cover">
         <div class="ttl">
           <div class="bigrow"><div class="lw"><div class="the gold">The Doherty</div><div class="fam gold">Family</div></div><div class="one gold">1</div><div class="words"><div class="pc gold">Percent</div><div class="club gold">Club</div></div></div>
+          <div class="special">Christmas Special</div>
         </div>
         <div class="joinbox">
           ${info.qr ? `<img class="qr qr-subtle" src="${info.qr}" alt="QR code to join the game">` : ''}
@@ -126,14 +127,6 @@
           <div class="jt"><small>Scan to join</small></div>
         </div>
         <div class="controls">
-          <div class="settings">
-            <div class="seg" role="group" aria-label="Time to answer"><span class="lbl">Time to answer</span>
-              ${timers.map((t) => `<button data-act="timer" data-v="${t}" aria-pressed="${s.settings.timerSeconds === t}">${t === 60 ? '1 min' : t + 's'}</button>`).join('')}
-            </div>
-            <div class="seg" role="group" aria-label="Number of questions"><span class="lbl">Questions</span>
-              ${rounds.map((r) => `<button data-act="rounds" data-v="${r}" aria-pressed="${s.settings.rounds === r}">${r}</button>`).join('')}
-            </div>
-          </div>
           <div class="startrow"><button class="go" data-act="start"${here ? '' : ' disabled'}>Start the game</button><span class="kbd">or press <b>Space</b> &middot; ${here} ${here === 1 ? 'player' : 'players'} ready</span></div>
         </div>
         <ul class="strip">${podHtml}</ul>
@@ -151,6 +144,28 @@
   }
   const rowClasses = (q) => `${isVisual(q) ? ' row' : ''}${hasTiles(q) ? ' tiles' : ''}${hasTiles(q) && !q.image ? ' big' : ''}`;
 
+  // Top of the screen: which question we are on, and where it sits on the 90% to 1% ladder.
+  function ladderHtml(tension) {
+    const s = state;
+    const tiers = s.tiers && s.tiers.length ? s.tiers : [s.tier];
+    return `<div class="ladder">
+      <div class="where"><span class="tierbig gold">${s.tier}%</span><span class="qn">Question ${s.roundNo} of ${s.totalRounds}</span></div>
+      ${tension ? '<div class="timesup">Time&rsquo;s up</div>' : `<ol class="rungs">${tiers.map((t, i) => `<li class="${i < s.roundNo - 1 ? 'done' : i === s.roundNo - 1 ? 'now' : ''}">${t}%</li>`).join('')}</ol>`}
+    </div>`;
+  }
+
+  function introView() {
+    const s = state;
+    const last = s.tier === 1;
+    return `
+      <section class="intro">
+        <div class="kick2">${last ? 'Now, the final question' : 'Here is the'}</div>
+        <div class="pctbig gold">${s.tier}<span>%</span></div>
+        <div class="kick2">question</div>
+        <div class="introsub">Question ${s.roundNo} of ${s.totalRounds}${last ? ' &middot; no passes on this one' : ''}</div>
+      </section>`;
+  }
+
   function questionView() {
     const s = state;
     const q = s.question;
@@ -158,10 +173,10 @@
     const done = alive.filter((p) => p.locked).length;
     return `
       <section class="q${isVisual(q) ? ' visual' : ''}">
+        ${ladderHtml()}
         <div class="bar" id="bar"><i id="barfill"></i></div>
         <div class="top">
-          <span class="meta">Question ${s.roundNo} of ${s.totalRounds}</span>
-          <span class="meta">${done} of ${alive.length} locked in<button class="link" data-act="reveal">Reveal now</button></span>
+          <span class="meta">${done} of ${alive.length} answers in<button class="link" data-act="reveal">Reveal now</button></span>
           <span id="secs" class="time">&nbsp;</span>
         </div>
         <h2 class="qtext">${esc(q.text)}</h2>
@@ -200,7 +215,7 @@
     return `
       <section class="rv">
         <div class="left">
-          <header class="top"><span class="meta">Question ${s.roundNo} of ${s.totalRounds}</span></header>
+          ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
           ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
           ${options}
@@ -224,14 +239,14 @@
     const s = state;
     const rows = s.standings || [];
     const winners = rows.filter((p) => p.rank === 1 && p.survived);
-    const title = winners.length === 1 ? `${esc(winners[0].name)} wins` : winners.length > 1 ? 'We have a tie' : 'Nobody survived';
+    const title = winners.length === 1 ? `${esc(winners[0].name)} ${/ & |, /.test(winners[0].name) ? 'win' : 'wins'}` : winners.length > 1 ? 'We have a tie' : 'Nobody survived';
     const sub = winners.length ? 'Last one standing.' : 'The 1% wins this time. Better luck next time.';
     return `
       <section class="fin">
         <h1>${title}</h1>
         <p class="sub">${sub}</p>
         <ol class="board">
-          ${rows.map((p) => `<li class="${p.rank === 1 && p.survived ? 'first' : ''}"><span class="rank">${p.rank}</span><span class="rowav">${avatar(p.avatar)}</span><span class="grow">${esc(p.name)}</span><span class="meta dim">${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</span></li>`).join('')}
+          ${rows.map((p) => `<li class="${p.rank === 1 && p.survived ? 'first' : ''}"><span class="rank">${p.rank}</span><span class="rowav">${avatar(p.avatar)}</span><span class="grow">${esc(p.name)}</span><span class="meta dim">${p.survived ? 'Survived' : `Out in round ${p.outRound}${p.stake ? ' &middot; kept the stake' : ''}`}</span></li>`).join('')}
         </ol>
         <div><button class="go" data-act="reset">Play again</button><span class="kbd">Space</span></div>
       </section>`;
@@ -240,6 +255,7 @@
   function view() {
     if (!state) return '<section class="fin"><p class="sub">Connecting...</p></section>';
     switch (state.phase) {
+      case 'intro': return introView();
       case 'question': return questionView();
       case 'reveal': return revealView();
       case 'finished': return finishedView();
@@ -261,7 +277,7 @@
   // ---------- the stage ----------
   // Podium elements are kept between updates (not rebuilt), so the lights can fade and flicker smoothly.
   function renderStage() {
-    const show = state && state.phase !== 'lobby';
+    const show = state && state.phase !== 'lobby' && state.phase !== 'intro';
     $stage.hidden = !show;
     if (!show) { $stage.innerHTML = ''; return; }
     const list = state.players.filter((p) => p.status !== 'watching');
@@ -273,7 +289,7 @@
         el = document.createElement('div');
         el.className = 'pod';
         el.dataset.pid = p.id;
-        el.innerHTML = '<div class="cone"></div><div class="av"></div><div class="nm"></div><div class="tag"></div>';
+        el.innerHTML = '<div class="cone"></div><div class="av"></div><div class="nm"></div><div class="tag"></div><div class="pass">PASS</div>';
       }
       if ($stage.children[idx] !== el) $stage.insertBefore(el, $stage.children[idx] || null);
 
@@ -290,11 +306,13 @@
       av.style.setProperty('--c', p.color);
       el.querySelector('.nm').textContent = p.name;
       el.querySelector('.nm').title = p.name;
+      el.querySelector('.pass').hidden = !(p.hasPass && !off && state.phase !== 'finished' && !p.passed);
 
       const tag = el.querySelector('.tag');
       let text = '';
       let cls = 'tag';
-      if (!p.connected && !off) text = 'Away';
+      if (p.passed && !off) { text = 'Passed'; cls += ' passed'; }
+      else if (!p.connected && !off) text = 'Away';
       else if (state.phase === 'question' && p.status === 'alive') {
         if (p.locked) { text = 'Locked in'; cls += ' locked'; } else if (p.answered) text = 'Choosing';
       } else if (state.phase === 'reveal' && (p.status !== 'out' || p.justOut) && p.typed !== null && p.typed !== undefined) {
@@ -321,7 +339,8 @@
     const rem = Math.max(0, endAt - Date.now());
     fill.style.transform = `scaleX(${Math.min(1, rem / (state.settings.timerSeconds * 1000))})`;
     const sec = Math.ceil(rem / 1000);
-    secs.textContent = sec;
+    secs.textContent = sec > 0 ? sec : 'Waiting for the last answers';
+    secs.classList.toggle('waiting', sec === 0);
     const low = rem <= 10000;
     document.getElementById('bar').classList.toggle('low', low);
     secs.style.color = low ? 'var(--coral)' : '';
@@ -340,6 +359,7 @@
     if (!state) return;
     if (seq && !seq.done) { finishSeq(); return; } // skip ahead through the lights-out sequence
     if (state.phase === 'lobby') emit('start');
+    else if (state.phase === 'intro') emit('skipIntro');
     else if (state.phase === 'reveal') emit('next');
     else if (state.phase === 'finished') emit('reset');
   }
@@ -347,7 +367,6 @@
   $app.addEventListener('click', (e) => {
     const el = e.target.closest('[data-act]');
     if (!el || el.disabled) return;
-    const v = el.dataset.v;
     switch (el.dataset.act) {
       case 'start': emit('start'); break;
       case 'next': emit('next'); break;
@@ -355,8 +374,6 @@
       case 'reveal': emit('reveal'); break;
       case 'kick': emit('kick', el.dataset.id); break;
       case 'reinstate': emit('reinstate', el.dataset.id); break;
-      case 'timer': emit('settings', { timerSeconds: Number(v) }); break;
-      case 'rounds': emit('settings', { rounds: Number(v) }); break;
       default: break;
     }
   });

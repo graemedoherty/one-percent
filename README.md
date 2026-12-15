@@ -77,3 +77,12 @@ With the server running (restart it first so it's empty), run `npm test` in a se
 - On the TV, every portrait runs along the bottom of the start screen: dim until that person joins, lit with their name once they do.
 - The join QR code is white on transparent. Press **Q** on the host screen to switch to a standard black-on-white code if a phone camera struggles with it. The address is printed beneath it too.
 - The host image is `public/img/host.png`.
+
+## How a game runs now
+
+- Always ten rounds: 90%, 80%, 70%, 60%, 50%, 40%, 30%, 20%, 10%, then the 1% question. There are no settings on the start screen.
+- Each round opens with a "Here is the 90% question" card, then the question. The 60-second bar is only a guide: the round ends as soon as everyone still playing has locked in an answer (or played a pass). If someone is slow, **Reveal now** or Space ends it.
+- After the round: "Time's up", a long drum roll, then the answer and percentage, then the wrong players' lights go out one by one.
+- Passes: everyone starts with one. A player can play it instead of answering to skip a question safely. It can't be used on the 1% question, and anyone who reaches the 1% with their pass unused keeps their stake even if they get it wrong (shown as "kept stake" in the results).
+- Teams: on the phone, tick more than one face. That phone plays as one team under the names "Graeme & Ella", with one answer and one pass between them.
+- Snow falls over every screen. Press Q on the TV for a black-on-white QR code.
