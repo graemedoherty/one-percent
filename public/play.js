@@ -24,7 +24,7 @@
   // auto = silent re-join with a saved token only. It never sends a name, so an unknown token
   // can't create a fresh player with a random emoji; the person just sees the face picker.
   function tryJoin(name, portrait, auto) {
-    socket.emit('join', { name: auto ? '' : name, token: store.get('opc-token'), portrait: portrait || undefined }, (res) => {
+    socket.emit('join', { name: auto ? '' : name, token: store.get('opc-token'), portraits: portrait && portrait.length ? [].concat(portrait) : undefined }, (res) => {
       if (res && res.ok) {
         store.set('opc-token', res.token);
         if (name) store.set('opc-name', name);
@@ -63,12 +63,12 @@
       <form class="join" data-form="join" autocomplete="off">
         <div class="mark">${dotGrid(1)}<div class="num">1%</div></div>
         <h1>Family 1% Quiz</h1>
-        ${family.length ? `<p class="dim">Tap your face, then join.</p>
-        <div class="faces" role="radiogroup" aria-label="Who are you?">${family.map((f) => `
-          <label class="face"><input type="radio" name="portrait" value="${esc(f.id)}" data-name="${esc(f.name)}"><img src="${esc(f.url)}" alt="${esc(f.name || 'Portrait')}"></label>`).join('')}</div>
+        ${family.length ? `<p class="dim">Tap your face. Sharing this phone? Tap everyone playing on it and you'll be a team.</p>
+        <div class="faces" role="group" aria-label="Who is playing on this phone?">${family.map((f) => `
+          <label class="face"><input type="checkbox" name="portrait" value="${esc(f.id)}" data-name="${esc(f.name)}"><img src="${esc(f.url)}" alt="${esc(f.name || 'Portrait')}"><span class="fname">${esc(f.name)}</span></label>`).join('')}</div>
         <p class="dim">Or type a name if you're not in the pictures.</p>` : '<p class="dim">Type your name to join the game on the big screen.</p>'}
         <label class="sr-only" for="name">Your name</label>
-        <input id="name" name="name" maxlength="14" placeholder="Your name" value="${esc(saved)}" autocapitalize="words" autocomplete="off" enterkeyhint="go">
+        <input id="name" name="name" maxlength="24" placeholder="Your name" value="${esc(saved)}" autocapitalize="words" autocomplete="off" enterkeyhint="go">
         ${joinError ? `<p class="err" role="alert">${esc(joinError)}</p>` : ''}
         <button class="btn primary" type="submit">Join the game</button>
       </form>`;
@@ -114,22 +114,47 @@
           autocomplete="off" enterkeyhint="done"${me.locked ? ' disabled' : ''}>
         <button class="btn primary" type="submit"${me.locked ? ' disabled' : ''}>${me.locked ? 'Locked in' : 'Lock in answer'}</button>
       </form>
-      ${me.locked ? '<p class="dim hint">Waiting for the timer or for everyone to lock in.</p>' : `<p class="dim hint">${num ? 'The answer is a number.' : 'Type your answer.'} You can keep editing until you lock in.</p>`}`;
+      ${me.locked ? '<p class="dim hint">Waiting for everyone to answer.</p>' : `<p class="dim hint">${num ? 'The answer is a number.' : 'Type your answer.'} You can keep editing until you lock in.</p>`}`;
+  }
+
+  function introView() {
+    const last = state.tier === 1;
+    return `
+      <section class="stage intro">
+        <p class="dim">${last ? 'Now, the final question' : 'Here is the'}</p>
+        <h1 class="pctbig">${state.tier}%</h1>
+        <p class="dim">question${last ? '. No passes on this one.' : ''}</p>
+        <div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>
+      </section>`;
+  }
+
+  // Everyone starts with one pass: play it to skip a question safely (not on the 1%).
+  function passBar(me) {
+    if (me.passed) return '<p class="chip passed">You played your pass. You\'re safe this round.</p>';
+    if (state.finalRound) return me.passes > 0 ? '<p class="chip">No passes on the 1% question. You still have yours, so you keep your stake even if you get this wrong.</p>' : '';
+    return state.canPass ? '<button class="btn pass" data-act="pass">Use my pass (skip safely, one per game)</button>' : '';
   }
 
   function questionView() {
     const { me, question: q } = state;
+    if (me.passed) {
+      return `
+      <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds} &middot; ${state.tier}%</span><span id="secs" class="secs">&nbsp;</span></header>
+      <div class="bar" id="bar"><i id="barfill"></i></div>
+      <section class="stage"><h1>Pass played</h1>${passBar(me)}<p class="dim">Waiting for everyone else to answer.</p></section>`;
+    }
     if (q.input) {
       return `
-      <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span><span id="secs" class="secs">&nbsp;</span></header>
+      <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds} &middot; ${state.tier}%</span><span id="secs" class="secs">&nbsp;</span></header>
       <div class="bar" id="bar"><i id="barfill"></i></div>
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
       ${picture(q, false)}
-      ${openForm(q, me)}`;
+      ${openForm(q, me)}
+      ${passBar(me)}`;
     }
     return `
-      <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span><span id="secs" class="secs">&nbsp;</span></header>
+      <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds} &middot; ${state.tier}%</span><span id="secs" class="secs">&nbsp;</span></header>
       <div class="bar" id="bar"><i id="barfill"></i></div>
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
@@ -141,7 +166,8 @@
           </button>`).join('')}
       </div>
       <button class="btn primary" data-act="lock"${me.selection === null || me.locked ? ' disabled' : ''}>${me.locked ? 'Locked in' : 'Lock in answer'}</button>
-      ${me.locked ? '<p class="dim hint">Waiting for the timer or for everyone to lock in.</p>' : '<p class="dim hint">Tap an answer, then lock it in. You can change your mind until you lock in.</p>'}`;
+      ${me.locked ? '<p class="dim hint">Waiting for everyone to answer.</p>' : '<p class="dim hint">Tap an answer, then lock it in. You can change your mind until you lock in.</p>'}
+      ${passBar(me)}`;
   }
 
   // The TV is still running its lights-out sequence: hold the verdict so nobody finds out from their own phone first.
@@ -151,7 +177,7 @@
       <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span></header>
       <section class="stage">
         <div class="avatar" style="background:${esc(me.color)}">${avatar(me.avatar)}</div>
-        <h1>${me.selection === null ? 'Time is up' : (q.input ? 'You answered' : `You chose ${letters[me.selection]}`)}</h1>
+        <h1>${me.passed ? 'You played your pass' : me.selection === null ? 'Time is up' : (q.input ? 'You answered' : `You chose ${letters[me.selection]}`)}</h1>
         ${me.selection === null ? '' : `<p class="dim">${esc(q.input ? me.selection : q.options[me.selection])}</p>`}
         <div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>
         <p class="dim">Eyes on the TV...</p>
@@ -166,7 +192,8 @@
     let head = me.lastCorrect ? 'You got it right' : 'Not this time';
     let sub = me.status === 'alive' ? '' : 'Playing along for fun.';
     if (me.status === 'alive' && me.lastCorrect) { tone = 'good'; head = "You're still in"; sub = 'Nice work.'; }
-    if (justOut) { tone = 'bad'; head = "You're out"; sub = me.selection === null ? "You didn't give an answer in time." : 'That was the wrong answer.'; }
+    if (me.passed) { tone = 'good'; head = 'Pass played'; sub = "You skipped this one and you're safe."; }
+    if (justOut) { tone = 'bad'; head = "You're out"; sub = me.selection === null ? "You didn't give an answer." : 'That was the wrong answer.'; if (me.stake) sub += ' You never used your pass, so you keep your stake.'; }
     if (me.status !== 'alive' && !justOut && me.lastCorrect) tone = 'good';
 
     let endNote = '';
@@ -212,7 +239,7 @@
           <li class="${p.name === me.name ? 'me ' : ''}${p.rank === 1 ? 'first' : ''}">
             <span class="rank">${p.rank}</span><span class="em">${avatar(p.avatar)}</span>
             <span class="grow">${esc(p.name)}</span>
-            <span class="meta">${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</span>
+            <span class="meta">${p.survived ? 'Survived' : `Out in round ${p.outRound}${p.stake ? ' (kept stake)' : ''}`}</span>
           </li>`).join('')}
       </ol>
       <p class="dim hint">The host can start another game any time.</p>`;
@@ -222,6 +249,7 @@
     if (kicked) return kickedView();
     if (!joined || !state) return joinView();
     switch (state.phase) {
+      case 'intro': return introView();
       case 'question': return questionView();
       case 'reveal': return revealView();
       case 'finished': return finishedView();
@@ -244,7 +272,7 @@
     if (!fill || !secs || !state) return;
     const rem = Math.max(0, endAt - Date.now());
     fill.style.transform = `scaleX(${Math.min(1, rem / (state.timerSeconds * 1000))})`;
-    secs.textContent = Math.ceil(rem / 1000);
+    secs.textContent = state.phase === 'question' && rem === 0 ? '' : Math.ceil(rem / 1000);
     document.getElementById('bar').classList.toggle('low', rem <= 10000);
   }
   setInterval(tick, 200);
@@ -263,15 +291,16 @@
     e.preventDefault();
     const fd = new FormData(e.target);
     kicked = false;
-    tryJoin(String(fd.get('name') || '').trim(), fd.get('portrait'));
+    tryJoin(String(fd.get('name') || '').trim(), fd.getAll('portrait'));
   });
 
   // Picking a face fills in their name, if family.json has one.
   $app.addEventListener('change', (e) => {
     if (e.target.name !== 'portrait') return;
-    const nm = e.target.dataset.name;
+    // Ticked faces fill in the name: "Graeme" or "Graeme & Ella" (a team on one phone).
+    const names = [...document.querySelectorAll('input[name="portrait"]:checked')].map((x) => x.dataset.name).filter(Boolean);
     const input = document.getElementById('name');
-    if (nm && input) input.value = nm;
+    if (input && names.length) input.value = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
   });
 
   $app.addEventListener('click', (e) => {
@@ -279,6 +308,7 @@
     if (!el || el.disabled) return;
     const act = el.dataset.act;
     if (act === 'pick') socket.emit('answer', Number(el.dataset.i));
+    if (act === 'pass') { if (window.confirm('Use your one pass on this question?')) socket.emit('pass'); }
     if (act === 'lock') { socket.emit('lock'); if (navigator.vibrate) navigator.vibrate(30); }
     if (act === 'rejoin') { kicked = false; joinError = ''; render(); }
   });

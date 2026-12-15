@@ -4,7 +4,13 @@ window.OPC = {
 
   // An avatar is either an emoji or the path of a portrait picture.
   avatar(a) {
-    return typeof a === 'string' && a.startsWith('/family/') ? `<img src="${OPC.esc(a)}" alt="">` : OPC.esc(a);
+    if (typeof a === 'string' && a.startsWith('/family/')) {
+      const urls = a.split(',');
+      if (urls.length === 1) return `<img src="${OPC.esc(a)}" alt="">`;
+      // a team sharing one phone: their faces side by side in the one frame
+      return `<span class="team t${Math.min(urls.length, 4)}">${urls.map((u) => `<img src="${OPC.esc(u)}" alt="">`).join('')}</span>`;
+    }
+    return OPC.esc(a);
   },
 
   esc(s) {

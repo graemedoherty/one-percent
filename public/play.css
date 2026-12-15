@@ -137,7 +137,19 @@
 .faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 10px; }
 .face { position: relative; display: block; aspect-ratio: 1; cursor: pointer; }
 .face input { position: absolute; opacity: 0; inset: 0; }
-.face img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 3px solid rgba(255,255,255,.18); opacity: .62; transition: all .15s; }
+.face img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 3px solid rgba(255,255,255,.18); opacity: .62; transition: all .15s; }
 .face input:checked + img { opacity: 1; border-color: #ffd43b; box-shadow: 0 0 0 4px rgba(255,212,59,.35), 0 0 22px rgba(255,212,59,.5); transform: scale(1.06); }
 .avatar img, .board .em img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 .board .em { display: inline-grid; width: 1.9em; height: 1.9em; vertical-align: middle; place-items: center; }
+
+/* teams, passes, intro */
+.face { position: relative; }
+.face .fname { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0; text-align: center; font-size: .72rem; font-weight: 700; background: rgba(0,0,0,.55); color: #fff; border-radius: 0 0 10px 10px; }
+.face input:checked ~ .fname { background: #e9a925; color: #1a1204; }
+.avatar .team { border-radius: inherit; }
+.avatar .team img { border-radius: 0; }
+.btn.pass { margin-top: 12px; background: transparent; color: #ffd75e; border: 1px solid rgba(255,215,94,.6); }
+.chip.passed { color: #ffd75e; border-color: rgba(255,215,94,.5); }
+.stage.intro .pctbig { font-size: 5.5rem; margin: 0; font-family: 'Anton', Impact, sans-serif; color: #ffd75e; line-height: 1; }
+.snow { z-index: 0; }
+#app { position: relative; z-index: 1; }

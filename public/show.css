@@ -203,3 +203,72 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .fp .ph { width: calc(var(--u) * 206); height: calc(var(--u) * 206); border-radius: calc(var(--u) * 14); border-width: calc(var(--u) * 5); }
 .fp .fn { font-size: calc(var(--u) * 30); }
 .controls { bottom: calc(var(--u) * 356); }
+
+/* ---------- Christmas: snow, subtitle ---------- */
+.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.cover .special { margin-top: calc(var(--u) * 14); text-align: center; color: #fff; font-family: 'DM Sans', system-ui, sans-serif; font-weight: 500;
+  font-size: calc(var(--u) * 64); letter-spacing: .42em; text-transform: uppercase; text-shadow: 0 2px 18px rgba(0,0,0,.8); }
+
+/* ---------- top of the question screen: where we are on the 90% to 1% ladder ---------- */
+.ladder { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: .6rem; }
+.ladder .where { display: flex; align-items: baseline; gap: 1rem; }
+.ladder .tierbig { font-size: 3.4rem; line-height: 1; font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif; letter-spacing: .02em; }
+.ladder .qn { color: #fff; font-size: 1.1rem; letter-spacing: .22em; text-transform: uppercase; opacity: .85; }
+.rungs { list-style: none; display: flex; gap: .4rem; margin: 0; padding: 0; }
+.rungs li { min-width: 2.6rem; text-align: center; padding: .25rem .5rem; border-radius: 6px; font-size: .85rem; font-weight: 700;
+  color: rgba(255,255,255,.4); border: 1px solid rgba(255,255,255,.18); background: rgba(0,0,0,.35); }
+.rungs li.done { color: rgba(255,215,94,.55); border-color: rgba(255,215,94,.3); }
+.rungs li.now { color: #1a1204; background: linear-gradient(#ffe28a, #e9a925); border-color: #ffd75e; box-shadow: 0 0 14px rgba(255,190,60,.7); transform: scale(1.12); }
+.time.waiting { font-size: 1.1rem; letter-spacing: .08em; opacity: .85; }
+.bar { height: .7rem; }
+
+/* ---------- "Here is the 90% question" ---------- */
+.intro { position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; animation: introIn .7s ease-out both; }
+.intro .kick2 { color: #fff; font-size: calc(var(--u) * 64); letter-spacing: .4em; text-transform: uppercase; text-shadow: 0 2px 20px #000; }
+.intro .pctbig { font-size: calc(var(--u) * 520); line-height: 1.02; font-family: 'Anton', Impact, 'Arial Narrow Bold', sans-serif; }
+.intro .pctbig span { font-size: .62em; margin-left: .04em; }
+.intro .introsub { margin-top: calc(var(--u) * 26); color: rgba(255,255,255,.7); font-size: calc(var(--u) * 34); letter-spacing: .25em; text-transform: uppercase; }
+@keyframes introIn { from { opacity: 0; transform: scale(1.12); } to { opacity: 1; transform: none; } }
+
+/* ---------- tension before the lights go out ---------- */
+.timesup { font-family: 'Anton', Impact, sans-serif; font-size: 2.6rem; letter-spacing: .3em; text-transform: uppercase; color: #ff6a4d; text-shadow: 0 0 24px rgba(255,80,40,.7); animation: pulse 0.9s ease-in-out infinite; margin: .2rem 0 .4rem; }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* ---------- passes ---------- */
+.pod .pass { position: relative; z-index: 1; margin-top: .25rem; font-size: .62rem; font-weight: 800; letter-spacing: .18em; color: #1a1204; background: linear-gradient(#ffe28a, #e9a925); padding: .08rem .45rem; border-radius: 4px; }
+.pod .tag.passed { background: rgba(255,215,94,.18); color: #ffd75e; border: 1px solid rgba(255,215,94,.5); }
+
+/* ---------- team (two or more faces in one frame) ---------- */
+.team { display: grid; width: 100%; height: 100%; grid-template-columns: repeat(2, 1fr); overflow: hidden; border-radius: inherit; }
+.team.t1 { grid-template-columns: 1fr; }
+.team.t3 { grid-template-columns: repeat(3, 1fr); }
+.team img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; border-radius: 0 !important; }
+.fp .tm { font-size: calc(var(--u) * 20); color: rgba(255,255,255,.6); margin-top: calc(var(--u) * -2); }
+.openq { min-height: 9.5rem; gap: .3rem; padding: .6rem 1rem; }
+.openq .big { font-size: 2.7rem; }
+.ladder .tierbig { font-size: 3rem; }
+
+/* keep everything clear of the contestants' podiums along the bottom */
+.ladder .qn { white-space: nowrap; font-size: 1rem; }
+.ladder .tierbig { font-size: 2.6rem; }
+.timesup { margin: 0; font-size: 2.2rem; }
+.rv .ladder, .q .ladder { margin-bottom: .2rem; }
+
+/* tighter question screen so the answers always clear the podiums */
+.q { gap: .55rem; }
+.q .qtext { font-size: 2.1rem; padding-top: .7rem; padding-bottom: .7rem; }
+.q .opts.grid:not(.row) .opt, .q .opts.list .opt { padding-top: .45rem; padding-bottom: .45rem; font-size: 1.5rem; }
+.q .top .time { font-size: 1.8rem; }
+.q .top { align-items: center; }
+.rv { gap: 1.6rem; }
+.rv .qtext { font-size: 1.5rem; padding-top: .5rem; padding-bottom: .5rem; }
+.rv .why { font-size: 1.1rem; }
+.rv { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.rv .left { min-width: 0; }
+.rungs { flex-wrap: nowrap; }
+.rungs li { min-width: 0; padding: .25rem .45rem; }
+.rv .ladder .qn { display: none; }
+.panel .big { font-size: 2.3rem; line-height: 1.1; }
+.rv .ladder { min-width: 0; }
+.rv .rungs { min-width: 0; flex: 1 1 0; justify-content: flex-end; }
+.rv .rungs li { flex: 1 1 0; font-size: .75rem; padding: .2rem 0; }

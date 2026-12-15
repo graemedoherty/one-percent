@@ -95,6 +95,7 @@ hostNs.on('connection', (socket) => {
   socket.on('start', (_, ack) => reply(ack, game.start()));
   socket.on('next', (_, ack) => { game.next(); reply(ack); });
   socket.on('reveal', (_, ack) => { game.forceReveal(); reply(ack); });
+  socket.on('skipIntro', (_, ack) => { game.skipIntro(); reply(ack); });
   socket.on('reinstate', (id, ack) => { game.reinstate(id); reply(ack); });
   socket.on('revealDone', () => game.revealDone());
   socket.on('reset', (_, ack) => { game.reset(); reply(ack); });
@@ -112,9 +113,13 @@ const bump = (token, d) => {
 
 playNs.on('connection', (socket) => {
   socket.on('join', (data, ack) => {
-    const { name, token, portrait } = data || {};
-    const pick = readFamily().find((f) => f.id === portrait);
-    const res = game.join(name || (pick && pick.name) || '', token, pick ? pick.url : undefined);
+    const { name, token, portrait, portraits } = data || {};
+    // One phone can play for several people (a team): the faces they ticked, in the order the family list shows them.
+    const wanted = [].concat(portraits || portrait || []);
+    const picks = readFamily().filter((f) => wanted.includes(f.id));
+    const names = picks.map((f) => f.name).filter(Boolean);
+    const teamName = names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0];
+    const res = game.join(name || teamName || '', token, picks.map((f) => f.url));
     if (!res.ok) return typeof ack === 'function' && ack({ ok: false, error: res.error });
     if (socket.data.token) bump(socket.data.token, -1);
     socket.data.token = res.player.token;
@@ -124,6 +129,7 @@ playNs.on('connection', (socket) => {
     socket.emit('state', game.playerState(res.player.token));
   });
   socket.on('answer', (choice) => { if (socket.data.token) game.select(socket.data.token, choice); });
+  socket.on('pass', () => { if (socket.data.token) game.usePass(socket.data.token); });
   socket.on('lock', (text) => { if (socket.data.token) game.lock(socket.data.token, text); });
   socket.on('disconnect', () => {
     const t = socket.data.token;
