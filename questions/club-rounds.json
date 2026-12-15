@@ -1,0 +1,1310 @@
+[
+  {
+    "id": "c01-01",
+    "tier": 90,
+    "kind": "anagram-creature",
+    "text": "Which of these is NOT an anagram of a creature?",
+    "options": [
+      "SNEAK",
+      "LOIN",
+      "BULB",
+      "LUGS"
+    ],
+    "answer": 2,
+    "explanation": "SNEAK is SNAKE, LOIN is LION and LUGS is SLUG."
+  },
+  {
+    "id": "c01-02",
+    "tier": 90,
+    "kind": "hidden-weather",
+    "text": "Which of these does NOT have a type of weather in it?",
+    "options": [
+      "RHINOCEROS",
+      "STRAINER",
+      "MISUNDERSTAND",
+      "HEADMISTRESS"
+    ],
+    "answer": 0,
+    "explanation": "STRAINER has RAIN, MISUNDERSTAND has SUN and HEADMISTRESS has MIST."
+  },
+  {
+    "id": "c01-03",
+    "tier": 90,
+    "kind": "legs",
+    "text": "Which of these has the most legs?",
+    "options": [
+      "Seven bald eagles",
+      "Five spotty dogs",
+      "Three hairy spiders"
+    ],
+    "answer": 2,
+    "explanation": "Eagles 14, dogs 20, spiders 24."
+  },
+  {
+    "id": "c01-04",
+    "tier": 90,
+    "kind": "riddle-today",
+    "text": "What is the yesterday of tomorrow and the tomorrow of yesterday?",
+    "options": [
+      "Yesterday",
+      "Today",
+      "Tomorrow"
+    ],
+    "answer": 1,
+    "explanation": "Tomorrow's yesterday is today, and yesterday's tomorrow is today."
+  },
+  {
+    "id": "c01-05",
+    "tier": 90,
+    "kind": "alphabetical-order",
+    "text": "When sorted into alphabetical order, which of these would come first?",
+    "options": [
+      "Red Lorry",
+      "Yellow Lorry",
+      "Red Lolly",
+      "Yellow Lolly"
+    ],
+    "answer": 2,
+    "explanation": "Red Lolly: \"Lol\" comes before \"Lor\"."
+  },
+  {
+    "id": "c01-06",
+    "tier": 90,
+    "kind": "missing-vowel",
+    "text": "Which of the five vowels is missing from this question?",
+    "input": "text",
+    "answers": [
+      "a",
+      "the letter a",
+      "letter a"
+    ],
+    "explanation": "The question has E, I, O and U in it, but no A."
+  },
+  {
+    "id": "c01-07",
+    "tier": 90,
+    "kind": "anagram-colour",
+    "text": "Which of these is NOT an anagram of a colour?",
+    "options": [
+      "SLIVER",
+      "LUBE",
+      "GENRE",
+      "RIPPLE"
+    ],
+    "answer": 3,
+    "explanation": "SLIVER is SILVER, LUBE is BLUE and GENRE is GREEN. RIPPLE has no U, so it is not PURPLE."
+  },
+  {
+    "id": "c01-08",
+    "tier": 90,
+    "kind": "vowel-removal",
+    "text": "If a young cat is a KTTN, what is a young dog?",
+    "input": "text",
+    "answers": [
+      "pppy"
+    ],
+    "explanation": "The vowels are removed: KITTEN becomes KTTN and PUPPY becomes PPPY."
+  },
+  {
+    "id": "c01-09",
+    "tier": 90,
+    "kind": "anagram-phrase",
+    "text": "Make TWO words using all these jumbled-up letters: STOWRODW",
+    "input": "text",
+    "answers": [
+      "two words",
+      "twowords"
+    ],
+    "explanation": "The letters spell TWO WORDS."
+  },
+  {
+    "id": "c01-10",
+    "tier": 90,
+    "kind": "riddle-name",
+    "text": "Larry's father has four sons. Three are called Rick, Nick and Mick. What is the name of his fourth son?",
+    "input": "text",
+    "answers": [
+      "larry"
+    ],
+    "explanation": "The question starts with \"Larry's father\", so the fourth son is Larry."
+  },
+  {
+    "id": "c02-01",
+    "tier": 80,
+    "kind": "hidden-word",
+    "text": "What type of meat can be found in SHAMPOO?",
+    "input": "text",
+    "answers": [
+      "ham"
+    ],
+    "explanation": "sHAMpoo."
+  },
+  {
+    "id": "c02-02",
+    "tier": 80,
+    "kind": "letter-names",
+    "text": "Which of these is NOT a girl's name?",
+    "options": [
+      "LC",
+      "EW",
+      "KT",
+      "IV"
+    ],
+    "answer": 1,
+    "explanation": "LC sounds like Elsie, KT like Katie and IV like Ivy."
+  },
+  {
+    "id": "c02-03",
+    "tier": 80,
+    "kind": "song-count",
+    "text": "If you were singing \"Happy Birthday\" to someone named Happy, how many times would you sing the word \"Happy\"?",
+    "input": "number",
+    "answers": [
+      "5"
+    ],
+    "explanation": "Once in each of the four lines, plus once in their name: \"Happy birthday dear Happy\"."
+  },
+  {
+    "id": "c02-04",
+    "tier": 80,
+    "kind": "alphabetical-letters",
+    "text": "The letters of which of these words are NOT in alphabetical order?",
+    "options": [
+      "ABHOR",
+      "ACCENT",
+      "ALLIGATOR",
+      "ACCOST"
+    ],
+    "answer": 2,
+    "explanation": "In ALLIGATOR, the I comes after the L, which breaks the order."
+  },
+  {
+    "id": "c02-05",
+    "tier": 80,
+    "kind": "reversed",
+    "text": "Which of these is \"reversed\" in reverse?",
+    "options": [
+      "DESVERER",
+      "DEVRESER",
+      "DEVSERER",
+      "DESREVER"
+    ],
+    "answer": 3,
+    "explanation": "REVERSED backwards is DESREVER."
+  },
+  {
+    "id": "c02-06",
+    "tier": 80,
+    "kind": "sound-code",
+    "text": "The sentence below is a code. If you crack it, it is referring to which animal? SEE O DOUBLE U",
+    "input": "text",
+    "answers": [
+      "cow"
+    ],
+    "explanation": "SEE is C, then O, then DOUBLE U is W: COW."
+  },
+  {
+    "id": "c02-07",
+    "tier": 80,
+    "kind": "count-sevens",
+    "text": "How many 7s are there in the following sequence? 71477Y771477Y77YV777V7Y7VY7",
+    "input": "number",
+    "answers": [
+      "15"
+    ],
+    "explanation": "Count every 7 in the string: 15."
+  },
+  {
+    "id": "c02-08",
+    "tier": 80,
+    "kind": "word-link",
+    "text": "What three-letter name forms a link between these two words? SLOPPY ___ BIDEN",
+    "input": "text",
+    "answers": [
+      "joe"
+    ],
+    "explanation": "Sloppy Joe and Joe Biden."
+  },
+  {
+    "id": "c02-09",
+    "tier": 80,
+    "kind": "opposites",
+    "text": "Find the opposites of the words below to make the title of a Christmas film. AWAY, ACCOMPANIED",
+    "input": "text",
+    "answers": [
+      "home alone"
+    ],
+    "explanation": "Opposite of away is home, and opposite of accompanied is alone."
+  },
+  {
+    "id": "c02-10",
+    "tier": 80,
+    "kind": "letter-pairs",
+    "text": "Which two-letter combination comes next in this pattern? AZ BY CX DW EV ??",
+    "input": "text",
+    "answers": [
+      "fu"
+    ],
+    "explanation": "First letter forward, last letter backward: A-Z, B-Y, C-X, D-W, E-V, F-U."
+  },
+  {
+    "id": "c03-01",
+    "tier": 70,
+    "kind": "extra-letters",
+    "text": "At doublet-deckert its mtost liketly tot bet at typte tof twhat?",
+    "options": [
+      "Bust",
+      "Waist",
+      "Ankle"
+    ],
+    "answer": 0,
+    "explanation": "Each word has an extra T. Take them out: \"A double-decker is most likely to be a type of what?\" A bus, and BUST is the closest answer on the list."
+  },
+  {
+    "id": "c03-02",
+    "tier": 70,
+    "kind": "cd-tracks",
+    "text": "A CD has 8 tracks, all of equal length. What track do you start on if you want to hear the second half of the CD?",
+    "input": "number",
+    "answers": [
+      "5"
+    ],
+    "explanation": "Tracks 1 to 4 are the first half, so the second half starts at track 5."
+  },
+  {
+    "id": "c03-03",
+    "tier": 70,
+    "kind": "calendar-day",
+    "text": "If day 1 is January 1st, in which month of the year is day 100?",
+    "input": "text",
+    "answers": [
+      "april"
+    ],
+    "explanation": "January, February and March add up to 90 or 91 days, so day 100 is in April."
+  },
+  {
+    "id": "c03-04",
+    "tier": 70,
+    "kind": "letter-count-numbers",
+    "text": "How many times does the letter A appear in the numbers from one to ninety-nine when they are spelt out?",
+    "input": "number",
+    "answers": [
+      "0"
+    ],
+    "explanation": "No number name from one to ninety-nine has an A in it."
+  },
+  {
+    "id": "c03-05",
+    "tier": 70,
+    "kind": "word-inside-word",
+    "text": "What well-known phrase do you get from cracking this code? BOTMESSAGETLE",
+    "input": "text",
+    "answers": [
+      "message in a bottle"
+    ],
+    "explanation": "MESSAGE is placed inside BOTTLE."
+  },
+  {
+    "id": "c03-06",
+    "tier": 70,
+    "kind": "repeated-letters",
+    "text": "Which of these does NOT contain any repeated letters?",
+    "options": [
+      "SINGULAR",
+      "INDIVIDUAL",
+      "UNIQUE"
+    ],
+    "answer": 0,
+    "explanation": "SINGULAR has 8 different letters. INDIVIDUAL repeats I and D, and UNIQUE repeats U."
+  },
+  {
+    "id": "c03-07",
+    "tier": 70,
+    "kind": "probability",
+    "text": "If a coin lands on heads 4 times, what are the chances it will land on heads next time?",
+    "options": [
+      "20%",
+      "50%",
+      "10%",
+      "25%"
+    ],
+    "answer": 1,
+    "explanation": "Every flip is independent, so it is still 50%."
+  },
+  {
+    "id": "c03-08",
+    "tier": 70,
+    "kind": "odd-one-out-rhyme",
+    "text": "Which of these is the odd one out?",
+    "options": [
+      "Coat",
+      "Cat",
+      "Mat",
+      "Bat",
+      "Hat"
+    ],
+    "answer": 0,
+    "explanation": "Coat does not rhyme with the others."
+  },
+  {
+    "id": "c03-09",
+    "tier": 70,
+    "kind": "alphabetical-months",
+    "text": "If January is Month 1, which of these comes first alphabetically?",
+    "options": [
+      "Month 6",
+      "Month 7",
+      "Month 8"
+    ],
+    "answer": 2,
+    "explanation": "Month 6 is June, Month 7 is July and Month 8 is August. Alphabetically: August, July, June."
+  },
+  {
+    "id": "c03-10",
+    "tier": 70,
+    "kind": "word-link",
+    "text": "What three-letter word links BAG, AFTERNOON and POT?",
+    "input": "text",
+    "answers": [
+      "tea"
+    ],
+    "explanation": "Tea bag, afternoon tea and teapot."
+  },
+  {
+    "id": "c04-01",
+    "tier": 60,
+    "kind": "sequence-gaps",
+    "text": "Which of these numbers replaces the question mark in this sequence? 42, ?, 62, 72",
+    "options": [
+      "32",
+      "52"
+    ],
+    "answer": 1,
+    "explanation": "The numbers go up by 10 each time."
+  },
+  {
+    "id": "c04-02",
+    "tier": 60,
+    "kind": "hidden-bird",
+    "text": "Which of these answers has a well-known bird in it?",
+    "options": [
+      "Bahrain",
+      "Botswana",
+      "Bolivia"
+    ],
+    "answer": 1,
+    "explanation": "BotSWANa has the word SWAN in it."
+  },
+  {
+    "id": "c04-03",
+    "tier": 60,
+    "kind": "palindromes",
+    "text": "Which of these is the odd one out?",
+    "options": [
+      "MUM",
+      "DAD",
+      "KID",
+      "NAN"
+    ],
+    "answer": 2,
+    "explanation": "KID is not a palindrome. The others read the same backwards."
+  },
+  {
+    "id": "c04-04",
+    "tier": 60,
+    "kind": "second-letters",
+    "text": "If you go by the second letters, which day of the week comes first alphabetically?",
+    "input": "text",
+    "answers": [
+      "saturday",
+      "sat"
+    ],
+    "explanation": "The second letters are o, u, e, h, r, a, u. The A in Saturday comes first."
+  },
+  {
+    "id": "c04-05",
+    "tier": 60,
+    "kind": "bike-spokes",
+    "text": "A bike wheel has 12 spokes. In total, how many gaps are there between them?",
+    "input": "number",
+    "answers": [
+      "12"
+    ],
+    "explanation": "Around a circle, 12 spokes make 12 gaps."
+  },
+  {
+    "id": "c04-06",
+    "tier": 60,
+    "kind": "missing-vowels",
+    "text": "n ths qstn wht s mssng?",
+    "input": "text",
+    "answers": [
+      "vowels",
+      "the vowels",
+      "vowel",
+      "all the vowels",
+      "aeiou"
+    ],
+    "explanation": "Every vowel has been removed from \"In this question what is missing?\"."
+  },
+  {
+    "id": "c04-07",
+    "tier": 60,
+    "kind": "anagram-holy",
+    "text": "Which of these is holy and made of \"satin\"?",
+    "options": [
+      "VICAR",
+      "PRIEST",
+      "SAINT"
+    ],
+    "answer": 2,
+    "explanation": "SAINT is an anagram of SATIN."
+  },
+  {
+    "id": "c04-08",
+    "tier": 60,
+    "kind": "initial-letters",
+    "text": "What are the next two letters in this everyday sequence? S S F T W ? ?",
+    "input": "text",
+    "answers": [
+      "t m",
+      "tm"
+    ],
+    "explanation": "The first letters of the days of the week backwards: Sunday, Saturday, Friday, Thursday, Wednesday, Tuesday, Monday."
+  },
+  {
+    "id": "c04-09",
+    "tier": 60,
+    "kind": "anagram-name",
+    "text": "The name of which pop singer is written below with all the letters in alphabetical order? ADEEEHNRS",
+    "input": "text",
+    "answers": [
+      "ed sheeran"
+    ],
+    "explanation": "The letters rearrange to ED SHEERAN."
+  },
+  {
+    "id": "c04-10",
+    "tier": 60,
+    "kind": "alphabet-value",
+    "text": "If A=1, B=2, C=3 and so on, what is the value of L + E + E?",
+    "input": "number",
+    "answers": [
+      "22"
+    ],
+    "explanation": "L is 12 and E is 5: 12 + 5 + 5 = 22."
+  },
+  {
+    "id": "c05-01",
+    "tier": 50,
+    "kind": "missing-letters",
+    "text": "What five-letter word is missing from the alphabet? ABCDEFHIJKMNPQSTUVWXZ",
+    "input": "text",
+    "answers": [
+      "glory"
+    ],
+    "explanation": "The missing letters are G, L, O, R and Y: GLORY."
+  },
+  {
+    "id": "c05-02",
+    "tier": 50,
+    "kind": "repeated-letters",
+    "text": "How many letters appear more than once in FISH AND CHIPS?",
+    "input": "number",
+    "answers": [
+      "3"
+    ],
+    "explanation": "I, S and H each appear twice."
+  },
+  {
+    "id": "c05-03",
+    "tier": 50,
+    "kind": "change-first-letter",
+    "text": "Which of these words can you NOT turn into the name of a country by changing the first letter?",
+    "options": [
+      "Logo",
+      "While",
+      "Petal",
+      "Trance"
+    ],
+    "answer": 2,
+    "explanation": "Logo becomes Togo, While becomes Chile and Trance becomes France."
+  },
+  {
+    "id": "c05-04",
+    "tier": 50,
+    "kind": "hidden-drink",
+    "text": "Which of these answers has a well-known drink in it?",
+    "options": [
+      "ROBOT",
+      "DALEK",
+      "CYBORG"
+    ],
+    "answer": 1,
+    "explanation": "dALEk has ALE in it."
+  },
+  {
+    "id": "c05-05",
+    "tier": 50,
+    "kind": "riddle-letter",
+    "text": "What occurs once in a minute, twice in a moment and never in a century?",
+    "input": "text",
+    "answers": [
+      "m",
+      "the letter m",
+      "letter m"
+    ],
+    "explanation": "The letter M."
+  },
+  {
+    "id": "c05-06",
+    "tier": 50,
+    "kind": "missing-letters",
+    "text": "Which two letters are missing from all of the following? NADA, MEROON, AMERI",
+    "input": "text",
+    "answers": [
+      "ca"
+    ],
+    "explanation": "CAnada, CAmeroon and AmeriCA."
+  },
+  {
+    "id": "c05-07",
+    "tier": 50,
+    "kind": "rhymes",
+    "text": "Which of these words does not rhyme with any English word that ends in \"ough\"?",
+    "options": [
+      "Cow",
+      "Poo",
+      "Wee"
+    ],
+    "answer": 2,
+    "explanation": "Cow rhymes with plough and poo rhymes with through. Nothing ending in \"ough\" rhymes with wee."
+  },
+  {
+    "id": "c05-08",
+    "tier": 50,
+    "kind": "largest-number",
+    "text": "Which of these is the largest number?",
+    "options": [
+      "1/3",
+      "0.0330",
+      "30% of 10",
+      "3/10",
+      "3.01"
+    ],
+    "answer": 4,
+    "explanation": "About 0.33, 0.033, 3, 0.3 and 3.01. The largest is 3.01."
+  },
+  {
+    "id": "c05-09",
+    "tier": 50,
+    "kind": "centre-letter",
+    "text": "Which character is literally at the centre of \"nothing\"?",
+    "input": "text",
+    "answers": [
+      "h",
+      "the letter h",
+      "letter h"
+    ],
+    "explanation": "NOTHING has 7 letters. The middle one is H."
+  },
+  {
+    "id": "c05-10",
+    "tier": 50,
+    "kind": "odd-one-out-endings",
+    "text": "Which of these is the odd one out?",
+    "options": [
+      "DAPPLE",
+      "SLIME",
+      "RABBIT",
+      "SPEAR"
+    ],
+    "answer": 2,
+    "explanation": "The others all end in the letter E."
+  },
+  {
+    "id": "c06-01",
+    "tier": 40,
+    "kind": "calendar-verb",
+    "text": "Which is the first month of the calendar year whose name is also a verb?",
+    "input": "text",
+    "answers": [
+      "march"
+    ],
+    "explanation": "January and February are not common verbs, but you can march."
+  },
+  {
+    "id": "c06-02",
+    "tier": 40,
+    "kind": "anagram-country",
+    "text": "Which of these words is the odd one out?",
+    "options": [
+      "Rain",
+      "Mail",
+      "Plane",
+      "Stale"
+    ],
+    "answer": 3,
+    "explanation": "Rain, Mail and Plane are anagrams of Iran, Mali and Nepal."
+  },
+  {
+    "id": "c06-03",
+    "tier": 40,
+    "kind": "anagram-pair",
+    "text": "Unscramble this pair to make two rhyming words: DONWER and DERUNTH",
+    "input": "text",
+    "answers": [
+      "wonder and thunder",
+      "wonder thunder",
+      "thunder and wonder",
+      "thunder wonder"
+    ],
+    "explanation": "WONDER and THUNDER."
+  },
+  {
+    "id": "c06-04",
+    "tier": 40,
+    "kind": "anagram-food",
+    "text": "The name of which Italian foodstuff is an anagram of a famous type of Spanish food?",
+    "input": "text",
+    "answers": [
+      "pasta"
+    ],
+    "explanation": "PASTA rearranges to TAPAS."
+  },
+  {
+    "id": "c06-05",
+    "tier": 40,
+    "kind": "anagram-link",
+    "text": "If planet Earth has a \"heart\", which body parts does Mars have?",
+    "input": "text",
+    "answers": [
+      "arms"
+    ],
+    "explanation": "Earth is an anagram of heart, and Mars is an anagram of arms."
+  },
+  {
+    "id": "c06-06",
+    "tier": 40,
+    "kind": "does-what-it-says",
+    "text": "Which of these words is NOT doing what it says? Type the word.",
+    "input": "text",
+    "answers": [
+      "underlined"
+    ],
+    "explanation": "FORWARD reads forwards, SDRAWKCAB is backwards, BOLD is bold, but UNDERLINED is not underlined.",
+    "image": "/qimg/c06-06.svg"
+  },
+  {
+    "id": "c06-07",
+    "tier": 40,
+    "kind": "word-link",
+    "text": "What type of vehicle can go before ITY, ISH and GUARD to make words?",
+    "input": "text",
+    "answers": [
+      "van",
+      "a van"
+    ],
+    "explanation": "Vanity, vanish and vanguard."
+  },
+  {
+    "id": "c06-08",
+    "tier": 40,
+    "kind": "name-sequence",
+    "text": "Which name would come next in this sequence? Marie, Annabelle, Norah, Olivia, Leah, ...",
+    "options": [
+      "Alison",
+      "Irene",
+      "Una",
+      "Elizabeth"
+    ],
+    "answer": 3,
+    "explanation": "Each name starts with the second letter of the one before: Leah leads to E, so Elizabeth."
+  },
+  {
+    "id": "c06-09",
+    "tier": 40,
+    "kind": "hidden-word-country",
+    "text": "Hail is consistently seen in which of these countries?",
+    "options": [
+      "Bangladesh",
+      "Cameroon",
+      "Thailand",
+      "Poland"
+    ],
+    "answer": 2,
+    "explanation": "T-HAIL-and."
+  },
+  {
+    "id": "c06-10",
+    "tier": 40,
+    "kind": "shift-code",
+    "text": "If DPGGFF is code for COFFEE, what drink is DPDPB code for?",
+    "input": "text",
+    "answers": [
+      "cocoa"
+    ],
+    "explanation": "Each code letter is one place after the real letter, so DPDPB is COCOA."
+  },
+  {
+    "id": "c07-01",
+    "tier": 30,
+    "kind": "anagram-pair",
+    "text": "Two words with the same five letters in a different order solve this code. What are they? Facial hair, baguette",
+    "input": "text",
+    "answers": [
+      "beard and bread",
+      "beard bread",
+      "bread and beard",
+      "bread beard"
+    ],
+    "explanation": "BEARD and BREAD."
+  },
+  {
+    "id": "c07-02",
+    "tier": 30,
+    "kind": "anagram-list",
+    "text": "Which make of car could be included in this list? STEAL, TALES, STALE, LEAST, SLATE, ?????",
+    "input": "text",
+    "answers": [
+      "tesla"
+    ],
+    "explanation": "TESLA uses the same five letters."
+  },
+  {
+    "id": "c07-03",
+    "tier": 30,
+    "kind": "vowel-count",
+    "text": "If Rhode Island has 4, California has 3 and Ohio has 2, which of these has 1?",
+    "options": [
+      "MISSISSIPPI",
+      "FLORIDA",
+      "NEW YORK"
+    ],
+    "answer": 0,
+    "explanation": "It is the number of different vowels. Mississippi only uses the vowel I."
+  },
+  {
+    "id": "c07-05",
+    "tier": 30,
+    "kind": "missing-letters-clothing",
+    "text": "What item of clothing can you slot into the gap to form a word? P A R _ _ _ S",
+    "input": "text",
+    "answers": [
+      "tie",
+      "a tie"
+    ],
+    "explanation": "PAR + TIE + S makes PARTIES."
+  },
+  {
+    "id": "c07-06",
+    "tier": 30,
+    "kind": "calendar-longest",
+    "text": "January, July and October all have 31 days, but which of these months is the longest?",
+    "input": "text",
+    "answers": [
+      "october"
+    ],
+    "explanation": "The clocks go back in October, so it has an extra hour."
+  },
+  {
+    "id": "c07-07",
+    "tier": 30,
+    "kind": "telephone-keypad",
+    "text": "What number do you get if you multiply all the numbers on a telephone keypad together?",
+    "input": "number",
+    "answers": [
+      "0"
+    ],
+    "explanation": "The keypad has a 0, so the answer is 0."
+  },
+  {
+    "id": "c07-08",
+    "tier": 30,
+    "kind": "hidden-numbers",
+    "text": "Which one of these words is the odd one out?",
+    "options": [
+      "Tone",
+      "Football",
+      "Freight",
+      "Fasten"
+    ],
+    "answer": 1,
+    "explanation": "Tone ends in ONE, Freight in EIGHT and Fasten in TEN."
+  },
+  {
+    "id": "c07-09",
+    "tier": 30,
+    "kind": "name-letters",
+    "text": "Seth's favourite flower is a Rose, Percy's is a Lilac and Olivia's is a Dahlia. What is Adrienne's?",
+    "options": [
+      "CROCUS",
+      "TULIP",
+      "ORCHID",
+      "HYACINTH"
+    ],
+    "answer": 3,
+    "explanation": "The number of letters in the flower matches the number of letters in the name. Adrienne has 8, and so does HYACINTH."
+  },
+  {
+    "id": "c07-10",
+    "tier": 30,
+    "kind": "letter-pair-fill",
+    "text": "What same pair of letters will complete this word? V _ _ L A T _ _ N",
+    "input": "text",
+    "answers": [
+      "io"
+    ],
+    "explanation": "VIOLATION."
+  },
+  {
+    "id": "c08-01",
+    "tier": 20,
+    "kind": "alphabet-code",
+    "text": "If A=1, B=2, C=3 and so on, what English county is this? 19, 21, 6, 6, 15, 12, 11",
+    "input": "text",
+    "answers": [
+      "suffolk"
+    ],
+    "explanation": "S, U, F, F, O, L, K."
+  },
+  {
+    "id": "c08-02",
+    "tier": 20,
+    "kind": "logic-trick",
+    "text": "If all of these are true, what does 5 equal? 1 = 5, 2 = 27, 3 = 125, 4 = 1880",
+    "input": "number",
+    "answers": [
+      "1"
+    ],
+    "explanation": "If 1 equals 5, then 5 equals 1. The rest does not matter."
+  },
+  {
+    "id": "c08-03",
+    "tier": 20,
+    "kind": "calendar-birthday",
+    "text": "Jack turned 17 yesterday and will turn 18 this year. What date is his birthday?",
+    "input": "text",
+    "answers": [
+      "december 31st",
+      "31st december",
+      "31 december",
+      "december 31",
+      "dec 31",
+      "31 dec"
+    ],
+    "explanation": "Today is January 1st, so he turned 17 yesterday, December 31st, and turns 18 on the next December 31st."
+  },
+  {
+    "id": "c08-04",
+    "tier": 20,
+    "kind": "letter-frequency",
+    "text": "Which letter of the alphabet is used most often in this question?",
+    "input": "text",
+    "answers": [
+      "t",
+      "the letter t",
+      "letter t"
+    ],
+    "explanation": "T appears 8 times, E 7 times."
+  },
+  {
+    "id": "c08-05",
+    "tier": 20,
+    "kind": "anagram-pair",
+    "text": "Unscramble this pair to make two rhyming words: CHAGUT and HUTGOTH",
+    "input": "text",
+    "answers": [
+      "caught and thought",
+      "caught thought",
+      "thought and caught",
+      "thought caught"
+    ],
+    "explanation": "CAUGHT and THOUGHT."
+  },
+  {
+    "id": "c08-06",
+    "tier": 20,
+    "kind": "shift-code",
+    "text": "If ENTQ is code for FOUR, what number is SVDMSX code for?",
+    "input": "number",
+    "answers": [
+      "20"
+    ],
+    "explanation": "Each code letter is one place before the real letter, so SVDMSX is TWENTY."
+  },
+  {
+    "id": "c08-07",
+    "tier": 20,
+    "kind": "reverse-alphabet",
+    "text": "If Z=1, Y=2, X=3, W=4, V=5 and so on, what is the total of the letters in BUZZ?",
+    "input": "number",
+    "answers": [
+      "33"
+    ],
+    "explanation": "B is 25, U is 6, Z is 1, Z is 1: 25 + 6 + 1 + 1 = 33."
+  },
+  {
+    "id": "c08-08",
+    "tier": 20,
+    "kind": "sequence-add",
+    "text": "What number replaces the question mark in this sequence? 3, 9, 12, 21, ?, 54, 87",
+    "input": "number",
+    "answers": [
+      "33"
+    ],
+    "explanation": "Add the two numbers before: 12 + 21 = 33."
+  },
+  {
+    "id": "c08-09",
+    "tier": 20,
+    "kind": "consecutive",
+    "text": "What is the lowest of four consecutive numbers that add up to 90?",
+    "input": "number",
+    "answers": [
+      "21"
+    ],
+    "explanation": "21 + 22 + 23 + 24 = 90."
+  },
+  {
+    "id": "c08-10",
+    "tier": 20,
+    "kind": "syllables",
+    "text": "What number between 1 and 100 has the most syllables when said out loud?",
+    "input": "number",
+    "answers": [
+      "77"
+    ],
+    "explanation": "Seventy-seven has 5 syllables."
+  },
+  {
+    "id": "c09-01",
+    "tier": 10,
+    "kind": "arith-trap",
+    "text": "A bat and a ball cost 1.10 euro in total. The bat costs 1 euro more than the ball. How many cent does the ball cost?",
+    "input": "number",
+    "answers": [
+      "5",
+      "0.05"
+    ],
+    "explanation": "If the ball is 5 cent, the bat is 1.05 euro, making 1.10 euro in total."
+  },
+  {
+    "id": "c09-02",
+    "tier": 10,
+    "kind": "letter-avoid",
+    "text": "What is the longest word in this question that contains not a single letter from the word MACKEREL?",
+    "input": "text",
+    "answers": [
+      "this"
+    ],
+    "explanation": "Words like \"question\" have an E, and \"what\", \"that\" and \"from\" use A, R or M. THIS uses none of M, A, C, K, E, R, L."
+  },
+  {
+    "id": "c09-03",
+    "tier": 10,
+    "kind": "alphabet-code",
+    "text": "If 1=A, 2=B, 3=C and so on, what word is spelt by this sum? 17 + 21 + 9 + 22 + 5 + 18",
+    "input": "text",
+    "answers": [
+      "quiver"
+    ],
+    "explanation": "Q, U, I, V, E, R."
+  },
+  {
+    "id": "c09-04",
+    "tier": 10,
+    "kind": "anagram-compass",
+    "text": "Which of these is the odd one out?",
+    "options": [
+      "GOAL",
+      "THORN",
+      "SHOUT",
+      "STEW"
+    ],
+    "answer": 0,
+    "explanation": "THORN is NORTH, SHOUT is SOUTH and STEW is WEST."
+  },
+  {
+    "id": "c09-05",
+    "tier": 10,
+    "kind": "shift-code",
+    "text": "If IBNTUFS is code for HAMSTER, what animal is CBEHFS code for?",
+    "input": "text",
+    "answers": [
+      "badger"
+    ],
+    "explanation": "Each code letter is one place after the real letter, so CBEHFS is BADGER."
+  },
+  {
+    "id": "c09-06",
+    "tier": 10,
+    "kind": "letter-sums",
+    "text": "If TWO and TWO equals 6, and TWO and THREE equals 8, what does TWO and FOUR equal?",
+    "input": "number",
+    "answers": [
+      "7"
+    ],
+    "explanation": "Add the number of letters in each word: 3 + 4 = 7."
+  },
+  {
+    "id": "c09-07",
+    "tier": 10,
+    "kind": "anagram-pair",
+    "text": "Two words with the same four letters in a different order solve this code. What are they? Fish, female relative",
+    "input": "text",
+    "answers": [
+      "tuna and aunt",
+      "aunt and tuna",
+      "tuna aunt",
+      "aunt tuna"
+    ],
+    "explanation": "TUNA and AUNT."
+  },
+  {
+    "id": "c09-08",
+    "tier": 10,
+    "kind": "word-inside-word",
+    "text": "What well-known phrase is represented here? SPIEKY",
+    "input": "text",
+    "answers": [
+      "pie in the sky"
+    ],
+    "explanation": "PIE is placed inside SKY."
+  },
+  {
+    "id": "c09-09",
+    "tier": 10,
+    "kind": "riddle-letter",
+    "text": "What do the end of Christmas and the beginning of Summer have in common?",
+    "input": "text",
+    "answers": [
+      "s",
+      "the letter s",
+      "letter s"
+    ],
+    "explanation": "Both are the letter S."
+  },
+  {
+    "id": "c09-10",
+    "tier": 10,
+    "kind": "digit-count",
+    "text": "When you count from 1 to 100, how many times does the digit 7 appear?",
+    "input": "number",
+    "answers": [
+      "20"
+    ],
+    "explanation": "Ten 7s in the units place (7, 17, ... 97) and ten in the tens place (70 to 79)."
+  },
+  {
+    "id": "c10-01",
+    "tier": 5,
+    "kind": "initial-letters",
+    "text": "What is the next letter in this sequence? T N E S S F F T T ?",
+    "input": "text",
+    "answers": [
+      "o"
+    ],
+    "explanation": "The first letters of the numbers from ten down to one. The last is ONE."
+  },
+  {
+    "id": "c10-02",
+    "tier": 5,
+    "kind": "logic-letters",
+    "text": "Logically, what letter replaces the question mark? 1 = O, 2 = W, 3 = R, 4 = ?",
+    "input": "text",
+    "answers": [
+      "r"
+    ],
+    "explanation": "O is the 1st letter of ONE, W the 2nd of TWO, R the 3rd of THREE, so the 4th letter of FOUR is R."
+  },
+  {
+    "id": "c10-03",
+    "tier": 5,
+    "kind": "letter-position",
+    "text": "If Anwar is 5, Rachel is 1 and Sarah is 3, what is Victoria?",
+    "input": "number",
+    "answers": [
+      "6"
+    ],
+    "explanation": "The number is the position of the letter R in the name. In Victoria, R is the 6th letter."
+  },
+  {
+    "id": "c10-04",
+    "tier": 5,
+    "kind": "alphabetical-months",
+    "text": "What two words replace the question marks? April, August, December, ?, January, July, June, ?, May, November, October",
+    "input": "text",
+    "answers": [
+      "february and march",
+      "february march",
+      "march and february",
+      "march february"
+    ],
+    "explanation": "The months are in alphabetical order, so February and March fill the gaps."
+  },
+  {
+    "id": "c10-05",
+    "tier": 5,
+    "kind": "anagram-name",
+    "text": "Unscramble the words below to find the name of a book and film character. AIMN OPPPRSY",
+    "input": "text",
+    "answers": [
+      "mary poppins"
+    ],
+    "explanation": "MARY POPPINS."
+  },
+  {
+    "id": "c10-06",
+    "tier": 5,
+    "kind": "syllables",
+    "text": "If \"World Wide Web\" = 3 and \"www\" = 9, what does \"Internet\" equal?",
+    "input": "number",
+    "answers": [
+      "3"
+    ],
+    "explanation": "It is the number of syllables said out loud: In-ter-net."
+  },
+  {
+    "id": "c10-07",
+    "tier": 5,
+    "kind": "time-intervals",
+    "text": "You had a packet of 15 mints and ate one every half hour. If you had the last mint at 3:30pm, at what time did you have the first mint?",
+    "input": "text",
+    "answers": [
+      "8:30am",
+      "8:30 am",
+      "8:30",
+      "8.30am",
+      "8.30"
+    ],
+    "explanation": "There are 14 half-hour gaps, which is 7 hours, so 8:30am."
+  },
+  {
+    "id": "c10-09",
+    "tier": 5,
+    "kind": "reversed-names",
+    "text": "If Anna is being herself, and Liam might be sent somewhere, what did Dennis do?",
+    "input": "text",
+    "answers": [
+      "sinned"
+    ],
+    "explanation": "Reverse the names: Anna is still Anna, Liam is Mail, Dennis is Sinned."
+  },
+  {
+    "id": "c10-10",
+    "tier": 5,
+    "kind": "hidden-saying",
+    "text": "What three-word saying is hidden within this code? 3S46T89R5E7N68G46T52H9",
+    "input": "text",
+    "answers": [
+      "strength in numbers"
+    ],
+    "explanation": "Take away the numbers and you are left with STRENGTH, with the numbers \"in\" it."
+  },
+  {
+    "id": "c11-01",
+    "tier": 1,
+    "kind": "initial-letters",
+    "text": "Work out what letters come next in this sequence: WOW LCN I _ _",
+    "input": "text",
+    "answers": [
+      "t s",
+      "ts"
+    ],
+    "explanation": "They are the first letters of the words in the question: Work Out What Letters Come Next In This Sequence."
+  },
+  {
+    "id": "c11-02",
+    "tier": 1,
+    "kind": "hidden-numbers",
+    "text": "What is the sum of all the numbers that can be seen in the sentence below? \"When Robin felt lonely, he would tend to go and hide in the height of the smooth reeds near the river.\"",
+    "input": "number",
+    "answers": [
+      "22"
+    ],
+    "explanation": "lONEly (1), tEN d (10), hEIGHT (8) and smooTH REEds (3) add up to 22."
+  },
+  {
+    "id": "c11-03",
+    "tier": 1,
+    "kind": "sequence-interleaved",
+    "text": "What number replaces the question mark in this sequence? 1 2 3 4 5 8 7 16 9 ?",
+    "input": "number",
+    "answers": [
+      "32"
+    ],
+    "explanation": "Two sequences are mixed together: the odd numbers, and the doubling numbers 2, 4, 8, 16, 32."
+  },
+  {
+    "id": "c11-04",
+    "tier": 1,
+    "kind": "month-code",
+    "text": "If January = 717, March = 5315 and June = 4624, what does August equal?",
+    "input": "number",
+    "answers": [
+      "6848"
+    ],
+    "explanation": "The number of letters, the month number, then the two multiplied: August is 6, 8, 48."
+  },
+  {
+    "id": "c11-05",
+    "tier": 1,
+    "kind": "initial-pairs",
+    "text": "What two letters complete this sequence? UN ON UE ED HU RI ??",
+    "input": "text",
+    "answers": [
+      "at"
+    ],
+    "explanation": "The days of the week without their first letter: Sun, Mon, Tue, Wed, Thu, Fri, Sat."
+  },
+  {
+    "id": "c11-06",
+    "tier": 1,
+    "kind": "family-logic",
+    "text": "Every year, Suzie spends Christmas with her family. She has as many brothers as sisters, but each brother has only half as many brothers as sisters. How many children are in her family?",
+    "input": "number",
+    "answers": [
+      "7"
+    ],
+    "explanation": "There are 4 girls (Suzie and 3 sisters) and 3 boys. Each brother has 2 brothers and 4 sisters."
+  },
+  {
+    "id": "c11-08",
+    "tier": 1,
+    "kind": "reversed-words",
+    "text": "What are the next two letters in this sequence? TNECREPE__",
+    "input": "text",
+    "answers": [
+      "no"
+    ],
+    "explanation": "It is ONE PERCENT backwards."
+  },
+  {
+    "id": "c11-09",
+    "tier": 1,
+    "kind": "anagram-insects",
+    "text": "The words below all share a pattern. What is it? TAN, PAWS, TANG, LEAF",
+    "input": "text",
+    "answers": [
+      "insects",
+      "anagrams of insects",
+      "bugs",
+      "anagrams of bugs",
+      "minibeasts"
+    ],
+    "explanation": "They are anagrams of insects: ANT, WASP, GNAT and FLEA."
+  },
+  {
+    "id": "c11-10",
+    "tier": 1,
+    "kind": "forty",
+    "text": "What is the first number that, when spelt out, has its letters in alphabetical order?",
+    "input": "text",
+    "answers": [
+      "forty",
+      "40"
+    ],
+    "explanation": "FORTY: F, O, R, T, Y."
+  }
+]

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300"><rect width="720" height="300" rx="16" fill="#f6f4ff"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="46" fill="#0e1330" text-anchor="middle">
+<text x="180" y="95" font-weight="400">FORWARD</text><text x="540" y="95" font-weight="400">UNDERLINED</text>
+<text x="180" y="215" font-weight="400">SDRAWKCAB</text><text x="540" y="215" font-weight="900">BOLD</text>
+<g font-size="26" fill="#5a6199" font-weight="700"><text x="40" y="95">A</text><text x="400" y="95">B</text><text x="40" y="215">C</text><text x="400" y="215">D</text></g></g></svg>
