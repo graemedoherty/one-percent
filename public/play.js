@@ -1,5 +1,5 @@
 (() => {
-  const { esc, dotGrid, letters } = window.OPC;
+  const { esc, dotGrid, letters, avatar } = window.OPC;
   const $app = document.getElementById('app');
   const $banner = document.getElementById('banner');
   const socket = io('/play');
@@ -18,8 +18,11 @@
   let lastHtml = '';
 
   // ---------- joining ----------
-  function tryJoin(name) {
-    socket.emit('join', { name: name || store.get('opc-name') || '', token: store.get('opc-token') }, (res) => {
+  let family = [];
+  fetch('/api/family').then((r) => r.json()).then((f) => { family = f; render(); }).catch(() => {});
+
+  function tryJoin(name, portrait) {
+    socket.emit('join', { name: name || store.get('opc-name') || '', token: store.get('opc-token'), portrait: portrait || undefined }, (res) => {
       if (res && res.ok) {
         store.set('opc-token', res.token);
         if (name) store.set('opc-name', name);
@@ -58,7 +61,10 @@
       <form class="join" data-form="join" autocomplete="off">
         <div class="mark">${dotGrid(1)}<div class="num">1%</div></div>
         <h1>Family 1% Quiz</h1>
-        <p class="dim">Type your name to join the game on the big screen.</p>
+        ${family.length ? `<p class="dim">Tap your face, then join.</p>
+        <div class="faces" role="radiogroup" aria-label="Who are you?">${family.map((f) => `
+          <label class="face"><input type="radio" name="portrait" value="${esc(f.id)}" data-name="${esc(f.name)}"><img src="${esc(f.url)}" alt="${esc(f.name || 'Portrait')}"></label>`).join('')}</div>
+        <p class="dim">Or type a name if you're not in the pictures.</p>` : '<p class="dim">Type your name to join the game on the big screen.</p>'}
         <label class="sr-only" for="name">Your name</label>
         <input id="name" name="name" maxlength="14" placeholder="Your name" value="${esc(saved)}" autocapitalize="words" autocomplete="off" enterkeyhint="go">
         ${joinError ? `<p class="err" role="alert">${esc(joinError)}</p>` : ''}
@@ -79,7 +85,7 @@
     const me = state.me;
     return `
       <section class="stage">
-        <div class="avatar" style="background:${esc(me.color)}">${me.avatar}</div>
+        <div class="avatar" style="background:${esc(me.color)}">${avatar(me.avatar)}</div>
         <h1>You're in, ${esc(me.name)}</h1>
         <p class="dim">${state.playerCount} ${state.playerCount === 1 ? 'player is' : 'players are'} here. The game starts when the host is ready.</p>
       </section>`;
@@ -142,7 +148,7 @@
     return `
       <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span></header>
       <section class="stage">
-        <div class="avatar" style="background:${esc(me.color)}">${me.avatar}</div>
+        <div class="avatar" style="background:${esc(me.color)}">${avatar(me.avatar)}</div>
         <h1>${me.selection === null ? 'Time is up' : (q.input ? 'You answered' : `You chose ${letters[me.selection]}`)}</h1>
         ${me.selection === null ? '' : `<p class="dim">${esc(q.input ? me.selection : q.options[me.selection])}</p>`}
         <div class="wait" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -202,7 +208,7 @@
       <ol class="board">
         ${rows.map((p) => `
           <li class="${p.name === me.name ? 'me ' : ''}${p.rank === 1 ? 'first' : ''}">
-            <span class="rank">${p.rank}</span><span class="em">${p.avatar}</span>
+            <span class="rank">${p.rank}</span><span class="em">${avatar(p.avatar)}</span>
             <span class="grow">${esc(p.name)}</span>
             <span class="meta">${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</span>
           </li>`).join('')}
@@ -253,9 +259,17 @@
     }
     if (e.target.dataset.form !== 'join') return;
     e.preventDefault();
-    const name = new FormData(e.target).get('name');
+    const fd = new FormData(e.target);
     kicked = false;
-    tryJoin(String(name || '').trim());
+    tryJoin(String(fd.get('name') || '').trim(), fd.get('portrait'));
+  });
+
+  // Picking a face fills in their name, if family.json has one.
+  $app.addEventListener('change', (e) => {
+    if (e.target.name !== 'portrait') return;
+    const nm = e.target.dataset.name;
+    const input = document.getElementById('name');
+    if (nm && input) input.value = nm;
   });
 
   $app.addEventListener('click', (e) => {

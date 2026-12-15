@@ -1,6 +1,7 @@
 'use strict';
 const http = require('http');
 const os = require('os');
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const QRCode = require('qrcode');
@@ -43,11 +44,22 @@ function isLocal(addr) {
 
 const joinUrl = `http://${lanAddress()}:${PORT}`;
 let qrDataUrl = '';
+let qrClassicUrl = '';
+
+// family.json lists the portraits (public/family/*.jpg). Name is optional: it fills the join form for that person.
+function readFamily() {
+  try {
+    const list = JSON.parse(fs.readFileSync(path.join(__dirname, 'family.json'), 'utf8'));
+    return list.filter((f) => f && f.id && f.file && fs.existsSync(path.join(PUBLIC, 'family', f.file)))
+      .map((f) => ({ id: String(f.id), name: String(f.name || '').slice(0, 14), url: `/family/${f.file}` }));
+  } catch (e) { return []; }
+}
 
 // ---------- http ----------
 const app = express();
 app.disable('x-powered-by');
 app.use(express.static(PUBLIC, { index: false }));
+app.get('/api/family', (req, res) => res.json(readFamily()));
 app.use('/qimg', express.static(path.join(__dirname, 'questions', 'img')));
 app.get('/favicon.ico', (req, res) => res.sendStatus(204));
 app.get('/', (req, res) => res.sendFile(path.join(PUBLIC, 'play.html')));
@@ -77,7 +89,7 @@ hostNs.use((socket, next) => {
 
 // ---------- host sockets ----------
 hostNs.on('connection', (socket) => {
-  socket.emit('info', { joinUrl, qr: qrDataUrl });
+  socket.emit('info', { joinUrl, qr: qrDataUrl, qrClassic: qrClassicUrl, family: readFamily() });
   socket.emit('state', game.hostState());
   const reply = (ack, result) => { if (typeof ack === 'function') ack(result || { ok: true }); };
   socket.on('start', (_, ack) => reply(ack, game.start()));
@@ -100,8 +112,9 @@ const bump = (token, d) => {
 
 playNs.on('connection', (socket) => {
   socket.on('join', (data, ack) => {
-    const { name, token } = data || {};
-    const res = game.join(name, token);
+    const { name, token, portrait } = data || {};
+    const pick = readFamily().find((f) => f.id === portrait);
+    const res = game.join(name || (pick && pick.name) || '', token, pick ? pick.url : undefined);
     if (!res.ok) return typeof ack === 'function' && ack({ ok: false, error: res.error });
     if (socket.data.token) bump(socket.data.token, -1);
     socket.data.token = res.player.token;
@@ -147,8 +160,9 @@ server.on('error', (e) => {
   process.exit(1);
 });
 
-QRCode.toDataURL(joinUrl, { margin: 1, width: 480, color: { dark: '#0b1020', light: '#ffffff' } })
-  .then((url) => { qrDataUrl = url; })
+QRCode.toDataURL(joinUrl, { margin: 0, width: 480, color: { dark: '#ffffffee', light: '#00000000' } })
+  .then((url) => { qrDataUrl = url; return QRCode.toDataURL(joinUrl, { margin: 1, width: 480, color: { dark: '#0b1020', light: '#ffffff' } }); })
+  .then((url) => { qrClassicUrl = url; })
   .catch((e) => console.error('QR code failed:', e.message))
   .finally(() => {
     server.listen(PORT, '0.0.0.0', () => {

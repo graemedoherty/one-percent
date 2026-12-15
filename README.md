@@ -69,3 +69,11 @@ Your family's real results per question are saved in `data/stats.json`, and http
 ## Test
 
 With the server running (restart it first so it's empty), run `npm test` in a second Terminal window. It plays a full game with fake phones. `node test/marking.test.js` and `node test/open.test.js` check typed-answer marking and game flow without a server.
+
+## Family portraits and the start screen
+
+- Put portraits in `public/family/` (p1.jpg … p6.jpg) and list them in `family.json`. Add each person's `name` if you like; it just pre-fills the join box.
+- On the phone, a player taps their face, then joins. Their portrait becomes their avatar everywhere. Guests who don't pick a face get an emoji.
+- On the TV, every portrait runs along the bottom of the start screen: dim until that person joins, lit with their name once they do.
+- The join QR code is white on transparent. Press **Q** on the host screen to switch to a standard black-on-white code if a phone camera struggles with it. The address is printed beneath it too.
+- The host image is `public/img/host.png`.

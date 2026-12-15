@@ -1,5 +1,5 @@
 (() => {
-  const { esc, dotGrid, letters } = window.OPC;
+  const { esc, dotGrid, letters, avatar } = window.OPC;
   const A = window.OPCAudio;
   const $app = document.getElementById('app');
   const $stage = document.getElementById('stage');
@@ -103,23 +103,30 @@
     const here = s.players.filter((p) => p.connected).length;
     const timers = [30, 45, 60, 90];
     const rounds = [5, 7, 10];
+    const family = info.family || [];
+    // The strip along the bottom: every family portrait (dim until that person joins), then anyone else who joined.
+    const byAvatar = new Map(s.players.map((p) => [p.avatar, p]));
+    const pods = family.map((f) => ({ f, p: byAvatar.get(f.url) }));
+    const known = new Set(family.map((f) => f.url));
+    s.players.filter((p) => !known.has(p.avatar)).forEach((p) => pods.push({ f: null, p }));
+    const podHtml = pods.map(({ f, p }) => `
+      <li class="fp${p ? ' on' : ''}${p && !p.connected ? ' away' : ''}">
+        <div class="ph">${f ? `<img src="${esc(f.url)}" alt="">` : avatar(p.avatar)}</div>
+        <div class="fn">${esc(p ? p.name : (f && f.name) || '')}</div>
+        ${p ? `<button class="x" data-act="kick" data-id="${esc(p.id)}" title="Remove ${esc(p.name)}" aria-label="Remove ${esc(p.name)}">&times;</button>` : ''}
+      </li>`).join('');
     return `
-      <section class="lobby">
-        <div class="intro">
-          <div class="mark">${dotGrid(1)}<div class="num">1%</div></div>
-          <h1>Family 1% Quiz</h1>
-          <p class="lede">Scan the code with your phone camera, or type the address into your browser. Everyone needs to be on the same Wi-Fi.</p>
-          <div class="join-card">
-            ${info.qr ? `<img class="qr" src="${info.qr}" alt="QR code to join the game">` : ''}
-            <div class="addr"><small>Or open this address</small>${esc((info.joinUrl || '').replace('http://', ''))}</div>
-          </div>
+      <section class="cover">
+        <div class="ttl">
+          <div class="kick gold">The Doherty Family</div>
+          <div class="bigrow"><div class="one gold">1</div><div class="words"><div class="pc gold">Percent</div><div class="club gold">Club</div></div></div>
         </div>
-        <div class="roster">
-          <h2>${here === 0 ? 'Waiting for players' : `${here} ${here === 1 ? 'player' : 'players'} ready`}</h2>
-          ${s.players.length ? `<ul class="chips">${s.players.map((p) => `
-            <li class="chip${p.connected ? '' : ' off'}"><span class="av" style="background:${esc(p.color)}">${p.avatar}</span>${esc(p.name)}
-              <button class="x" data-act="kick" data-id="${esc(p.id)}" title="Remove ${esc(p.name)}" aria-label="Remove ${esc(p.name)}">&times;</button></li>`).join('')}</ul>`
-            : '<p class="empty">Nobody has joined yet.</p>'}
+        <div class="joinbox">
+          ${info.qr ? `<img class="qr qr-subtle" src="${info.qr}" alt="QR code to join the game">` : ''}
+          ${info.qrClassic ? `<img class="qr qr-classic" src="${info.qrClassic}" alt="" aria-hidden="true">` : ''}
+          <div class="jt"><small>Scan to join on your phone</small><b>${esc((info.joinUrl || '').replace('http://', ''))}</b><span>Same Wi-Fi as the TV</span></div>
+        </div>
+        <div class="controls">
           <div class="settings">
             <div class="seg" role="group" aria-label="Time to answer"><span class="lbl">Time to answer</span>
               ${timers.map((t) => `<button data-act="timer" data-v="${t}" aria-pressed="${s.settings.timerSeconds === t}">${t === 60 ? '1 min' : t + 's'}</button>`).join('')}
@@ -128,8 +135,9 @@
               ${rounds.map((r) => `<button data-act="rounds" data-v="${r}" aria-pressed="${s.settings.rounds === r}">${r}</button>`).join('')}
             </div>
           </div>
-          <div><button class="go" data-act="start"${here ? '' : ' disabled'}>Start the game</button><span class="kbd">or press Space</span></div>
+          <div class="startrow"><button class="go" data-act="start"${here ? '' : ' disabled'}>Start the game</button><span class="kbd">or press <b>Space</b> &middot; ${here} ${here === 1 ? 'player' : 'players'} ready</span></div>
         </div>
+        <ul class="strip">${podHtml}</ul>
       </section>`;
   }
 
@@ -180,7 +188,7 @@
       ? `<div class="fam">All-time in your family: ${Math.round((r.allTime.correct / r.allTime.asked) * 100)}% (${r.allTime.asked} answers)</div>` : '';
     const anim = Date.now() < sq.animateUntil ? ' animate' : '';
     const next = r.gameOver ? 'See the results' : 'Next question';
-    const pickHtml = (i) => `<span class="picks">${sq.correct ? byChoice[i].map((p) => `<span title="${esc(p.name)}">${p.avatar}</span>`).join('') : ''}</span>`;
+    const pickHtml = (i) => `<span class="picks">${sq.correct ? byChoice[i].map((p) => `<span title="${esc(p.name)}">${avatar(p.avatar)}</span>`).join('') : ''}</span>`;
     const stateCls = (i) => (sq.correct ? (i === r.correct ? ' right' : ' plain') : '');
     const answerBox = q.input
       ? `<div class="openq ans"><span class="small">The answer</span><span class="big">${sq.correct ? esc(r.answerText) : '?'}</span>${sq.correct && r.acceptedAnswers && r.acceptedAnswers.length > 1 ? `<span class="small">Also accepted: ${esc(r.acceptedAnswers.slice(1).join(', '))}</span>` : ''}</div>`
@@ -205,7 +213,7 @@
           <div class="fam">would get this right.<br>In this room: ${r.correctCount} of ${r.participants} (${famPct}%).</div>
           ${hist}
           ${sq.done && r.endReason === 'all-out' ? '<div class="banner">Everybody is out.</div>' : ''}
-          ${sq.done && typedOut.length ? `<div class="override"><span class="small">Was one of these right? Let them back in:</span>${typedOut.map((p) => `<button class="link" data-act="reinstate" data-id="${esc(p.id)}">${p.avatar} ${esc(p.name)}: “${esc(p.typed)}”</button>`).join('')}</div>` : ''}
+          ${sq.done && typedOut.length ? `<div class="override"><span class="small">Was one of these right? Let them back in:</span>${typedOut.map((p) => `<button class="link" data-act="reinstate" data-id="${esc(p.id)}">${avatar(p.avatar)} ${esc(p.name)}: “${esc(p.typed)}”</button>`).join('')}</div>` : ''}
           <div class="cta">${sq.done
             ? `<button class="go" data-act="next">${next}</button><span class="kbd">Space</span>`
             : '<span class="kbd">Press Space to skip</span>'}</div>
@@ -224,7 +232,7 @@
         <h1>${title}</h1>
         <p class="sub">${sub}</p>
         <ol class="board">
-          ${rows.map((p) => `<li class="${p.rank === 1 && p.survived ? 'first' : ''}"><span class="rank">${p.rank}</span><span>${p.avatar}</span><span class="grow">${esc(p.name)}</span><span class="meta dim">${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</span></li>`).join('')}
+          ${rows.map((p) => `<li class="${p.rank === 1 && p.survived ? 'first' : ''}"><span class="rank">${p.rank}</span><span class="rowav">${avatar(p.avatar)}</span><span class="grow">${esc(p.name)}</span><span class="meta dim">${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</span></li>`).join('')}
         </ol>
         <div><button class="go" data-act="reset">Play again</button><span class="kbd">Space</span></div>
       </section>`;
@@ -278,7 +286,8 @@
       if (state.phase !== 'reveal') el.classList.remove('dying');
 
       const av = el.querySelector('.av');
-      av.textContent = p.avatar;
+      const avHtml = avatar(p.avatar);
+      if (av.dataset.a !== avHtml) { av.innerHTML = avHtml; av.dataset.a = avHtml; }
       av.style.setProperty('--c', p.color);
       el.querySelector('.nm').textContent = p.name;
       el.querySelector('.nm').title = p.name;
@@ -368,6 +377,7 @@
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
     if (e.code === 'Escape') { endGame(); return; }
+    if (e.code === 'KeyQ') { document.body.classList.toggle('qr-classic'); return; }
     if (e.code === 'Space' && !e.repeat) { e.preventDefault(); primary(); }
     if (e.key === 'f' || e.key === 'F') toggleFs();
     if (e.key === 'm' || e.key === 'M') toggleSfx();

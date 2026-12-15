@@ -2,6 +2,11 @@
 window.OPC = {
   letters: ['A', 'B', 'C', 'D', 'E', 'F'],
 
+  // An avatar is either an emoji or the path of a portrait picture.
+  avatar(a) {
+    return typeof a === 'string' && a.startsWith('/family/') ? `<img src="${OPC.esc(a)}" alt="">` : OPC.esc(a);
+  },
+
   esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   },
