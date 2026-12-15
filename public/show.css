@@ -176,3 +176,14 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 
 /* reveal: slightly smaller crowd grid so a long right-hand panel never collides with the podiums */
 .panel .dots { width: 6.6rem; }
+
+/* QR top right, no address text; bigger contestant portraits */
+.joinbox { left: auto; right: calc(var(--u) * 56); top: calc(var(--u) * 84); bottom: auto; flex-direction: column; gap: calc(var(--u) * 8); }
+.joinbox .qr { width: calc(var(--u) * 180); height: calc(var(--u) * 180); }
+.joinbox .jt small { margin: 0; text-align: center; font-size: calc(var(--u) * 20); }
+.strip { height: calc(var(--u) * 272); padding-top: calc(var(--u) * 40); }
+.fp { width: calc(var(--u) * 200); }
+.fp::before { top: calc(var(--u) * -40); border-left-width: calc(var(--u) * 70); border-right-width: calc(var(--u) * 70); }
+.fp .ph { width: calc(var(--u) * 170); height: calc(var(--u) * 170); }
+.fp .fn { font-size: calc(var(--u) * 28); margin-top: calc(var(--u) * 10); }
+.controls { bottom: calc(var(--u) * 296); }

@@ -124,7 +124,7 @@
         <div class="joinbox">
           ${info.qr ? `<img class="qr qr-subtle" src="${info.qr}" alt="QR code to join the game">` : ''}
           ${info.qrClassic ? `<img class="qr qr-classic" src="${info.qrClassic}" alt="" aria-hidden="true">` : ''}
-          <div class="jt"><small>Scan to join on your phone</small><b>${esc((info.joinUrl || '').replace('http://', ''))}</b><span>Same Wi-Fi as the TV</span></div>
+          <div class="jt"><small>Scan to join</small></div>
         </div>
         <div class="controls">
           <div class="settings">
