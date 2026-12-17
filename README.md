@@ -86,3 +86,14 @@ With the server running (restart it first so it's empty), run `npm test` in a se
 - Passes: everyone starts with one. A player can play it instead of answering to skip a question safely. It can't be used on the 1% question, and anyone who reaches the 1% with their pass unused keeps their stake even if they get it wrong (shown as "kept stake" in the results).
 - Teams: on the phone, tick more than one face. That phone plays as one team under the names "Graeme & Ella", with one answer and one pass between them.
 - Snow falls over every screen. Press Q on the TV for a black-on-white QR code.
+
+## Auto-play demo (for testing the look and flow)
+
+Open **http://localhost:3000/demo** on the computer running the game (or click "Demo" at the bottom of the start screen). Bot contestants, using the family portraits, play a whole game on the TV screen.
+
+- For each contestant pick the round they get a question wrong in, or "Never (to the end)".
+- Optionally pick the round they play their pass in.
+- Speed: Normal (about the real pace, including the TV's reveal sequence) or Fast.
+- Presets: staggered exits, everyone to the end, two reach the 1%, random.
+- The game ends when one contestant is left, so choose two or more to the end if you want to see the 1% question.
+- Demo games never change the saved question statistics. Esc / End game stops a demo.

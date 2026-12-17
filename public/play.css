@@ -16,7 +16,7 @@
 .banner[hidden] { display: none; }
 
 /* ---------- join ---------- */
-.join { display: flex; flex-direction: column; gap: 16px; margin: auto 0; }
+.join { display: flex; flex-direction: column; gap: 12px; margin: 0; padding-top: 8px; }
 .join .mark { width: 168px; margin: 0 auto 4px; position: relative; }
 .join .mark .num {
   position: absolute; inset: 0; display: grid; place-items: center;
@@ -134,7 +134,7 @@
 .given .was.no { color: #ff8787; }
 
 /* portrait picker and portrait avatars */
-.faces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 6px 0 10px; }
+.faces { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 6px 0 10px; }
 .face { position: relative; display: block; aspect-ratio: 1; cursor: pointer; }
 .face input { position: absolute; opacity: 0; inset: 0; }
 .face img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; border: 3px solid rgba(255,255,255,.18); opacity: .62; transition: all .15s; }
@@ -153,3 +153,5 @@
 .stage.intro .pctbig { font-size: 5.5rem; margin: 0; font-family: 'Anton', Impact, sans-serif; color: #ffd75e; line-height: 1; }
 .snow { z-index: 0; }
 #app { position: relative; z-index: 1; }
+.join h1 { font-size: 1.6rem; text-align: center; margin: 4px 0 0; }
+.face { aspect-ratio: 1 / .86; }

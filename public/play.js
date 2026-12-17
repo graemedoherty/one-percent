@@ -61,7 +61,6 @@
     const saved = store.get('opc-name') || '';
     return `
       <form class="join" data-form="join" autocomplete="off">
-        <div class="mark">${dotGrid(1)}<div class="num">1%</div></div>
         <h1>Family 1% Quiz</h1>
         ${family.length ? `<p class="dim">Tap your face. Sharing this phone? Tap everyone playing on it and you'll be a team.</p>
         <div class="faces" role="group" aria-label="Who is playing on this phone?">${family.map((f) => `
