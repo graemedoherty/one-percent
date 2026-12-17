@@ -288,3 +288,29 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .q .opts.grid:not(.row) .opt, .q .opts.list .opt { padding-top: .35rem; padding-bottom: .35rem; font-size: 1.4rem; }
 .rv .opts.list .opt { padding-top: .35rem; padding-bottom: .35rem; }
 .ladder .tierbig { font-size: 2.3rem; }
+
+/* reveal: one centred column (the "60 out of 100" side panel is gone) */
+.rv { display: flex; flex-direction: column; align-items: center; gap: .6rem; grid-template-columns: none; }
+.rv .left { width: 100%; max-width: 74rem; margin: 0 auto; align-items: stretch; }
+.rv .qtext { margin-left: auto; margin-right: auto; text-align: center; max-width: none; }
+.rv .after { width: 100%; max-width: 74rem; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.rv .after .cta { display: flex; align-items: center; gap: 1rem; justify-content: center; }
+.rv .after .override { justify-content: center; }
+.q { align-items: center; }
+.q .qtext, .q .opts, .q .openq, .q .qimg { width: 100%; max-width: 74rem; }
+.q > .ladder, .q > .bar, .q > .top { align-self: stretch; width: 100%; max-width: none; }
+.rv .why { width: 100%; max-width: none; text-align: center; box-sizing: border-box; }
+.rv .after { margin-top: .3rem; }
+.rv .left { flex: 0 1 auto; }
+.rv .why { flex: none; }
+.q .opts.grid:not(.row) > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - .45rem); }
+.rv > *, .rv .left > * { flex-shrink: 0; }
+.rv .openq { min-height: 0; flex: none; padding: .5rem 1rem; gap: .1rem; }
+.rv .openq .big { font-size: 2.6rem; }
+.rv .why { padding-top: .35rem; padding-bottom: .35rem; font-size: 1.05rem; }
+.rv .after { gap: .25rem; }
+.rv .after .override { margin: 0; gap: .1rem 1rem; font-size: .85rem; }
+.rv .after .go { padding: .5rem 2rem; font-size: 1.3rem; }
+.rv .opts.list { gap: .35rem; }
+.rv .opts.list .opt { padding-top: .25rem; padding-bottom: .25rem; }
+.rv .left .after { max-width: none; }

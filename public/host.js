@@ -1,5 +1,5 @@
 (() => {
-  const { esc, dotGrid, letters, avatar } = window.OPC;
+  const { esc, letters, avatar } = window.OPC;
   const A = window.OPCAudio;
   const $app = document.getElementById('app');
   const $stage = document.getElementById('stage');
@@ -197,10 +197,6 @@
     const byChoice = (q.options || []).map(() => []);
     s.players.forEach((p) => { if (p.choice !== null && p.choice !== undefined) byChoice[p.choice].push(p); });
     const typedOut = q.input ? s.players.filter((p) => p.justOut && p.typed) : [];
-    const famPct = r.participants ? Math.round((r.correctCount / r.participants) * 100) : 0;
-    const hist = r.allTime && r.allTime.asked > r.participants
-      ? `<div class="fam">All-time in your family: ${Math.round((r.allTime.correct / r.allTime.asked) * 100)}% (${r.allTime.asked} answers)</div>` : '';
-    const anim = Date.now() < sq.animateUntil ? ' animate' : '';
     const next = r.gameOver ? 'See the results' : 'Next question';
     const pickHtml = (i) => `<span class="picks">${sq.correct ? byChoice[i].map((p) => `<span title="${esc(p.name)}">${avatar(p.avatar)}</span>`).join('') : ''}</span>`;
     const stateCls = (i) => (sq.correct ? (i === r.correct ? ' right' : ' plain') : '');
@@ -220,18 +216,14 @@
           ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
-        </div>
-        <aside class="panel${sq.panel ? '' : ' hidden'}">
-          ${dotGrid(r.target, { delay: 18, cls: 'good' + anim })}
-          <div class="big">${r.target} out of 100</div>
-          <div class="fam">would get this right.<br>In this room: ${r.correctCount} of ${r.participants} (${famPct}%).</div>
-          ${hist}
+          <div class="after">
           ${sq.done && r.endReason === 'all-out' ? '<div class="banner">Everybody is out.</div>' : ''}
           ${sq.done && typedOut.length ? `<div class="override"><span class="small">Was one of these right? Let them back in:</span>${typedOut.map((p) => `<button class="link" data-act="reinstate" data-id="${esc(p.id)}">${avatar(p.avatar)} ${esc(p.name)}: “${esc(p.typed)}”</button>`).join('')}</div>` : ''}
           <div class="cta">${sq.done
             ? `<button class="go" data-act="next">${next}</button><span class="kbd">Space</span>`
-            : '<span class="kbd">Press Space to skip</span>'}</div>
-        </aside>
+            : ''}</div>
+          </div>
+        </div>
       </section>`;
   }
 
