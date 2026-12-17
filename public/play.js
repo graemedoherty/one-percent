@@ -62,12 +62,12 @@
     return `
       <form class="join" data-form="join" autocomplete="off">
         <h1>Family 1% Quiz</h1>
-        ${family.length ? `<p class="dim">Tap your face. Sharing this phone? Tap everyone playing on it and you'll be a team.</p>
+        ${family.length ? `<p class="dim">Tap your face. Sharing this phone? Tap everyone on it and you'll be a team.</p>
         <div class="faces" role="group" aria-label="Who is playing on this phone?">${family.map((f) => `
           <label class="face"><input type="checkbox" name="portrait" value="${esc(f.id)}" data-name="${esc(f.name)}"><img src="${esc(f.url)}" alt="${esc(f.name || 'Portrait')}"><span class="fname">${esc(f.name)}</span></label>`).join('')}</div>
-        <p class="dim">Or type a name if you're not in the pictures.</p>` : '<p class="dim">Type your name to join the game on the big screen.</p>'}
+        ` : `<p class="dim">Type your name to join the game on the big screen.</p>
         <label class="sr-only" for="name">Your name</label>
-        <input id="name" name="name" maxlength="24" placeholder="Your name" value="${esc(saved)}" autocapitalize="words" autocomplete="off" enterkeyhint="go">
+        <input id="name" name="name" maxlength="24" placeholder="Your name" value="${esc(saved)}" autocapitalize="words" autocomplete="off" enterkeyhint="go">`}
         ${joinError ? `<p class="err" role="alert">${esc(joinError)}</p>` : ''}
         <button class="btn primary" type="submit">Join the game</button>
       </form>`;
