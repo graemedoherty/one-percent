@@ -206,3 +206,5 @@ body { height: 100vh; overflow: hidden; }
 .override { display: flex; flex-direction: column; gap: 0.3rem; margin-top: 0.6rem; font-size: 1rem; }
 .override .link { margin-left: 0; text-align: left; font-size: 1.05rem; }
 .pod .tag { max-width: 9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud a { color: var(--dim); font-size: 0.7rem; padding: 0.2rem 0.5rem; opacity: 0.6; text-decoration: none; }
+.hud a:hover { opacity: 1; }

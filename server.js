@@ -63,6 +63,10 @@ app.get('/api/family', (req, res) => res.json(readFamily()));
 app.use('/qimg', express.static(path.join(__dirname, 'questions', 'img')));
 app.get('/favicon.ico', (req, res) => res.sendStatus(204));
 app.get('/', (req, res) => res.sendFile(path.join(PUBLIC, 'play.html')));
+app.get('/demo', (req, res) => {
+  if (!isLocal(req.socket.remoteAddress)) return res.status(403).send('The demo page can only be opened on the computer running the game.');
+  res.sendFile(path.join(PUBLIC, 'demo.html'));
+});
 app.get('/host', (req, res) => {
   if (!isLocal(req.socket.remoteAddress)) {
     return res.status(403).send('The host screen can only be opened on the computer running the game.');
@@ -80,6 +84,8 @@ app.get('/api/stats', (req, res) => {
 const server = http.createServer(app);
 const io = new Server(server);
 const hostNs = io.of('/host');
+const { Autoplay } = require('./lib/autoplay');
+const autoplay = new Autoplay(game);
 const playNs = io.of('/play');
 
 hostNs.use((socket, next) => {
@@ -98,7 +104,10 @@ hostNs.on('connection', (socket) => {
   socket.on('skipIntro', (_, ack) => { game.skipIntro(); reply(ack); });
   socket.on('reinstate', (id, ack) => { game.reinstate(id); reply(ack); });
   socket.on('revealDone', () => game.revealDone());
-  socket.on('reset', (_, ack) => { game.reset(); reply(ack); });
+  socket.on('reset', (_, ack) => { autoplay.stop('Stopped'); game.reset(); reply(ack); });
+  socket.on('demoStart', (cfg, ack) => reply(ack, autoplay.start(cfg)));
+  socket.on('demoStop', (_, ack) => { autoplay.stop('Stopped'); reply(ack); });
+  socket.on('demoStatus', (_, ack) => reply(ack, autoplay.status()));
   socket.on('kick', (id, ack) => reply(ack, { ok: game.kick(String(id)) }));
   socket.on('settings', (s, ack) => { game.setSettings(s || {}); reply(ack); });
 });

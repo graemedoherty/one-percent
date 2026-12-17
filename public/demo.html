@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family 1% Quiz - Auto-play demo</title>
+  <link rel="stylesheet" href="/base.css">
+  <style>
+    body { min-height: 100vh; padding: 2rem 1rem 4rem; background: #0b1020; color: #fff; font-family: system-ui, sans-serif; }
+    main { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 1.8rem; margin: 0 0 .3rem; }
+    p.dim { color: #9aa4c7; line-height: 1.5; margin: .3rem 0 1rem; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    th { text-align: left; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #9aa4c7; padding: .4rem; }
+    td { padding: .4rem; border-top: 1px solid rgba(255,255,255,.1); vertical-align: middle; }
+    td img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; vertical-align: middle; margin-right: .6rem; }
+    select, button { font: inherit; padding: .5rem .7rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.25); background: #151c38; color: #fff; }
+    button.go { background: linear-gradient(#ffe28a, #e9a925); color: #1a1204; font-weight: 800; border: 0; padding: .8rem 1.4rem; font-size: 1.1rem; }
+    .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: .6rem 0; }
+    .err { color: #ff8a80; }
+    a { color: #ffd75e; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Auto-play demo</h1>
+  <p class="dim">Bot contestants play a whole game on the TV screen so you can watch it and spot what needs tweaking. For each contestant, choose the round they get wrong in (they are out then), or let them win every question. Open <a href="/host">the TV screen</a> in another tab, or press Run and this tab will switch to it. Demo games never change the saved question statistics.</p>
+  <p class="dim">The game ends when one contestant is left, so give two or more contestants "to the end" if you want to see the 1% question.</p>
+  <div class="row">
+    <span>Presets:</span>
+    <button data-preset="stagger">Staggered exits</button>
+    <button data-preset="allwin">Everyone to the end</button>
+    <button data-preset="two">Two reach the 1%</button>
+    <button data-preset="random">Random</button>
+  </div>
+  <table>
+    <thead><tr><th>Contestant</th><th>Gets one wrong in</th><th>Plays pass in</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="row">
+    <label>Speed
+      <select id="speed"><option value="normal">Normal (about the real pace)</option><option value="fast">Fast (answers in a second or two)</option></select>
+    </label>
+    <button class="go" id="run">Run the demo</button>
+    <button id="stop">Stop</button>
+  </div>
+  <p id="msg" class="dim"></p>
+</main>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+(async () => {
+  const fam = await (await fetch('/api/family')).json();
+  const rowsEl = document.getElementById('rows');
+  const roundOpts = (none, label) => `<option value="0">${none}</option>` + Array.from({ length: 10 }, (_, i) => `<option value="${i + 1}">${label} ${i + 1}</option>`).join('');
+  rowsEl.innerHTML = fam.map((f, i) => `
+    <tr data-i="${i}"><td><img src="${f.url}" alt=""> ${f.name || f.id}</td>
+      <td><select class="out">${roundOpts('Never (to the end)', 'Round')}</select></td>
+      <td><select class="pass"><option value="0">Never</option>${Array.from({ length: 9 }, (_, k) => `<option value="${k + 1}">Round ${k + 1}</option>`).join('')}</select></td></tr>`).join('');
+  const set = (outs, passes) => [...rowsEl.children].forEach((tr, i) => {
+    tr.querySelector('.out').value = String(outs[i] ?? 0);
+    tr.querySelector('.pass').value = String((passes || [])[i] ?? 0);
+  });
+  const presets = {
+    stagger: () => set([2, 3, 4, 5, 6, 8, 10, 0], [0, 0, 3, 0, 0, 0, 0, 0]),
+    allwin: () => set([], []),
+    two: () => set([1, 2, 3, 4, 5, 6, 0, 0], [0, 0, 0, 0, 0, 0, 4, 0]),
+    random: () => set(fam.map(() => (Math.random() < .3 ? 0 : 1 + Math.floor(Math.random() * 10))), fam.map(() => (Math.random() < .4 ? 1 + Math.floor(Math.random() * 9) : 0))),
+  };
+  presets.stagger();
+  document.querySelectorAll('[data-preset]').forEach((b) => b.addEventListener('click', () => presets[b.dataset.preset]()));
+  const socket = io('/host');
+  const msg = document.getElementById('msg');
+  document.getElementById('run').addEventListener('click', () => {
+    const players = [...rowsEl.children].map((tr, i) => ({
+      name: fam[i].name || fam[i].id, url: fam[i].url,
+      goesOutIn: Number(tr.querySelector('.out').value), passRound: Number(tr.querySelector('.pass').value),
+    }));
+    socket.emit('demoStart', { players, speed: document.getElementById('speed').value }, (res) => {
+      if (res && res.ok === false) { msg.className = 'err'; msg.textContent = res.error; return; }
+      location.href = '/host';
+    });
+  });
+  document.getElementById('stop').addEventListener('click', () => socket.emit('demoStop', null, () => { msg.className = 'dim'; msg.textContent = 'Stopped.'; }));
+})();
+</script>
+</body>
+</html>
