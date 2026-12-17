@@ -272,3 +272,19 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .rv .ladder { min-width: 0; }
 .rv .rungs { min-width: 0; flex: 1 1 0; justify-content: flex-end; }
 .rv .rungs li { flex: 1 1 0; font-size: .75rem; padding: .2rem 0; }
+
+/* contestants keep their big square portraits during the game */
+.stage { height: 13.2rem; gap: 0.7rem; }
+.pod { max-width: 9.6rem; }
+.cone { height: 3.8rem; left: -6%; right: -6%; }
+.pod .av { margin-top: 2.4rem; width: 7.2rem; height: 7.2rem; border-radius: 0.9rem; font-size: 3.6rem; border: 3px solid rgba(255, 215, 120, .85); }
+.pod .av img, .pod .av .team img { border-radius: 0; }
+.pod .nm { font-size: 1.15rem; margin-top: 0.3rem; }
+.pod.off .av { border-color: rgba(255,255,255,.25); }
+.pod.winner .av { border-color: #ffd75e; }
+/* a little less vertical padding on the question and reveal screens to make room */
+.q { gap: .4rem; }
+.q .qtext { padding-top: .5rem; padding-bottom: .5rem; font-size: 2rem; }
+.q .opts.grid:not(.row) .opt, .q .opts.list .opt { padding-top: .35rem; padding-bottom: .35rem; font-size: 1.4rem; }
+.rv .opts.list .opt { padding-top: .35rem; padding-bottom: .35rem; }
+.ladder .tierbig { font-size: 2.3rem; }
