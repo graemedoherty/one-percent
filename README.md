@@ -91,6 +91,7 @@ With the server running (restart it first so it's empty), run `npm test` in a se
 
 Open **http://localhost:3000/demo** on the computer running the game (or click "Demo" at the bottom of the start screen). Bot contestants, using the family portraits, play a whole game on the TV screen.
 
+- Bots are removed again when the game returns to the start screen.
 - For each contestant pick the round they get a question wrong in, or "Never (to the end)".
 - Optionally pick the round they play their pass in.
 - Speed: Normal (about the real pace, including the TV's reveal sequence) or Fast.
