@@ -213,7 +213,7 @@
         <div class="left">
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
-          ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
+          ${q.image ? `<div class="qimg"><img src="${esc(sq.correct && r.answerImage ? r.answerImage : q.image)}" alt=""></div>` : ''}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
           <div class="after">
@@ -260,6 +260,7 @@
     if (html === lastKey) return;
     lastKey = html;
     document.body.dataset.phase = state ? state.phase : 'lobby';
+    document.body.classList.toggle('bigpic', !!(state && state.question && state.question.big && (state.phase === 'question' || state.phase === 'reveal')));
     const dl = document.getElementById('demolink'); if (dl) dl.hidden = !!state && state.phase !== 'lobby';
     const eg = document.getElementById('endgame');
     if (eg) eg.hidden = !state || state.phase === 'lobby';
