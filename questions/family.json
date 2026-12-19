@@ -3,6 +3,7 @@
     "id": "fam-90-glove",
     "tier": 90,
     "family": true,
+    "big": true,
     "kind": "spot-difference",
     "text": "What is the only item which does NOT appear in both pictures?",
     "image": "/qimg/fam-spot-glove.jpg",

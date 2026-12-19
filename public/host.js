@@ -260,6 +260,7 @@
     if (html === lastKey) return;
     lastKey = html;
     document.body.dataset.phase = state ? state.phase : 'lobby';
+    document.body.classList.toggle('bigpic', !!(state && state.question && state.question.big && (state.phase === 'question' || state.phase === 'reveal')));
     const dl = document.getElementById('demolink'); if (dl) dl.hidden = !!state && state.phase !== 'lobby';
     const eg = document.getElementById('endgame');
     if (eg) eg.hidden = !state || state.phase === 'lobby';

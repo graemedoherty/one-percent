@@ -334,3 +334,16 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .rv .qimg + .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .15rem 1rem; }
 .rv .qimg + .openq.ans .big { font-size: 1.9rem; }
 .rv .qimg ~ .why { padding: .3rem 1rem; }
+
+/* Big-picture questions (spot the difference): the picture gets most of the screen, contestants shrink to a strip */
+body.bigpic .stage { height: 8.4rem; gap: .5rem; }
+body.bigpic .cone { height: 1.6rem; }
+body.bigpic .pod .av { margin-top: 1.2rem; width: 4.6rem; height: 4.6rem; border-radius: .6rem; }
+body.bigpic .pod .nm { font-size: .85rem; margin-top: .15rem; }
+body.bigpic .pod .tag { font-size: .75rem; padding: .05rem .5rem; }
+body.bigpic .pod .pass { margin-top: .1rem; font-size: .5rem; }
+body.bigpic .q .qtext, body.bigpic .rv .qtext { font-size: 1.55rem; padding: .35rem 1rem; }
+body.bigpic .q.visual .qimg { max-width: none; width: 100%; }
+body.bigpic .q.visual { gap: .4rem; }
+body.bigpic .rv .qimg { height: 10.4rem; min-height: 10.4rem; max-width: none; width: 100%; }
+body.bigpic .rv .left { max-width: none; }
