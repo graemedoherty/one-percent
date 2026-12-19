@@ -345,5 +345,7 @@ body.bigpic .pod .pass { margin-top: .1rem; font-size: .5rem; }
 body.bigpic .q .qtext, body.bigpic .rv .qtext { font-size: 1.55rem; padding: .35rem 1rem; }
 body.bigpic .q.visual .qimg { max-width: none; width: 100%; }
 body.bigpic .q.visual { gap: .4rem; }
-body.bigpic .rv .qimg { height: 10.4rem; min-height: 10.4rem; max-width: none; width: 100%; }
+body.bigpic .rv .qimg { height: 13.6rem; min-height: 13.6rem; max-width: none; width: 100%; }
 body.bigpic .rv .left { max-width: none; }
+body.bigpic .rv .qimg ~ .why { display: none; }
+body.bigpic .rv .after { margin-top: 0; }

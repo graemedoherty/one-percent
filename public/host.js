@@ -213,7 +213,7 @@
         <div class="left">
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
-          ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
+          ${q.image ? `<div class="qimg"><img src="${esc(sq.correct && r.answerImage ? r.answerImage : q.image)}" alt=""></div>` : ''}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
           <div class="after">
