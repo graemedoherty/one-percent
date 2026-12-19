@@ -177,7 +177,7 @@
     const alive = s.players.filter((p) => p.status === 'alive');
     const done = alive.filter((p) => p.locked).length;
     return `
-      <section class="q${isVisual(q) ? ' visual' : ''}${q.input && !q.image ? ' typed' : ''}">
+      <section class="q${isVisual(q) ? ' visual' : ''}${q.input && !q.image ? ' typed' : ''}${q.puzzle ? ' puzzled' : ''}">
         ${ladderHtml()}
         <div class="bar" id="bar"><i id="barfill"></i></div>
         <div class="top">
@@ -185,6 +185,7 @@
           <span id="secs" class="time">&nbsp;</span>
         </div>
         <h2 class="qtext">${esc(q.text)}</h2>
+        ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
         ${picHtml(q, q.image2)}
         ${q.input
     ? ''
@@ -218,6 +219,7 @@
         <div class="left">
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
+        ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
           ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}

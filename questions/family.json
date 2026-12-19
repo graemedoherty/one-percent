@@ -25,19 +25,20 @@
     "tier": 80,
     "family": true,
     "kind": "sound-code",
-    "text": "The sentence below is a code. If you crack it, it is referring to which animal?\nSEE O DOUBLE U",
+    "text": "The sentence below is a code. If you crack it, it is referring to which animal?",
     "input": "text",
     "answers": [
       "cow"
     ],
-    "explanation": "SEE is C, then O, then DOUBLE U is W: COW."
+    "explanation": "SEE is C, then O, then DOUBLE U is W: COW.",
+    "puzzle": "SEE O DOUBLE U"
   },
   {
     "id": "fam-70-bottle",
     "tier": 70,
     "family": true,
     "kind": "hidden-phrase",
-    "text": "What well-known phrase do you get from cracking this code?\nBOTMESSAGETLE",
+    "text": "What well-known phrase do you get from cracking this code?",
     "input": "text",
     "answers": [
       "message in a bottle",
@@ -45,7 +46,8 @@
       "a message in a bottle",
       "messagein a bottle"
     ],
-    "explanation": "Take the word MESSAGE out of BOTMESSAGETLE and you are left with BOTTLE. Put MESSAGE back inside it: a message in a bottle."
+    "explanation": "Take the word MESSAGE out of BOTMESSAGETLE and you are left with BOTTLE. Put MESSAGE back inside it: a message in a bottle.",
+    "puzzle": "BOTMESSAGETLE"
   },
   {
     "id": "fam-60-odd",
@@ -76,5 +78,22 @@
       "letter m"
     ],
     "explanation": "The letter M appears once in MINUTE, twice in MOMENT and not at all in CENTURY."
+  },
+  {
+    "id": "fam-40-fish",
+    "tier": 40,
+    "family": true,
+    "kind": "symbol-puzzle",
+    "tiles": true,
+    "text": "In this puzzle, which of these replaces the question mark to make the name of a fish?",
+    "puzzle": "H?OCK",
+    "options": [
+      "+",
+      "−",
+      "×",
+      "÷"
+    ],
+    "answer": 0,
+    "explanation": "The plus sign means ADD, so H + ADD + OCK makes HADDOCK."
   }
 ]
