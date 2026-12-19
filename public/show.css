@@ -350,7 +350,17 @@ body.bigpic .pod .pass { margin-top: .1rem; font-size: .5rem; }
 body.bigpic .q .qtext, body.bigpic .rv .qtext { font-size: 1.55rem; padding: .35rem 1rem; }
 body.bigpic .q.visual .qimg { max-width: none; width: 100%; }
 body.bigpic .q.visual { gap: .4rem; }
-body.bigpic .rv .qimg { height: 13.6rem; min-height: 13.6rem; max-width: none; width: 100%; }
+body.bigpic .rv .qimg { height: 15.6rem; min-height: 15.6rem; max-width: none; width: 100%; }
 body.bigpic .rv .left { max-width: none; }
 body.bigpic .rv .qimg ~ .why { display: none; }
 body.bigpic .rv .after { margin-top: 0; }
+
+/* Big picture, second pass: the photos take nearly the whole screen; contestants become a thin strip */
+body.bigpic .stage { height: 5.2rem; gap: .4rem; }
+body.bigpic .cone { display: none; }
+body.bigpic .pod .av { margin-top: 0; width: 2.9rem; height: 2.9rem; border-radius: .45rem; border-width: 2px; }
+body.bigpic .pod .nm { font-size: .7rem; margin-top: .05rem; }
+body.bigpic .pod .pass { display: none; }
+body.bigpic .pod .tag { font-size: .65rem; }
+body.bigpic .q.visual .qimg { padding: .15rem; border-radius: .8rem; }
+body.bigpic .q.visual .qimg img { inset: .15rem; width: calc(100% - .3rem); height: calc(100% - .3rem); }
