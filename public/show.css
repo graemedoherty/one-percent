@@ -334,3 +334,9 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .rv .qimg + .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .15rem 1rem; }
 .rv .qimg + .openq.ans .big { font-size: 1.9rem; }
 .rv .qimg ~ .why { padding: .3rem 1rem; }
+
+/* A line break in the question text is kept (e.g. a code on its own line) */
+.qtext { white-space: pre-line; }
+
+/* The contestants never need clicks, and they must not swallow clicks aimed at the Next button behind them */
+.stage, .stage * { pointer-events: none; }

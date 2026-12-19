@@ -193,17 +193,6 @@
     "explanation": "REVERSED backwards is DESREVER."
   },
   {
-    "id": "c02-06",
-    "tier": 80,
-    "kind": "sound-code",
-    "text": "The sentence below is a code. If you crack it, it is referring to which animal? SEE O DOUBLE U",
-    "input": "text",
-    "answers": [
-      "cow"
-    ],
-    "explanation": "SEE is C, then O, then DOUBLE U is W: COW."
-  },
-  {
     "id": "c02-07",
     "tier": 80,
     "kind": "count-sevens",
