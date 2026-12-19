@@ -7,7 +7,26 @@
     "text": "What is the only item which does NOT appear in both pictures?",
     "image": "/qimg/fam-spot-glove.jpg",
     "input": "text",
-    "answers": ["glove", "gloves", "golf glove", "white glove", "a glove", "the glove"],
+    "answers": [
+      "glove",
+      "gloves",
+      "golf glove",
+      "white glove",
+      "a glove",
+      "the glove"
+    ],
     "explanation": "One of the golfers is wearing a glove in the right-hand picture, but not in the left."
+  },
+  {
+    "id": "fam-80-code",
+    "tier": 80,
+    "family": true,
+    "kind": "sound-code",
+    "text": "The sentence below is a code. If you crack it, it is referring to which animal?\nSEE O DOUBLE U",
+    "input": "text",
+    "answers": [
+      "cow"
+    ],
+    "explanation": "SEE is C, then O, then DOUBLE U is W: COW."
   }
 ]
