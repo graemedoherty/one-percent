@@ -99,8 +99,9 @@
   }
 
   // Picture questions: an optional image above the answers, and emoji or picture answer buttons.
-  const hasTiles = (q) => !!(q.optionImages || q.optionEmoji);
+  const hasTiles = (q) => !!(q.optionImages || q.optionEmoji || q.tiles);
   const art = (q, i) => (q.optionEmoji ? `<span class="em">${q.optionEmoji[i]}</span>` : q.optionImages ? `<img src="${esc(q.optionImages[i])}" alt="">` : '');
+  const puzzleBox = (q) => (q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : '');
   const picture = (q, small) => (q.image ? `<img class="qimg${small ? ' small' : ''}" src="${esc(q.image)}" alt="">` : '');
 
   function openForm(q, me) {
@@ -148,6 +149,7 @@
       <div class="bar" id="bar"><i id="barfill"></i></div>
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
+      ${puzzleBox(q)}
       ${picture(q, false)}
       ${openForm(q, me)}
       ${passBar(me)}`;
@@ -157,6 +159,7 @@
       <div class="bar" id="bar"><i id="barfill"></i></div>
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
+      ${puzzleBox(q)}
       ${picture(q, false)}
       <div class="opts${hasTiles(q) ? ' tiles' : ''}">
         ${q.options.map((o, i) => `
@@ -203,6 +206,7 @@
       <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span></header>
       <div class="verdict ${tone}"><h1>${head}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
       <h2 class="qtext">${esc(q.text)}</h2>
+      ${puzzleBox(q)}
       ${picture(q, true)}
       ${q.input ? `
       <div class="given">
