@@ -30,5 +30,46 @@
       "cow"
     ],
     "explanation": "SEE is C, then O, then DOUBLE U is W: COW."
+  },
+  {
+    "id": "fam-70-bottle",
+    "tier": 70,
+    "family": true,
+    "kind": "hidden-phrase",
+    "text": "What well-known phrase do you get from cracking this code?\nBOTMESSAGETLE",
+    "input": "text",
+    "answers": [
+      "message in a bottle",
+      "message in bottle",
+      "a message in a bottle",
+      "messagein a bottle"
+    ],
+    "explanation": "Take the word MESSAGE out of BOTMESSAGETLE and you are left with BOTTLE. Put MESSAGE back inside it: a message in a bottle."
+  },
+  {
+    "id": "fam-60-odd",
+    "tier": 60,
+    "family": true,
+    "kind": "odd-one-out",
+    "text": "Which of these is the odd one out?\nMUM   DAD   KID   NAN",
+    "input": "text",
+    "answers": [
+      "kid"
+    ],
+    "explanation": "MUM, DAD and NAN read the same backwards. KID does not."
+  },
+  {
+    "id": "fam-50-m",
+    "tier": 50,
+    "family": true,
+    "kind": "riddle",
+    "text": "What occurs once in a minute, twice in a moment and never in a century?",
+    "input": "text",
+    "answers": [
+      "m",
+      "the letter m",
+      "letter m"
+    ],
+    "explanation": "The letter M appears once in MINUTE, twice in MOMENT and not at all in CENTURY."
   }
 ]
