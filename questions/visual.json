@@ -3,37 +3,85 @@
     "id": "v-grid-mouse",
     "tier": 65,
     "text": "Every word in this grid appears twice, except one. Which word appears only once?",
-    "image": "/qimg/v-grid-mouse.svg",
     "explanation": "MOUSE is the only word with no twin. The others look very similar, so check them letter by letter.",
     "kind": "grid",
     "input": "text",
     "answers": [
       "MOUSE"
-    ]
+    ],
+    "grid": {
+      "cols": 3,
+      "items": [
+        "MOOSE",
+        "MOOSE",
+        "HOUSE",
+        "GOOSE",
+        "HORSE",
+        "GOOSE",
+        "HORSE",
+        "HOUSE",
+        "MOUSE"
+      ]
+    },
+    "big": true
   },
   {
     "id": "v-grid-stop",
     "tier": 30,
     "text": "Every word in this grid appears twice, except one. Which word appears only once?",
-    "image": "/qimg/v-grid-stop.svg",
     "explanation": "All five words use the same four letters, but only STOP appears once.",
     "kind": "grid",
     "input": "text",
     "answers": [
       "STOP"
-    ]
+    ],
+    "grid": {
+      "cols": 3,
+      "items": [
+        "POST",
+        "TOPS",
+        "TOPS",
+        "STOP",
+        "SPOT",
+        "SPOT",
+        "POTS",
+        "POST",
+        "POTS"
+      ]
+    },
+    "big": true
   },
   {
     "id": "v-grid-numbers",
     "tier": 15,
     "text": "Every number in this grid has a twin, except one. Which number is on its own?",
-    "image": "/qimg/v-grid-numbers.svg",
     "explanation": "Each pair is a number and its digits swapped, which makes them easy to mix up. 32 appears once, and its swap, 23, appears twice.",
     "kind": "grid",
     "input": "number",
     "answers": [
       "32"
-    ]
+    ],
+    "grid": {
+      "cols": 5,
+      "items": [
+        "32",
+        "21",
+        "23",
+        "41",
+        "14",
+        "12",
+        "23",
+        "21",
+        "41",
+        "31",
+        "13",
+        "13",
+        "31",
+        "14",
+        "12"
+      ]
+    },
+    "big": true
   },
   {
     "id": "v-holes-fish",

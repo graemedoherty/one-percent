@@ -102,6 +102,7 @@
   const hasTiles = (q) => !!(q.optionImages || q.optionEmoji || q.tiles);
   const art = (q, i) => (q.optionEmoji ? `<span class="em">${q.optionEmoji[i]}</span>` : q.optionImages ? `<img src="${esc(q.optionImages[i])}" alt="">` : '');
   const puzzleBox = (q) => (q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : '');
+  const gridBox = (q) => (q.grid ? `<div class="wordgrid" style="--cols:${q.grid.cols}">${q.grid.items.map((w) => `<div class="cell">${esc(w)}</div>`).join('')}</div>` : '');
   const picture = (q, small) => (q.image ? `<img class="qimg${small ? ' small' : ''}" src="${esc(q.image)}" alt="">` : '');
 
   function openForm(q, me) {
@@ -150,7 +151,7 @@
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
       ${puzzleBox(q)}
-      ${picture(q, false)}
+      ${picture(q, false)}${gridBox(q)}
       ${openForm(q, me)}
       ${passBar(me)}`;
     }
@@ -160,7 +161,7 @@
       ${along(me)}
       <h2 class="qtext">${esc(q.text)}</h2>
       ${puzzleBox(q)}
-      ${picture(q, false)}
+      ${picture(q, false)}${gridBox(q)}
       <div class="opts${hasTiles(q) ? ' tiles' : ''}">
         ${q.options.map((o, i) => `
           <button class="opt${me.selection === i ? ' sel' : ''}" data-act="pick" data-i="${i}"${me.locked ? ' disabled' : ''}>
