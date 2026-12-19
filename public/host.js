@@ -141,6 +141,9 @@
     ? `<div class="pair"><div class="qimg"><img src="${esc(q.image)}" alt=""></div><div class="qimg"><img src="${esc(second)}" alt=""></div></div>`
     : `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>`;
 
+  // A grid of words or numbers, each in its own box ("which one appears only once?").
+  const gridHtml = (q, hit) => !q.grid ? '' : `<div class="wordgrid" style="--cols:${q.grid.cols}">${q.grid.items.map((w) => `<div class="cell${hit && String(w).toUpperCase() === String(hit).toUpperCase() ? ' hit' : ''}">${esc(w)}</div>`).join('')}</div>`;
+
   // One answer box. Text-only questions look exactly as before; picture questions add an emoji or an image.
   function optHtml(q, i, cls, picks) {
     const art = q.optionEmoji ? `<span class="em">${q.optionEmoji[i]}</span>` : q.optionImages ? `<img src="${esc(q.optionImages[i])}" alt="">` : '';
@@ -177,7 +180,7 @@
     const alive = s.players.filter((p) => p.status === 'alive');
     const done = alive.filter((p) => p.locked).length;
     return `
-      <section class="q${isVisual(q) ? ' visual' : ''}${q.input && !q.image ? ' typed' : ''}${q.puzzle ? ' puzzled' : ''}">
+      <section class="q${isVisual(q) ? ' visual' : ''}${q.input && !q.image && !q.grid ? ' typed' : ''}${q.puzzle ? ' puzzled' : ''}">
         ${ladderHtml()}
         <div class="bar" id="bar"><i id="barfill"></i></div>
         <div class="top">
@@ -186,7 +189,7 @@
         </div>
         <h2 class="qtext">${esc(q.text)}</h2>
         ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
-        ${picHtml(q, q.image2)}
+        ${picHtml(q, q.image2)}${gridHtml(q)}
         ${q.input
     ? ''
     : `<div class="opts grid${rowClasses(q)}" style="--n:${q.options.length}">
@@ -220,7 +223,7 @@
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
         ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
-          ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}
+          ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}${gridHtml(q, sq.correct ? r.answerText : null)}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
           <div class="after">

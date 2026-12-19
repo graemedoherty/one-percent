@@ -423,3 +423,15 @@ body.bigpic .rv .pair ~ .why { display: none; }
 .rv .puzzle + .opts.tiles.big .opt { padding-top: .9rem; }
 .rv .puzzle + .opts.tiles.big .opt .txt { font-size: 2.6rem; }
 .rv .puzzle + .opts.tiles.big .opt b { width: 1.9rem; height: 1.9rem; font-size: .95rem; top: .4rem; left: .4rem; }
+
+/* Word / number grid: every item in its own big box */
+.wordgrid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: .8rem; width: 100%; max-width: 74rem; align-self: center; flex: 1 1 0; min-height: 0; }
+.wordgrid .cell { background: rgba(2, 3, 8, 0.92); border: 2px solid var(--gold-3, #c8922a); border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: .06em; font-size: 3.2rem; color: #fff; min-height: 0; }
+.rv .wordgrid { flex: 0 0 auto; height: 14rem; }
+.rv .wordgrid .cell { font-size: 2rem; }
+.wordgrid .cell.hit { background: rgba(8, 50, 32, .95); border-color: var(--mint, #3ddc97); box-shadow: 0 0 22px rgba(61, 220, 151, .5); color: var(--mint, #3ddc97); }
+body.bigpic .rv .wordgrid { height: 15rem; }
+body.bigpic .rv .wordgrid { height: 10.5rem; gap: .5rem; }
+body.bigpic .rv .wordgrid .cell { font-size: 1.7rem; }
+body.bigpic .rv .wordgrid ~ .why { display: none; }
+.rv .wordgrid + .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .15rem 1rem; }
