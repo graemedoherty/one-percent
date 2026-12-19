@@ -6,8 +6,7 @@
     "big": true,
     "kind": "spot-difference",
     "text": "Can you spot the difference in these pictures?",
-    "image": "/qimg/fam-spot-glove.jpg",
-    "answerImage": "/qimg/fam-spot-glove-answer.jpg",
+    "image": "/qimg/fam-glove-left.jpg",
     "input": "text",
     "answers": [
       "glove",
@@ -17,7 +16,9 @@
       "a glove",
       "the glove"
     ],
-    "explanation": "The golfer on the right is wearing a glove in the right-hand picture, but not in the left."
+    "explanation": "The golfer on the right is wearing a glove in the right-hand picture, but not in the left.",
+    "image2": "/qimg/fam-glove-right.jpg",
+    "answerImage2": "/qimg/fam-glove-right-ring.jpg"
   },
   {
     "id": "fam-80-code",
@@ -51,12 +52,16 @@
     "tier": 60,
     "family": true,
     "kind": "odd-one-out",
-    "text": "Which of these is the odd one out?\nMUM   DAD   KID   NAN",
-    "input": "text",
-    "answers": [
-      "kid"
+    "text": "Which of these is the odd one out?",
+    "explanation": "MUM, DAD and NAN read the same backwards. KID does not.",
+    "options": [
+      "MUM",
+      "DAD",
+      "KID",
+      "NAN"
     ],
-    "explanation": "MUM, DAD and NAN read the same backwards. KID does not."
+    "answer": 2,
+    "tiles": true
   },
   {
     "id": "fam-50-m",

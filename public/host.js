@@ -134,7 +134,12 @@
   }
 
   const isVisual = (q) => !!(q.image || q.optionImages || q.optionEmoji);
-  const hasTiles = (q) => !!(q.optionImages || q.optionEmoji);
+  const hasTiles = (q) => !!(q.optionImages || q.optionEmoji || q.tiles);
+
+  // The question picture: one box, or two separate boxes side by side (spot the difference).
+  const picHtml = (q, second) => !q.image ? '' : second
+    ? `<div class="pair"><div class="qimg"><img src="${esc(q.image)}" alt=""></div><div class="qimg"><img src="${esc(second)}" alt=""></div></div>`
+    : `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>`;
 
   // One answer box. Text-only questions look exactly as before; picture questions add an emoji or an image.
   function optHtml(q, i, cls, picks) {
@@ -180,7 +185,7 @@
           <span id="secs" class="time">&nbsp;</span>
         </div>
         <h2 class="qtext">${esc(q.text)}</h2>
-        ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
+        ${picHtml(q, q.image2)}
         ${q.input
     ? ''
     : `<div class="opts grid${rowClasses(q)}" style="--n:${q.options.length}">
@@ -203,7 +208,7 @@
     const answerBox = q.input
       ? `<div class="openq ans"><span class="small">The answer</span><span class="big">${sq.correct ? esc(r.answerText) : '?'}</span>${sq.correct && r.acceptedAnswers && r.acceptedAnswers.length > 1 ? `<span class="small">Also accepted: ${esc(r.acceptedAnswers.slice(1).join(', '))}</span>` : ''}</div>`
       : '';
-    const options = q.input ? answerBox : isVisual(q)
+    const options = q.input ? answerBox : (isVisual(q) || q.tiles)
       ? `<div class="opts grid${rowClasses(q)}" style="--n:${q.options.length}">${q.options.map((o, i) => optHtml(q, i, stateCls(i), pickHtml(i))).join('')}</div>`
       : `<div class="opts list">${q.options.map((o, i) => `
               <div class="opt${stateCls(i)}"><b>${letters[i]}</b><span class="txt">${esc(o)}</span>${pickHtml(i)}</div>`).join('')}
@@ -213,7 +218,7 @@
         <div class="left">
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
-          ${q.image ? `<div class="qimg"><img src="${esc(sq.correct && r.answerImage ? r.answerImage : q.image)}" alt=""></div>` : ''}
+          ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
           <div class="after">
