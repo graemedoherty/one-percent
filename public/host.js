@@ -172,7 +172,7 @@
     const alive = s.players.filter((p) => p.status === 'alive');
     const done = alive.filter((p) => p.locked).length;
     return `
-      <section class="q${isVisual(q) ? ' visual' : ''}">
+      <section class="q${isVisual(q) ? ' visual' : ''}${q.input && !q.image ? ' typed' : ''}">
         ${ladderHtml()}
         <div class="bar" id="bar"><i id="barfill"></i></div>
         <div class="top">
@@ -182,7 +182,7 @@
         <h2 class="qtext">${esc(q.text)}</h2>
         ${q.image ? `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>` : ''}
         ${q.input
-    ? `<div class="openq"><span class="big">Type your answer on your phone</span><span class="small">${q.input === 'number' ? 'The answer is a number.' : 'Words or a number. Spelling doesn’t need to be perfect.'}</span></div>`
+    ? ''
     : `<div class="opts grid${rowClasses(q)}" style="--n:${q.options.length}">
           ${q.options.map((o, i) => optHtml(q, i, '')).join('')}
         </div>`}
