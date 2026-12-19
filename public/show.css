@@ -369,3 +369,35 @@ body.bigpic .q.visual .qimg img { inset: .15rem; width: calc(100% - .3rem); heig
 .q.typed .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 3.1rem; line-height: 1.25; padding: 1rem 2rem; margin-bottom: .6rem; }
 .rv .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .3rem 1rem; }
 .rv .openq.ans .big { font-size: 2.4rem; }
+
+/* Spot the difference: two separate picture boxes, like the show */
+.pair { display: flex; gap: 1rem; width: 100%; max-width: none; flex: 1 1 0; min-height: 0; }
+.pair .qimg, body.bigpic .q.visual .pair .qimg, body.bigpic .rv .pair .qimg { flex: 1 1 0; width: auto; max-width: none; height: auto; min-height: 0; position: relative; }
+.rv .pair { flex: 0 0 auto; height: 15.6rem; }
+.rv .pair .qimg { height: 100%; }
+.pair { justify-content: center; }
+.pair .qimg, body.bigpic .q.visual .pair .qimg, body.bigpic .rv .pair .qimg { flex: 0 1 auto; height: 100%; aspect-ratio: 1044 / 795; width: auto; }
+.rv .pair { height: 14rem; }
+body.bigpic .rv .pair ~ .why { display: none; }
+.rv .pair + .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .15rem 1rem; }
+.rv .pair { height: 16.4rem; }
+.pair .qimg { padding: .2rem; border-radius: .8rem; }
+.pair .qimg img { inset: .2rem; width: calc(100% - .4rem); height: calc(100% - .4rem); }
+
+/* Short text answers as separate tall boxes in a row, like the show (e.g. MUM / DAD / KID / NAN) */
+.q .opts.tiles.big:not(.row) { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1.2rem; flex: 0 0 auto; height: 15rem; margin: auto 0; max-width: none; }
+.q .opts.tiles.big:not(.row) .opt { justify-content: center; align-items: center; padding: 2.4rem .5rem 1rem; }
+.q .opts.tiles.big:not(.row) .opt .txt { font-size: 3.4rem; font-weight: 800; letter-spacing: .04em; }
+.q .opts.tiles.big:not(.row) .opt b { top: .7rem; left: .7rem; }
+.q .opts.tiles.big:not(.row) > :last-child:nth-child(odd) { grid-column: auto; width: auto; justify-self: stretch; }
+.q .opts.tiles.big:not(.row) { height: 13.4rem; }
+.rv .opts.tiles.big:not(.row) { height: 8.2rem; margin: .5rem 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1rem; max-width: none; }
+.rv .opts.tiles.big .opt { padding: 1.6rem .4rem .5rem; justify-content: center; align-items: center; }
+.rv .opts.tiles.big .opt .txt { font-size: 2.4rem; font-weight: 800; }
+.rv .opts.tiles.big .opt .picks { position: absolute; right: .5rem; top: .5rem; }
+.rv .opts.tiles.big .opt.plain { opacity: .45; }
+.rv .opts.tiles.big:not(.row) { flex: 0 0 auto; min-height: 8.2rem; }
+.rv .opts.tiles.big .opt { min-height: 0; height: 100%; }
+.rv .opts.tiles.big .opt .picks { display: flex; gap: .2rem; }
+.rv .opts.tiles.big .opt .picks img, .rv .opts.tiles.big .opt .picks .av { height: 2.4rem; width: 2.4rem; border-radius: .4rem; }
+.rv .opts.tiles.big .opt .picks .team img { height: 2.4rem; width: auto; }
