@@ -1,0 +1,13 @@
+[
+  {
+    "id": "fam-90-glove",
+    "tier": 90,
+    "family": true,
+    "kind": "spot-difference",
+    "text": "What is the only item which does NOT appear in both pictures?",
+    "image": "/qimg/fam-spot-glove.jpg",
+    "input": "text",
+    "answers": ["glove", "gloves", "golf glove", "white glove", "a glove", "the glove"],
+    "explanation": "One of the golfers is wearing a glove in the right-hand picture, but not in the left."
+  }
+]

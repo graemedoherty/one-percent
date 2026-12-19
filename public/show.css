@@ -314,3 +314,23 @@ body.qr-classic .joinbox .qr-subtle { display: none; }
 .rv .opts.list { gap: .35rem; }
 .rv .opts.list .opt { padding-top: .25rem; padding-bottom: .25rem; }
 .rv .left .after { max-width: none; }
+
+/* Picture + typed answer (e.g. spot the difference): give the picture the room */
+.q.visual .openq { min-height: 0; padding: .3rem 1rem; }
+.q.visual .openq .big { font-size: 1.6rem; }
+.q.visual .openq .small { display: none; }
+.q.visual .qimg { max-width: none; min-height: 0; }
+.rv .qimg { min-height: 0; }
+.q.visual .openq { display: none; }
+.rv .openq { display: flex; }
+.q.visual .qimg { padding: .25rem; }
+.q.visual .qimg img { inset: .25rem; width: calc(100% - .5rem); height: calc(100% - .5rem); }
+
+/* Picture questions on the reveal: keep the picture visible so the answer can be pointed out */
+.rv .qimg { flex: 0 0 auto; height: 6.6rem; min-height: 6.6rem; max-width: 74rem; }
+.rv .openq.ans { padding: .3rem 1rem; }
+.rv .openq.ans .big { font-size: 2.2rem; }
+.rv .openq.ans .small:last-child:not(:first-child) { display: none; }
+.rv .qimg + .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .15rem 1rem; }
+.rv .qimg + .openq.ans .big { font-size: 1.9rem; }
+.rv .qimg ~ .why { padding: .3rem 1rem; }
