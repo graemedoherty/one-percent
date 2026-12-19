@@ -364,3 +364,8 @@ body.bigpic .pod .pass { display: none; }
 body.bigpic .pod .tag { font-size: .65rem; }
 body.bigpic .q.visual .qimg { padding: .15rem; border-radius: .8rem; }
 body.bigpic .q.visual .qimg img { inset: .15rem; width: calc(100% - .3rem); height: calc(100% - .3rem); }
+
+/* Typed question with no picture: the question gets the whole stage, centred and big */
+.q.typed .qtext { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 3.1rem; line-height: 1.25; padding: 1rem 2rem; margin-bottom: .6rem; }
+.rv .openq.ans { flex-direction: row; align-items: baseline; justify-content: center; gap: 1.2rem; padding: .3rem 1rem; }
+.rv .openq.ans .big { font-size: 2.4rem; }
