@@ -95,5 +95,29 @@
     ],
     "answer": 0,
     "explanation": "The plus sign means ADD, so H + ADD + OCK makes HADDOCK."
+  },
+  {
+    "id": "fam-1-pills",
+    "tier": 1,
+    "family": true,
+    "big": true,
+    "kind": "calendar-puzzle",
+    "text": "Eamon takes one tablet on every day of the week that has three vowels in total in it. He starts this pack on 2nd March. What date will he need to start a new pack?",
+    "image": "/qimg/fam-1-pills.svg",
+    "input": "text",
+    "answers": [
+      "26th march",
+      "26 march",
+      "march 26",
+      "march 26th",
+      "26th of march",
+      "26th",
+      "26",
+      "26th march 2024",
+      "tuesday 26th march",
+      "tuesday 26 march"
+    ],
+    "explanation": "Tuesday, Wednesday and Saturday each have three vowels. Starting on Saturday 2 March, the ten tablets are taken on the 2nd, 5th, 6th, 9th, 12th, 13th, 16th, 19th, 20th and 23rd, so he needs a new pack on Tuesday 26th March.",
+    "exact": true
   }
 ]
