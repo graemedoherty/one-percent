@@ -80,23 +80,6 @@
     "explanation": "The letter M appears once in MINUTE, twice in MOMENT and not at all in CENTURY."
   },
   {
-    "id": "fam-40-fish",
-    "tier": 40,
-    "family": true,
-    "kind": "symbol-puzzle",
-    "tiles": true,
-    "text": "In this puzzle, which of these replaces the question mark to make the name of a fish?",
-    "puzzle": "H?OCK",
-    "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-    ],
-    "answer": 0,
-    "explanation": "The plus sign means ADD, so H + ADD + OCK makes HADDOCK."
-  },
-  {
     "id": "fam-1-pills",
     "tier": 1,
     "family": true,
@@ -119,5 +102,22 @@
     ],
     "explanation": "Tuesday, Wednesday and Saturday each have three vowels. Starting on Saturday 2 March, the ten tablets are taken on the 2nd, 5th, 6th, 9th, 12th, 13th, 16th, 19th, 20th and 23rd, so he needs a new pack on Tuesday 26th March.",
     "exact": true
+  },
+  {
+    "id": "fam-40-medals",
+    "tier": 40,
+    "family": true,
+    "big": true,
+    "tiles": true,
+    "kind": "table-puzzle",
+    "text": "Look at this medal table.\nWho came third first, second second and first third?",
+    "image": "/qimg/fam-40-medals.svg",
+    "options": [
+      "GUY",
+      "GRAEME",
+      "GARY"
+    ],
+    "answer": 2,
+    "explanation": "Third on Monday, second on Tuesday and first on Wednesday: it is Gary every time."
   }
 ]
