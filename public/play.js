@@ -102,7 +102,7 @@
   const hasTiles = (q) => !!(q.optionImages || q.optionEmoji || q.tiles);
   const art = (q, i) => (q.optionEmoji ? `<span class="em">${q.optionEmoji[i]}</span>` : q.optionImages ? `<img src="${esc(q.optionImages[i])}" alt="">` : '');
   const puzzleBox = (q) => (q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : '');
-  const picture = (q, small) => (q.image ? `<img class="qimg${small ? ' small' : ''}" src="${esc(q.image)}" alt="">` : '');
+  const picture = (q, small) => (q.images ? `<div class="trio">${q.images.map((u) => `<img src="${esc(u)}" alt="">`).join('')}</div>` : q.image ? `<img class="qimg${small ? ' small' : ''}" src="${esc(q.image)}" alt="">` : '');
 
   function openForm(q, me) {
     const num = q.input === 'number';

@@ -137,7 +137,7 @@
   const hasTiles = (q) => !!(q.optionImages || q.optionEmoji || q.tiles);
 
   // The question picture: one box, or two separate boxes side by side (spot the difference).
-  const picHtml = (q, second) => !q.image ? '' : second
+  const picHtml = (q, second) => !q.image ? '' : q.images ? `<div class="pair trio">${q.images.map((u) => `<div class="qimg"><img src="${esc(u)}" alt=""></div>`).join('')}</div>` : second
     ? `<div class="pair"><div class="qimg"><img src="${esc(q.image)}" alt=""></div><div class="qimg"><img src="${esc(second)}" alt=""></div></div>`
     : `<div class="qimg"><img src="${esc(q.image)}" alt=""></div>`;
 

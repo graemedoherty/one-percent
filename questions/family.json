@@ -135,5 +135,25 @@
     ],
     "exact": true,
     "explanation": "4 of Diamonds = M (DIAMONDS), 2 of Diamonds = I, 5 of Hearts = T (HEARTS), 6 of Spades = S (SPADES), 3 of Clubs = U (CLUBS). The word is MITSU."
+  },
+  {
+    "id": "fam-20-bethlehem",
+    "tier": 20,
+    "family": true,
+    "big": true,
+    "kind": "picture-rebus",
+    "text": "Where in the world is this?",
+    "image": "/qimg/fam-20-bette.jpg",
+    "images": [
+      "/qimg/fam-20-bette.jpg",
+      "/qimg/fam-20-lee.jpg",
+      "/qimg/fam-20-hem.svg"
+    ],
+    "input": "text",
+    "typos": 2,
+    "answers": [
+      "bethlehem"
+    ],
+    "explanation": "Bette + Lee + HEM = BETHLEHEM."
   }
 ]
