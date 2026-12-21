@@ -152,7 +152,8 @@
     "input": "text",
     "typos": 2,
     "answers": [
-      "bethlehem"
+      "bethlehem",
+      "bethleehem"
     ],
     "explanation": "Bette + Lee + HEM = BETHLEHEM."
   }
