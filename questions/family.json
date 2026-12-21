@@ -147,13 +147,14 @@
     "images": [
       "/qimg/fam-20-bette.jpg",
       "/qimg/fam-20-lee.jpg",
-      "/qimg/fam-20-hem.svg"
+      "/qimg/fam-20-ham.svg"
     ],
     "input": "text",
     "typos": 2,
     "answers": [
       "bethlehem",
-      "bethleehem"
+      "bethleehem",
+      "bethleham"
     ],
     "explanation": "Bette + Lee + HEM = BETHLEHEM."
   }
