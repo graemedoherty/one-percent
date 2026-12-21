@@ -157,3 +157,6 @@
 .face { aspect-ratio: 1 / .86; }
 .qtext { white-space: pre-line; }
 .puzzle { background: rgba(2, 3, 8, .6); border: 2px solid #c8922a; border-radius: 14px; text-align: center; font-weight: 800; letter-spacing: .04em; font-size: 28px; padding: 16px 10px; margin: 0 0 14px; overflow-wrap: anywhere; }
+
+.trio { display: flex; gap: 8px; }
+.trio img { flex: 1 1 0; min-width: 0; width: 33%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
