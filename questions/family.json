@@ -50,22 +50,6 @@
     "puzzle": "BOTMESSAGETLE"
   },
   {
-    "id": "fam-60-odd",
-    "tier": 60,
-    "family": true,
-    "kind": "odd-one-out",
-    "text": "Which of these is the odd one out?",
-    "explanation": "MUM, DAD and NAN read the same backwards. KID does not.",
-    "options": [
-      "MUM",
-      "DAD",
-      "KID",
-      "NAN"
-    ],
-    "answer": 2,
-    "tiles": true
-  },
-  {
     "id": "fam-50-m",
     "tier": 50,
     "family": true,
@@ -85,7 +69,7 @@
     "family": true,
     "kind": "symbol-puzzle",
     "tiles": true,
-    "text": "In this puzzle, which of these replaces the question mark to make the name of a fish?",
+    "text": "In this puzzle, which of these replaces the question mark to make a word?",
     "puzzle": "H?OCK",
     "options": [
       "+",
@@ -119,5 +103,22 @@
     ],
     "explanation": "Tuesday, Wednesday and Saturday each have three vowels. Starting on Saturday 2 March, the ten tablets are taken on the 2nd, 5th, 6th, 9th, 12th, 13th, 16th, 19th, 20th and 23rd, so he needs a new pack on Tuesday 26th March.",
     "exact": true
+  },
+  {
+    "id": "fam-60-medals",
+    "tier": 60,
+    "family": true,
+    "big": true,
+    "tiles": true,
+    "kind": "table-puzzle",
+    "text": "Look at this medal table.\nWho came third first, second second and first third?",
+    "image": "/qimg/fam-60-medals.svg",
+    "options": [
+      "GUY",
+      "GRAEME",
+      "GARY"
+    ],
+    "answer": 2,
+    "explanation": "Third on Monday, second on Tuesday and first on Wednesday: it is Gary every time."
   }
 ]
