@@ -120,5 +120,20 @@
     ],
     "answer": 2,
     "explanation": "Third on Monday, second on Tuesday and first on Wednesday: it is Gary every time."
+  },
+  {
+    "id": "fam-30-cards",
+    "tier": 30,
+    "family": true,
+    "big": true,
+    "kind": "card-code",
+    "text": "Here is a special secret code: the number on each playing card represents the equivalent letter of that card's suit. For example, the TWO of DIAMONDS means the second letter of the word 'DIAMONDS' so that would be an 'I'. Now that you know the code, what word is represented by the sequence below?",
+    "image": "/qimg/fam-30-cards.svg",
+    "input": "text",
+    "answers": [
+      "mitsu"
+    ],
+    "exact": true,
+    "explanation": "4 of Diamonds = M (DIAMONDS), 2 of Diamonds = I, 5 of Hearts = T (HEARTS), 6 of Spades = S (SPADES), 3 of Clubs = U (CLUBS). The word is MITSU."
   }
 ]
