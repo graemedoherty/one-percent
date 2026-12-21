@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 400" font-family="Helvetica, Arial, sans-serif">
+<g transform="translate(30 30)"><rect width="240" height="340" rx="16" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="91.2" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 91.2 96.56000000000002)">♦</text>
+<text x="148.8" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 148.8 96.56000000000002)">♦</text>
+<text x="91.2" y="271.44" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(180 91.2 243.44)">♦</text>
+<text x="148.8" y="271.44" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(180 148.8 243.44)">♦</text>
+<text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">4</text><text x="16" y="86" font-size="36" fill="#d8232a">♦</text>
+<g transform="rotate(180 120.0 170.0)"><text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">4</text><text x="16" y="86" font-size="36" fill="#d8232a">♦</text></g></g>
+<g transform="translate(300 30)"><rect width="240" height="340" rx="16" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="120.0" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 120.0 96.56000000000002)">♦</text>
+<text x="120.0" y="271.44" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(180 120.0 243.44)">♦</text>
+<text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">2</text><text x="16" y="86" font-size="36" fill="#d8232a">♦</text>
+<g transform="rotate(180 120.0 170.0)"><text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">2</text><text x="16" y="86" font-size="36" fill="#d8232a">♦</text></g></g>
+<g transform="translate(570 30)"><rect width="240" height="340" rx="16" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="91.2" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 91.2 96.56000000000002)">♥</text>
+<text x="148.8" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 148.8 96.56000000000002)">♥</text>
+<text x="120.0" y="198.0" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(0 120.0 170.0)">♥</text>
+<text x="91.2" y="271.44" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(180 91.2 243.44)">♥</text>
+<text x="148.8" y="271.44" text-anchor="middle" font-size="84" fill="#d8232a" transform="rotate(180 148.8 243.44)">♥</text>
+<text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">5</text><text x="16" y="86" font-size="36" fill="#d8232a">♥</text>
+<g transform="rotate(180 120.0 170.0)"><text x="16" y="48" font-size="40" font-weight="700" fill="#d8232a">5</text><text x="16" y="86" font-size="36" fill="#d8232a">♥</text></g></g>
+<g transform="translate(840 30)"><rect width="240" height="340" rx="16" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="91.2" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 91.2 96.56000000000002)">♠</text>
+<text x="148.8" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 148.8 96.56000000000002)">♠</text>
+<text x="91.2" y="198.0" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 91.2 170.0)">♠</text>
+<text x="148.8" y="198.0" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 148.8 170.0)">♠</text>
+<text x="91.2" y="271.44" text-anchor="middle" font-size="84" fill="#111" transform="rotate(180 91.2 243.44)">♠</text>
+<text x="148.8" y="271.44" text-anchor="middle" font-size="84" fill="#111" transform="rotate(180 148.8 243.44)">♠</text>
+<text x="16" y="48" font-size="40" font-weight="700" fill="#111">6</text><text x="16" y="86" font-size="36" fill="#111">♠</text>
+<g transform="rotate(180 120.0 170.0)"><text x="16" y="48" font-size="40" font-weight="700" fill="#111">6</text><text x="16" y="86" font-size="36" fill="#111">♠</text></g></g>
+<g transform="translate(1110 30)"><rect width="240" height="340" rx="16" fill="#fff" stroke="#bbb" stroke-width="2"/>
+<text x="120.0" y="124.56000000000002" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 120.0 96.56000000000002)">♣</text>
+<text x="120.0" y="198.0" text-anchor="middle" font-size="84" fill="#111" transform="rotate(0 120.0 170.0)">♣</text>
+<text x="120.0" y="271.44" text-anchor="middle" font-size="84" fill="#111" transform="rotate(180 120.0 243.44)">♣</text>
+<text x="16" y="48" font-size="40" font-weight="700" fill="#111">3</text><text x="16" y="86" font-size="36" fill="#111">♣</text>
+<g transform="rotate(180 120.0 170.0)"><text x="16" y="48" font-size="40" font-weight="700" fill="#111">3</text><text x="16" y="86" font-size="36" fill="#111">♣</text></g></g>
+</svg>
