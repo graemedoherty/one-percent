@@ -433,3 +433,26 @@ body.bigpic .rv .pair ~ .why { display: none; }
 .rv .puzzle.multi { font-size: 1.9rem; line-height: 1.05; }
 .q.puzzled:has(.puzzle.multi) .qtext { font-size: 1.7rem; padding: .5rem 1.2rem; }
 .q .puzzle.multi { font-size: 3.1rem; padding: .5rem 1.5rem; }
+
+/* How to play */
+.howrow { margin-top: calc(var(--u) * 14); text-align: center; }
+.howbtn { background: rgba(4, 8, 24, 0.7); color: var(--gold-1, #f7c548); border: 2px solid rgba(233, 162, 59, 0.5); border-radius: 999px; padding: .5rem 1.6rem; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.howbtn .kbd { margin-left: .6rem; opacity: .7; }
+.howto { position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, .82); display: flex; align-items: center; justify-content: center; }
+.howto[hidden] { display: none; }
+.howcard { width: min(92vw, 78rem); background: linear-gradient(180deg, #14110c, #080808); border: 3px solid rgba(233, 162, 59, .7); border-radius: 1.4rem; padding: 2rem 2.6rem; text-align: center; box-shadow: 0 0 60px rgba(247, 197, 72, .25); }
+.howcard h2 { font-size: 3.4rem; margin: 0 0 1.2rem; }
+.howgrid { display: flex; gap: 2.6rem; align-items: center; text-align: left; margin-bottom: 1.6rem; }
+.howgrid ol { flex: 1 1 0; margin: 0; padding-left: 1.6rem; font-size: 1.5rem; line-height: 1.35; display: grid; gap: .8rem; }
+.howgrid li b { color: #f7c548; }
+.hqs { display: flex; gap: 1.6rem; flex: 0 0 auto; }
+.hq { display: flex; flex-direction: column; align-items: center; gap: .5rem; font-size: 1.3rem; font-weight: 700; }
+.hq[hidden] { display: none; }
+.hq img { width: 17rem; height: auto; background: #fff; border-radius: .8rem; padding: .5rem; }
+
+.howcard { padding: 1.2rem 2rem; }
+.howcard h2 { font-size: 2.4rem; margin-bottom: .6rem; }
+.howgrid { margin-bottom: 1rem; gap: 2rem; }
+.howgrid ol { font-size: 1.12rem; gap: .45rem; }
+.hq img { width: 12.5rem; }
+.hq { font-size: 1.05rem; }

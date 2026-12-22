@@ -158,6 +158,7 @@
         </div>
         <div class="controls">
           <div class="startrow"><button class="go" data-act="start"${here ? '' : ' disabled'}>Start the game</button><span class="kbd">or press <b>Space</b> &middot; ${here} ${here === 1 ? 'player' : 'players'} ready</span></div>
+          <div class="howrow"><button class="howbtn" data-act="howto">How to play <span class="kbd">H</span></button></div>
         </div>
         <ul class="strip">${podHtml}</ul>
       </section>`;
@@ -399,6 +400,7 @@
     const el = e.target.closest('[data-act]');
     if (!el || el.disabled) return;
     switch (el.dataset.act) {
+      case 'howto': toggleHowTo(true); break;
       case 'start': emit('start'); break;
       case 'next': emit('next'); break;
       case 'reset': emit('reset'); break;
@@ -421,8 +423,42 @@
   }
   document.getElementById('endgame').addEventListener('click', endGame);
 
+  // ---------- how to play ----------
+  const $how = document.createElement('div');
+  $how.className = 'howto';
+  $how.hidden = true;
+  document.body.appendChild($how);
+  function howHtml() {
+    const wifi = '<div class="hq" id="wifiqr" hidden><img src="/wifi-qr.png" alt="Wi-Fi QR code" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"><span>Wi-Fi</span></div>';
+    const game = (info.qrClassic || info.qr) ? `<div class="hq"><img src="${info.qrClassic || info.qr}" alt="QR code to join the game"><span>The game</span></div>` : '';
+    return `
+      <div class="howcard" role="dialog" aria-label="How to play">
+        <h2 class="gold">How to play</h2>
+        <div class="howgrid">
+          <ol>
+            <li><b>Get on the same Wi-Fi.</b> Your phone has to be on the same network as this TV, or the game won't load.</li>
+            <li><b>Scan the game code</b> with your phone camera${info.joinUrl ? ` (or open <u>${esc(info.joinUrl)}</u>)` : ''}.</li>
+            <li><b>Tap your face</b> and join. Your picture will appear on the big screen.</li>
+            <li><b>Answer on your phone.</b> Tap a letter and press <i>Lock in answer</i>, or type your answer. You have about a minute.</li>
+            <li><b>Get it wrong and you're out.</b> Stay in through every round, all the way down to the 1% question!</li>
+            <li><b>One pass each</b> skips a question safely, but not on the final 1% question.</li>
+          </ol>
+          <div class="hqs">${wifi}${game}</div>
+        </div>
+        <button class="go" data-how="close">Got it</button>
+      </div>`;
+  }
+  function toggleHowTo(on) {
+    const show = on === undefined ? $how.hidden : on;
+    if (show) $how.innerHTML = howHtml();
+    $how.hidden = !show;
+  }
+  $how.addEventListener('click', (e) => { if (e.target === $how || e.target.closest('[data-how]')) toggleHowTo(false); });
+
   document.addEventListener('keydown', (e) => {
     if (e.target.tagName === 'INPUT') return;
+    if (!$how.hidden && (e.code === 'Escape' || e.code === 'Space' || e.code === 'Enter' || e.key === 'h' || e.key === 'H')) { e.preventDefault(); toggleHowTo(false); return; }
+    if ((e.key === 'h' || e.key === 'H') && (!state || state.phase === 'lobby')) { toggleHowTo(true); return; }
     if (e.code === 'Escape') { endGame(); return; }
     if (e.code === 'KeyQ') { document.body.classList.toggle('qr-classic'); return; }
     if (e.code === 'Space' && !e.repeat) { e.preventDefault(); primary(); }
