@@ -215,7 +215,7 @@
           <span id="secs" class="time">&nbsp;</span>
         </div>
         <h2 class="qtext">${esc(q.text)}</h2>
-        ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
+        ${q.puzzle ? `<div class="puzzle${q.puzzle.includes('\n') ? ' multi' : ''}">${esc(q.puzzle)}</div>` : ''}
         ${picHtml(q, q.image2)}
         ${q.input
     ? ''
@@ -249,7 +249,7 @@
         <div class="left">
           ${ladderHtml(!sq.correct)}
           <h2 class="qtext">${esc(q.text)}</h2>
-        ${q.puzzle ? `<div class="puzzle">${esc(q.puzzle)}</div>` : ''}
+        ${q.puzzle ? `<div class="puzzle${q.puzzle.includes('\n') ? ' multi' : ''}">${esc(q.puzzle)}</div>` : ''}
           ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}
           ${options}
           ${sq.correct && r.explanation ? `<p class="why">${esc(r.explanation)}</p>` : ''}
