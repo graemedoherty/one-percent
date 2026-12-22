@@ -1,0 +1,30 @@
+// The words the host speaks. Shared by the browser and by scripts/make-voice.js so recordings match what the game asks for.
+(function (root) {
+  const tierWords = (t) => (t === 1 ? 'The one percent question' : `The ${t} percent question`);
+  const clean = (t) => String(t || '').replace(/\?/g, ' question mark ').replace(/\s+/g, ' ').trim();
+  const slug = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+  function questionText(tier, q) {
+    const parts = [`${tierWords(tier)} is...`, q.text];
+    if (q.puzzle) parts.push(clean(q.puzzle) + '.');
+    if (Array.isArray(q.options) && q.options.length && q.options.every((o) => typeof o === 'string') && !q.optionImages) {
+      parts.push(q.options.map((o, i) => `${'ABCDEFGH'[i]}, ${o}.`).join(' '));
+    }
+    return parts.join('\n');
+  }
+  // `answerText` is the typed answer (or null); `options` the multiple-choice list; `correct` its index.
+  function answerWords(answerText, options, correct, spoken) {
+    if (spoken) return spoken;
+    if (answerText) return answerText;
+    if (Array.isArray(options) && typeof options[correct] === 'string') return options[correct];
+    return '';
+  }
+  const answerLine = (a) => `The answer is... ${a}.`;
+  const outLine = (name) => `${name} is out!`;
+  const winLine = (names) => `Congratulations ${names.join(' and ')}! You made it to the end.`;
+  const loseLine = () => 'Nobody made it to the end. Better luck next time!';
+
+  const api = { tierWords, clean, slug, questionText, answerWords, answerLine, outLine, winLine, loseLine };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.OPCVoiceText = api;
+})(typeof window !== 'undefined' ? window : globalThis);

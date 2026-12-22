@@ -1,6 +1,7 @@
 (() => {
   const { esc, letters, avatar } = window.OPC;
   const A = window.OPCAudio;
+  const V = window.OPCVoice;
   const $app = document.getElementById('app');
   const $stage = document.getElementById('stage');
   const $unlock = document.getElementById('unlock');
@@ -32,7 +33,7 @@
     A.music.stop(0.3);
     A.sfx.riser(3.6);
     A.sfx.drumRoll(3.6);
-    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); render(); renderStage(); });
+    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); speakAnswer(state); render(); renderStage(); });
     seq.outIds.forEach((id, i) => at(T_FIRST_OUT + i * T_BETWEEN, () => extinguish(id)));
     const end = seq.outIds.length ? T_FIRST_OUT + (seq.outIds.length - 1) * T_BETWEEN + 1500 : T_CORRECT + 1800;
     at(end, finishSeq);
@@ -42,6 +43,8 @@
     if (!seq) return;
     seq.off.add(id);
     A.sfx.lightOut();
+    const gone = state.players.find((p) => p.id === id);
+    if (gone) speakOut(gone.name);
     const el = $stage.querySelector(`[data-pid="${id}"]`);
     if (el) el.classList.add('dying');
     renderStage();
@@ -63,6 +66,25 @@
     render();
     renderStage();
   }
+
+  // ---------- spoken host ----------
+  const VT = window.OPCVoiceText;
+  const clip = (name) => `/voice/${name}.mp3`;
+  function speakQuestion(s) {
+    const q = s.question;
+    if (!q) return;
+    V.stop();
+    V.say(VT.questionText(s.tier, q), q.id ? clip(`q-${q.id}-${s.tier}`) : null);
+  }
+  function speakAnswer(s) {
+    const r = s.reveal, q = s.question;
+    if (!r) return;
+    const a = VT.answerWords(r.answerText, q && q.options, r.correct, r.answerSpoken);
+    if (!a) return;
+    V.stop();
+    V.say(VT.answerLine(a), q && q.id ? clip(`a-${q.id}`) : null);
+  }
+  const speakOut = (name) => V.say(VT.outLine(name), clip(`out-${VT.slug(name)}`));
 
   // ---------- music ----------
   function syncMusic() {
@@ -86,6 +108,14 @@
     endAt = Date.now() + s.endsInMs;
     if (prev && s.phase === 'lobby' && prev.phase === 'lobby' && prev.players.length < s.players.length) A.sfx.join();
     if (prev && prev.phase !== s.phase && s.phase === 'intro') A.sfx.start();
+    if (prev && s.phase === 'question' && (prev.phase !== 'question' || prev.roundNo !== s.roundNo)) speakQuestion(s);
+    else if (prev && prev.phase === 'question' && s.phase !== 'question') V.stop();
+    if (prev && prev.phase !== 'finished' && s.phase === 'finished') {
+      const w = (s.standings || []).filter((x) => x.survived).map((x) => x.name);
+      V.stop();
+      if (w.length) V.say(VT.winLine(w), clip(`win-${w.map(VT.slug).join('-')}`));
+      else V.say(VT.loseLine(), clip('lose'));
+    }
     if (s.phase === 'reveal') {
       if (!seq || seq.round !== s.roundNo) {
         cancelSeq();
@@ -399,6 +429,7 @@
     if (e.key === 'f' || e.key === 'F') toggleFs();
     if (e.key === 'm' || e.key === 'M') toggleSfx();
     if (e.key === 'n' || e.key === 'N') toggleMusic();
+    if (e.key === 'v' || e.key === 'V') toggleVoice();
   });
 
   const $music = document.getElementById('music');
@@ -410,6 +441,10 @@
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
+  const $voice = document.getElementById('voice');
+  function toggleVoice() { V.setOn(!V.isOn()); $voice.textContent = V.isOn() ? 'Voice on (V)' : 'Voice off (V)'; }
+  if (!V.supported) $voice.hidden = true;
+  $voice.addEventListener('click', toggleVoice);
   $music.addEventListener('click', toggleMusic);
   $mute.addEventListener('click', toggleSfx);
   $fs.addEventListener('click', toggleFs);

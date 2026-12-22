@@ -60,6 +60,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.static(PUBLIC, { index: false }));
 app.get('/api/family', (req, res) => res.json(readFamily()));
+app.use('/voice', express.static(path.join(__dirname, 'voice')));
 app.use('/qimg', express.static(path.join(__dirname, 'questions', 'img')));
 app.get('/favicon.ico', (req, res) => res.sendStatus(204));
 app.get('/', (req, res) => res.sendFile(path.join(PUBLIC, 'play.html')));
