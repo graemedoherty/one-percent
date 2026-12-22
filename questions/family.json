@@ -65,23 +65,6 @@
     "spoken": "the letter M"
   },
   {
-    "id": "fam-40-fish",
-    "tier": 40,
-    "family": true,
-    "kind": "symbol-puzzle",
-    "tiles": true,
-    "text": "In this puzzle, which of these replaces the question mark to make a word?",
-    "puzzle": "H?OCK",
-    "options": [
-      "+",
-      "−",
-      "×",
-      "÷"
-    ],
-    "answer": 0,
-    "explanation": "The plus sign means ADD, so H + ADD + OCK makes HADDOCK."
-  },
-  {
     "id": "fam-1-pills",
     "tier": 1,
     "family": true,
@@ -158,5 +141,38 @@
       "bethleham"
     ],
     "explanation": "Bette + Lee + HEM = BETHLEHEM."
+  },
+  {
+    "id": "fam-40-next",
+    "tier": 40,
+    "family": true,
+    "big": true,
+    "tiles": true,
+    "kind": "word-sequence",
+    "text": "Which of these words would logically come next in this sequence?",
+    "puzzle": "ABUZZ   BREEZY   COMPLEX",
+    "options": [
+      "DETOX",
+      "DIARY",
+      "DRAW"
+    ],
+    "answer": 2,
+    "explanation": "The first letter of every word goes forward one place in the alphabet and the last letter goes back one: ABUZZ, BREEZY, COMPLEX, then DRAW."
+  },
+  {
+    "id": "fam-10-happy",
+    "tier": 10,
+    "family": true,
+    "big": true,
+    "kind": "code",
+    "text": "Ella opens up an envelope posted through her letterbox and inside she sees this code written in the card. What do the Hs stand for?",
+    "puzzle": "HBTY\nHBTY\nHBDC\nHBTY",
+    "puzzleSpoken": "H B T Y. H B T Y. H B D C. H B T Y.",
+    "input": "text",
+    "answers": [
+      "happy"
+    ],
+    "exact": true,
+    "explanation": "It is the first letter of each word of the song: Happy Birthday To You, Happy Birthday To You, Happy Birthday Dear Ella, Happy Birthday To You."
   }
 ]

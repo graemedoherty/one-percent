@@ -6,7 +6,7 @@
 
   function questionText(tier, q) {
     const parts = [`${tierWords(tier)} is...`, q.text];
-    if (q.puzzle) parts.push(clean(q.puzzle) + '.');
+    if (q.puzzle && q.puzzleSpoken !== false) parts.push(clean(q.puzzleSpoken || q.puzzle) + '.');
     if (Array.isArray(q.options) && q.options.length && q.options.every((o) => typeof o === 'string') && !q.optionImages) {
       parts.push(q.options.map((o, i) => `${'ABCDEFGH'[i]}, ${o}.`).join(' '));
     }
