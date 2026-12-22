@@ -33,7 +33,7 @@
     A.music.stop(0.3);
     A.sfx.riser(3.6);
     A.sfx.drumRoll(3.6);
-    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); const a = answerSpoken(state); if (a) { V.stop(); V.say(`The answer is... ${a}.`); } render(); renderStage(); });
+    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); speakAnswer(state); render(); renderStage(); });
     seq.outIds.forEach((id, i) => at(T_FIRST_OUT + i * T_BETWEEN, () => extinguish(id)));
     const end = seq.outIds.length ? T_FIRST_OUT + (seq.outIds.length - 1) * T_BETWEEN + 1500 : T_CORRECT + 1800;
     at(end, finishSeq);
@@ -44,7 +44,7 @@
     seq.off.add(id);
     A.sfx.lightOut();
     const gone = state.players.find((p) => p.id === id);
-    if (gone) V.say(`${gone.name} is out!`);
+    if (gone) speakOut(gone.name);
     const el = $stage.querySelector(`[data-pid="${id}"]`);
     if (el) el.classList.add('dying');
     renderStage();
@@ -68,26 +68,23 @@
   }
 
   // ---------- spoken host ----------
-  const tierWords = (t) => (t === 1 ? 'The one percent question' : `The ${t} percent question`);
-  const clean = (t) => String(t || '').replace(/\?/g, ' question mark ').replace(/\s+/g, ' ').trim();
+  const VT = window.OPCVoiceText;
+  const clip = (name) => `/voice/${name}.mp3`;
   function speakQuestion(s) {
     const q = s.question;
     if (!q) return;
-    const parts = [`${tierWords(s.tier)} is...`, q.text];
-    if (q.puzzle) parts.push(clean(q.puzzle) + '.');
-    if (Array.isArray(q.options) && q.options.length && q.options.every((o) => typeof o === 'string') && !q.optionImages) {
-      parts.push(q.options.map((o, i) => `${"ABCDEFGH"[i]}, ${o}.`).join(' '));
-    }
     V.stop();
-    V.say(parts.join('\n'));
+    V.say(VT.questionText(s.tier, q), q.id ? clip(`q-${q.id}-${s.tier}`) : null);
   }
-  function answerSpoken(s) {
+  function speakAnswer(s) {
     const r = s.reveal, q = s.question;
-    if (!r) return '';
-    if (r.answerText) return r.answerText;
-    if (q && Array.isArray(q.options) && typeof q.options[r.correct] === 'string') return q.options[r.correct];
-    return '';
+    if (!r) return;
+    const a = VT.answerWords(r.answerText, q && q.options, r.correct, r.answerSpoken);
+    if (!a) return;
+    V.stop();
+    V.say(VT.answerLine(a), q && q.id ? clip(`a-${q.id}`) : null);
   }
+  const speakOut = (name) => V.say(VT.outLine(name), clip(`out-${VT.slug(name)}`));
 
   // ---------- music ----------
   function syncMusic() {
@@ -116,7 +113,8 @@
     if (prev && prev.phase !== 'finished' && s.phase === 'finished') {
       const w = (s.standings || []).filter((x) => x.survived).map((x) => x.name);
       V.stop();
-      V.say(w.length ? `Congratulations ${w.join(' and ')}! You made it to the end.` : 'Nobody made it to the end. Better luck next time!');
+      if (w.length) V.say(VT.winLine(w), clip(`win-${w.map(VT.slug).join('-')}`));
+      else V.say(VT.loseLine(), clip('lose'));
     }
     if (s.phase === 'reveal') {
       if (!seq || seq.round !== s.roundNo) {
