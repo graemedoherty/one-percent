@@ -459,3 +459,4 @@ body.bigpic .rv .pair ~ .why { display: none; }
 
 .howbtn.howtl { position: fixed; top: 1rem; left: 1.4rem; z-index: 30; font-size: 1.1rem; padding: .45rem 1.3rem; }
 .howbtn.howtl[hidden] { display: none; }
+body.bigpic .qtext.long { font-size: 1.2rem !important; line-height: 1.25; padding: .3rem 1rem; }

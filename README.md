@@ -80,7 +80,7 @@ With the server running (restart it first so it's empty), run `npm test` in a se
 
 ## How a game runs now
 
-- Always ten rounds: 90%, 80%, 70%, 60%, 50%, 40%, 30%, 20%, 10%, then the 1% question. There are no settings on the start screen.
+- Always eleven rounds: 90%, 80%, 70%, 60%, 50%, 40%, 30%, 20%, 10%, 5%, then the 1% question. There are no settings on the start screen.
 - Each round opens with a "Here is the 90% question" card, then the question. The 60-second bar is only a guide: the round ends as soon as everyone still playing has locked in an answer (or played a pass). If someone is slow, **Reveal now** or Space ends it.
 - After the round: "Time's up", a long drum roll, then the answer and percentage, then the wrong players' lights go out one by one.
 - Passes: everyone starts with one. A player can play it instead of answering to skip a question safely. It can't be used on the 1% question, and anyone who reaches the 1% with their pass unused keeps their stake even if they get it wrong (shown as "kept stake" in the results).

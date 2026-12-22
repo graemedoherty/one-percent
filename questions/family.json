@@ -174,5 +174,32 @@
     ],
     "exact": true,
     "explanation": "It is the first letter of each word of the song: Happy Birthday To You, Happy Birthday To You, Happy Birthday Dear Ella, Happy Birthday To You."
+  },
+  {
+    "id": "fam-5-clock",
+    "tier": 5,
+    "family": true,
+    "big": true,
+    "kind": "clock-puzzle",
+    "text": "On this clock, the hour hand is past the five and the minute hand is pointing at the six. On a normal clock, those hands pointing at those numbers would mean it's half past five. Assuming the hands move round this clockface normally, what time will be indicated by the numbers the hands point to in 30 minutes on this clock?",
+    "image": "/qimg/fam-5-clock.svg",
+    "input": "text",
+    "exact": true,
+    "spoken": "ten o'clock",
+    "answers": [
+      "10 o'clock",
+      "10 oclock",
+      "10",
+      "ten",
+      "ten o'clock",
+      "ten oclock",
+      "10:00",
+      "10.00",
+      "10am",
+      "10pm",
+      "10 am",
+      "10 pm"
+    ],
+    "explanation": "In 30 minutes the minute hand is half way round, pointing at the 12, and the hour hand has moved on to the 10. Hour hand on 10 and minute hand on 12 means 10 o'clock."
   }
 ]

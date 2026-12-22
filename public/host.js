@@ -214,7 +214,7 @@
           <span class="meta">${done} of ${alive.length} answers in<button class="link" data-act="reveal">Reveal now</button></span>
           <span id="secs" class="time">&nbsp;</span>
         </div>
-        <h2 class="qtext">${esc(q.text)}</h2>
+        <h2 class="qtext${q.text.length > 220 ? ' long' : ''}">${esc(q.text)}</h2>
         ${q.puzzle ? `<div class="puzzle${q.puzzle.includes('\n') ? ' multi' : ''}">${esc(q.puzzle)}</div>` : ''}
         ${picHtml(q, q.image2)}
         ${q.input
@@ -248,7 +248,7 @@
       <section class="rv">
         <div class="left">
           ${ladderHtml(!sq.correct)}
-          <h2 class="qtext">${esc(q.text)}</h2>
+          <h2 class="qtext${q.text.length > 220 ? ' long' : ''}">${esc(q.text)}</h2>
         ${q.puzzle ? `<div class="puzzle${q.puzzle.includes('\n') ? ' multi' : ''}">${esc(q.puzzle)}</div>` : ''}
           ${picHtml(q, sq.correct && r.answerImage2 ? r.answerImage2 : q.image2)}
           ${options}
