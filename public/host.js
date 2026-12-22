@@ -158,7 +158,6 @@
         </div>
         <div class="controls">
           <div class="startrow"><button class="go" data-act="start"${here ? '' : ' disabled'}>Start the game</button><span class="kbd">or press <b>Space</b> &middot; ${here} ${here === 1 ? 'player' : 'players'} ready</span></div>
-          <div class="howrow"><button class="howbtn" data-act="howto">How to play <span class="kbd">H</span></button></div>
         </div>
         <ul class="strip">${podHtml}</ul>
       </section>`;
@@ -299,6 +298,7 @@
     lastKey = html;
     document.body.dataset.phase = state ? state.phase : 'lobby';
     document.body.classList.toggle('bigpic', !!(state && state.question && state.question.big && (state.phase === 'question' || state.phase === 'reveal')));
+    const hb = document.getElementById('howbtn'); if (hb) hb.hidden = !!state && state.phase !== 'lobby';
     const dl = document.getElementById('demolink'); if (dl) dl.hidden = !!state && state.phase !== 'lobby';
     const eg = document.getElementById('endgame');
     if (eg) eg.hidden = !state || state.phase === 'lobby';
@@ -453,6 +453,7 @@
     if (show) $how.innerHTML = howHtml();
     $how.hidden = !show;
   }
+  document.getElementById('howbtn').addEventListener('click', () => toggleHowTo(true));
   $how.addEventListener('click', (e) => { if (e.target === $how || e.target.closest('[data-how]')) toggleHowTo(false); });
 
   document.addEventListener('keydown', (e) => {

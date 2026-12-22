@@ -456,3 +456,6 @@ body.bigpic .rv .pair ~ .why { display: none; }
 .howgrid ol { font-size: 1.12rem; gap: .45rem; }
 .hq img { width: 12.5rem; }
 .hq { font-size: 1.05rem; }
+
+.howbtn.howtl { position: fixed; top: 1rem; left: 1.4rem; z-index: 30; font-size: 1.1rem; padding: .45rem 1.3rem; }
+.howbtn.howtl[hidden] { display: none; }
