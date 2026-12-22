@@ -70,7 +70,7 @@
     "family": true,
     "big": true,
     "kind": "calendar-puzzle",
-    "text": "Eamon takes one tablet on every day of the week that has three vowels in total in it. He starts this pack on 2nd March. What date will he need to start a new pack?",
+    "text": "Eamon takes one flatulence tablet on every day of the week that has three vowels in total in it. He starts this pack on 2nd March. What date will he need to start a new pack?",
     "image": "/qimg/fam-1-pills.svg",
     "input": "text",
     "answers": [
@@ -166,8 +166,8 @@
     "big": true,
     "kind": "code",
     "text": "Ella opens up an envelope posted through her letterbox and inside she sees this code written in the card. What do the Hs stand for?",
-    "puzzle": "HBTY\nHBTY\nHBDC\nHBTY",
-    "puzzleSpoken": "H B T Y. H B T Y. H B D C. H B T Y.",
+    "puzzle": "HBTY\nHBTY\nHBDE\nHBTY",
+    "puzzleSpoken": "H B T Y. H B T Y. H B D E. H B T Y.",
     "input": "text",
     "answers": [
       "happy"

@@ -43,10 +43,14 @@ for (const n of new Set(names)) {
 }
 clips.set('lose', VT.loseLine());
 
+const manifestFile = path.join(outDir, 'manifest.json');
+let manifest = {};
+try { manifest = JSON.parse(fs.readFileSync(manifestFile, 'utf8')); } catch (e) { /* first run */ }
 let made = 0, skipped = 0, failed = 0;
 for (const [name, words] of clips) {
   const file = path.join(outDir, `${name}.mp3`);
-  if (!force && fs.existsSync(file) && fs.statSync(file).size > 0) { skipped += 1; continue; }
+  const same = manifest[name] === `${voice}|${rate}|${words}`; // a changed question, or a new voice, gets re-recorded
+  if (!force && same && fs.existsSync(file) && fs.statSync(file).size > 0) { skipped += 1; continue; }
   const r = spawnSync(cmd, ['--voice', voice, `--rate=${rate}`, '--text', words.replace(/\n/g, ' '), '--write-media', file], { encoding: 'utf8' });
   if (r.error && r.error.code === 'ENOENT') { console.error(`Can't find "${cmd}". Install it with:  pip3 install edge-tts`); process.exit(1); }
   if (r.status !== 0 || !fs.existsSync(file) || fs.statSync(file).size === 0) {
@@ -55,6 +59,8 @@ for (const [name, words] of clips) {
     console.error(`FAILED ${name}: ${(r.stderr || '').trim().split('\n').pop()}`);
     continue;
   }
+  manifest[name] = `${voice}|${rate}|${words}`;
+  fs.writeFileSync(manifestFile, JSON.stringify(manifest, null, 1));
   made += 1;
   console.log(`recorded ${name}`);
 }
