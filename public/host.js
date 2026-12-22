@@ -1,6 +1,7 @@
 (() => {
   const { esc, letters, avatar } = window.OPC;
   const A = window.OPCAudio;
+  const V = window.OPCVoice;
   const $app = document.getElementById('app');
   const $stage = document.getElementById('stage');
   const $unlock = document.getElementById('unlock');
@@ -32,7 +33,7 @@
     A.music.stop(0.3);
     A.sfx.riser(3.6);
     A.sfx.drumRoll(3.6);
-    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); render(); renderStage(); });
+    at(T_CORRECT, () => { seq.correct = true; seq.panel = true; seq.animateUntil = Date.now() + 2000; A.sfx.correct(); const a = answerSpoken(state); if (a) { V.stop(); V.say(`The answer is... ${a}.`); } render(); renderStage(); });
     seq.outIds.forEach((id, i) => at(T_FIRST_OUT + i * T_BETWEEN, () => extinguish(id)));
     const end = seq.outIds.length ? T_FIRST_OUT + (seq.outIds.length - 1) * T_BETWEEN + 1500 : T_CORRECT + 1800;
     at(end, finishSeq);
@@ -42,6 +43,8 @@
     if (!seq) return;
     seq.off.add(id);
     A.sfx.lightOut();
+    const gone = state.players.find((p) => p.id === id);
+    if (gone) V.say(`${gone.name} is out!`);
     const el = $stage.querySelector(`[data-pid="${id}"]`);
     if (el) el.classList.add('dying');
     renderStage();
@@ -62,6 +65,28 @@
     syncMusic();
     render();
     renderStage();
+  }
+
+  // ---------- spoken host ----------
+  const tierWords = (t) => (t === 1 ? 'The one percent question' : `The ${t} percent question`);
+  const clean = (t) => String(t || '').replace(/\?/g, ' question mark ').replace(/\s+/g, ' ').trim();
+  function speakQuestion(s) {
+    const q = s.question;
+    if (!q) return;
+    const parts = [`${tierWords(s.tier)} is...`, q.text];
+    if (q.puzzle) parts.push(clean(q.puzzle) + '.');
+    if (Array.isArray(q.options) && q.options.length && q.options.every((o) => typeof o === 'string') && !q.optionImages) {
+      parts.push(q.options.map((o, i) => `${"ABCDEFGH"[i]}, ${o}.`).join(' '));
+    }
+    V.stop();
+    V.say(parts.join('\n'));
+  }
+  function answerSpoken(s) {
+    const r = s.reveal, q = s.question;
+    if (!r) return '';
+    if (r.answerText) return r.answerText;
+    if (q && Array.isArray(q.options) && typeof q.options[r.correct] === 'string') return q.options[r.correct];
+    return '';
   }
 
   // ---------- music ----------
@@ -86,6 +111,13 @@
     endAt = Date.now() + s.endsInMs;
     if (prev && s.phase === 'lobby' && prev.phase === 'lobby' && prev.players.length < s.players.length) A.sfx.join();
     if (prev && prev.phase !== s.phase && s.phase === 'intro') A.sfx.start();
+    if (prev && s.phase === 'question' && (prev.phase !== 'question' || prev.roundNo !== s.roundNo)) speakQuestion(s);
+    else if (prev && prev.phase === 'question' && s.phase !== 'question') V.stop();
+    if (prev && prev.phase !== 'finished' && s.phase === 'finished') {
+      const w = (s.standings || []).filter((x) => x.survived).map((x) => x.name);
+      V.stop();
+      V.say(w.length ? `Congratulations ${w.join(' and ')}! You made it to the end.` : 'Nobody made it to the end. Better luck next time!');
+    }
     if (s.phase === 'reveal') {
       if (!seq || seq.round !== s.roundNo) {
         cancelSeq();
@@ -399,6 +431,7 @@
     if (e.key === 'f' || e.key === 'F') toggleFs();
     if (e.key === 'm' || e.key === 'M') toggleSfx();
     if (e.key === 'n' || e.key === 'N') toggleMusic();
+    if (e.key === 'v' || e.key === 'V') toggleVoice();
   });
 
   const $music = document.getElementById('music');
@@ -410,6 +443,10 @@
     if (document.fullscreenElement) document.exitFullscreen();
     else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
   }
+  const $voice = document.getElementById('voice');
+  function toggleVoice() { V.setOn(!V.isOn()); $voice.textContent = V.isOn() ? 'Voice on (V)' : 'Voice off (V)'; }
+  if (!V.supported) $voice.hidden = true;
+  $voice.addEventListener('click', toggleVoice);
   $music.addEventListener('click', toggleMusic);
   $mute.addEventListener('click', toggleSfx);
   $fs.addEventListener('click', toggleFs);
