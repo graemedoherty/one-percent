@@ -427,3 +427,9 @@ body.bigpic .rv .pair ~ .why { display: none; }
 /* Picture/word rebus: three square boxes in a row */
 .pair.trio .qimg, body.bigpic .q.visual .pair.trio .qimg, body.bigpic .rv .pair.trio .qimg { aspect-ratio: 1 / 1; }
 .pair.trio .qimg img { object-fit: cover; }
+
+.puzzle { white-space: pre-line; }
+.q .puzzle.multi { font-size: 3.5rem; line-height: 1.04; min-height: 0; }
+.rv .puzzle.multi { font-size: 1.9rem; line-height: 1.05; }
+.q.puzzled:has(.puzzle.multi) .qtext { font-size: 1.7rem; padding: .5rem 1.2rem; }
+.q .puzzle.multi { font-size: 3.1rem; padding: .5rem 1.5rem; }
