@@ -60,8 +60,6 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.static(PUBLIC, { index: false }));
 app.get('/api/family', (req, res) => res.json(readFamily()));
-// Optional: save a screenshot of your Wi-Fi's share QR as wifi-qr.png in the project folder (it is not committed).
-app.get('/wifi-qr.png', (req, res) => res.sendFile(path.join(__dirname, 'wifi-qr.png'), (err) => { if (err) res.sendStatus(404); }));
 app.use('/voice', express.static(path.join(__dirname, 'voice')));
 app.use('/qimg', express.static(path.join(__dirname, 'questions', 'img')));
 app.get('/favicon.ico', (req, res) => res.sendStatus(204));
