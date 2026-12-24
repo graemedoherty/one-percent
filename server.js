@@ -182,7 +182,8 @@ QRCode.toDataURL(joinUrl, { margin: 0, width: 480, color: { dark: '#ffffffee', l
   .catch((e) => console.error('QR code failed:', e.message))
   .finally(() => {
     server.listen(PORT, '0.0.0.0', () => {
-      console.log('\n  The Family 1% Club is running\n');
+      console.log(require('./lib/banner').banner());
+      console.log('  The Family 1% Club is running\n');
       console.log(`  Host screen (open on this Mac):  http://localhost:${PORT}/host`);
       console.log(`  Phones join at:                  ${joinUrl}`);
       console.log(`  Questions loaded: ${questions.length}\n`);
