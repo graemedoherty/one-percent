@@ -265,18 +265,30 @@
   }
 
   function finishedView() {
-    const s = state;
-    const rows = s.standings || [];
+    const rows = (state && state.standings) || [];
     const winners = rows.filter((p) => p.rank === 1 && p.survived);
-    const title = winners.length === 1 ? `${esc(winners[0].name)} ${/ & |, /.test(winners[0].name) ? 'win' : 'wins'}` : winners.length > 1 ? 'We have a tie' : 'Nobody survived';
-    const sub = winners.length ? 'Last one standing.' : 'The 1% wins this time. Better luck next time.';
-    return `
+    const others = rows.filter((p) => !(p.rank === 1 && p.survived));
+    const outChips = others.map((p) => `<span class="chip"><span class="rowav">${avatar(p.avatar)}</span><b>${esc(p.name)}</b><i>${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</i></span>`).join('');
+    if (!winners.length) {
+      return `
       <section class="fin">
-        <h1>${title}</h1>
-        <p class="sub">${sub}</p>
-        <ol class="board">
-          ${rows.map((p) => `<li class="${p.rank === 1 && p.survived ? 'first' : ''}"><span class="rank">${p.rank}</span><span class="rowav">${avatar(p.avatar)}</span><span class="grow">${esc(p.name)}</span><span class="meta dim">${p.survived ? 'Survived' : `Out in round ${p.outRound}${p.stake ? ' &middot; kept the stake' : ''}`}</span></li>`).join('')}
-        </ol>
+        <h1>Nobody survived</h1>
+        <p class="sub">The 1% wins this time. Better luck next time.</p>
+        <div class="alsoran">${outChips}</div>
+        <div><button class="go" data-act="reset">Play again</button><span class="kbd">Space</span></div>
+      </section>`;
+    }
+    const many = winners.length > 1;
+    const size = winners.length === 1 ? 'one' : winners.length === 2 ? 'two' : 'many';
+    const faces = winners.map((w) => `<figure class="champ"><div class="frame">${avatar(w.avatar)}</div><figcaption>${esc(w.name)}</figcaption></figure>`).join('');
+    return `
+      <section class="fin win">
+        <div class="burst"></div>
+        <p class="congrats gold">Congratulations!</p>
+        <div class="champs ${size}">${faces}</div>
+        <p class="crown">${many ? 'Winners' : 'Winner'} of the <b>Annual Doherty Family 1% Club Quiz</b></p>
+        <p class="sub">${many ? 'You made it all the way down to the 1%.' : 'You made it all the way down to the 1%.'}</p>
+        ${outChips ? `<div class="alsoran">${outChips}</div>` : ''}
         <div><button class="go" data-act="reset">Play again</button><span class="kbd">Space</span></div>
       </section>`;
   }
@@ -292,11 +304,26 @@
     }
   }
 
+  // flashing bulbs and confetti for the winners' screen (built once; shown by CSS only on body.win)
+  (function buildCelebration() {
+    const lights = document.createElement('div');
+    lights.className = 'celebrate';
+    const bulbs = (cls) => `<div class="bulbs ${cls}">${Array.from({ length: 36 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`;
+    const colours = ['#ffd75e', '#ff5a4d', '#ffffff', '#5ad1ff', '#9dff7a', '#ff8fd8'];
+    const confetti = Array.from({ length: 70 }, () => {
+      const left = Math.random() * 100, delay = Math.random() * 6, dur = 4 + Math.random() * 5, w = 8 + Math.random() * 8;
+      return `<s style="left:${left.toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * 1.6).toFixed(0)}px;background:${colours[Math.floor(Math.random() * colours.length)]};animation-delay:-${delay.toFixed(1)}s;animation-duration:${dur.toFixed(1)}s"></s>`;
+    }).join('');
+    lights.innerHTML = `${bulbs('top')}${bulbs('bottom')}<div class="confetti">${confetti}</div>`;
+    document.body.appendChild(lights);
+  })();
+
   function render() {
     const html = view();
     if (html === lastKey) return;
     lastKey = html;
     document.body.dataset.phase = state ? state.phase : 'lobby';
+    document.body.classList.toggle('win', !!(state && state.phase === 'finished' && (state.standings || []).some((p) => p.survived)));
     document.body.classList.toggle('bigpic', !!(state && state.question && state.question.big && (state.phase === 'question' || state.phase === 'reveal')));
     const hb = document.getElementById('howbtn'); if (hb) hb.hidden = !!state && state.phase !== 'lobby';
     const dl = document.getElementById('demolink'); if (dl) dl.hidden = !!state && state.phase !== 'lobby';
