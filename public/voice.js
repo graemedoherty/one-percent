@@ -41,8 +41,10 @@ window.OPCVoice = (() => {
       const a = new Audio(item.url);
       item.audio = a;
       a.onended = finish;
-      a.onerror = () => { if (my === token) browserSay(item.text, finish); };
-      a.play().catch(() => { if (my === token) browserSay(item.text, finish); });
+      let fell = false;
+      const fallback = () => { if (fell || my !== token) return; fell = true; browserSay(item.text, finish); }; // a missing clip fires both error and play-rejection: speak once
+      a.onerror = fallback;
+      a.play().catch(fallback);
     } else browserSay(item.text, finish);
   }
 

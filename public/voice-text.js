@@ -6,7 +6,7 @@
 
   function questionText(tier, q) {
     const parts = [`${tierWords(tier)} is...`, q.text];
-    if (q.puzzle && q.puzzleSpoken !== false) parts.push(clean(q.puzzleSpoken || q.puzzle) + '.');
+    if (q.puzzle && q.speakPuzzle) parts.push(clean(q.puzzleSpoken || q.puzzle) + '.'); // the clue is only read for questions that ask for it
     if (Array.isArray(q.options) && q.options.length && q.options.every((o) => typeof o === 'string') && !q.optionImages) {
       parts.push(q.options.map((o, i) => `${'ABCDEFGH'[i]}, ${o}.`).join(' '));
     }
@@ -21,10 +21,22 @@
   }
   const answerLine = (a) => `The answer is... ${a}.`;
   const outLine = (name) => `${name} is out!`;
-  const winLine = (names) => `Congratulations ${names.join(' and ')}! You made it to the end.`;
+  // The winners' line is stitched from short clips: intro, each name, 'and', outro.
+  const splitNames = (names) => names.flatMap((n) => String(n).split(/\s*(?:&|,| and )\s*/)).map((n) => n.trim()).filter(Boolean);
+  function winParts(names) {
+    const list = splitNames(names);
+    const parts = [{ key: 'win-intro', text: 'Congratulations,' }];
+    list.forEach((n, i) => {
+      if (list.length > 1 && i === list.length - 1) parts.push({ key: 'win-and', text: 'and' });
+      parts.push({ key: `name-${slug(n)}`, text: n });
+    });
+    parts.push(list.length > 1 ? { key: 'win-outro-many', text: 'you are the Doherty Family 1% Quiz show winners.' } : { key: 'win-outro-one', text: 'you are the Doherty Family 1% Quiz show winner.' });
+    return parts;
+  }
+  const winLine = (names) => winParts(names).map((p) => p.text).join(' ');
   const loseLine = () => 'Nobody made it to the end. Better luck next time!';
 
-  const api = { tierWords, clean, slug, questionText, answerWords, answerLine, outLine, winLine, loseLine };
+  const api = { tierWords, clean, slug, questionText, answerWords, answerLine, outLine, winLine, winParts, splitNames, loseLine };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.OPCVoiceText = api;
 })(typeof window !== 'undefined' ? window : globalThis);
