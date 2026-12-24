@@ -521,3 +521,16 @@ body.win[data-phase="finished"] .celebrate { display: block; }
 .fin.win .sub { font-size: 1.05rem; }
 .fin.win .burst { top: 36%; width: 38rem; height: 38rem; margin: -19rem 0 0 -19rem; }
 .fin.win .go { margin-top: .3rem; }
+
+/* winners: more than two share the stage */
+.champs { flex-wrap: wrap; row-gap: 1rem; }
+.champs.few .frame { width: 9.5rem; height: 9.5rem; }
+.champs.few figcaption { font-size: 2rem; }
+.champs.many .frame { width: 7.5rem; height: 7.5rem; }
+.champs.many figcaption { font-size: 1.5rem; }
+.champs.lots { gap: 1.2rem; }
+.champs.lots .frame { width: 6rem; height: 6rem; border-width: 4px; }
+.champs.lots figcaption { font-size: 1.2rem; }
+.champs.few { gap: 1.4rem; flex-wrap: nowrap; }
+.champs.few .frame { width: 8.4rem; height: 8.4rem; }
+.champs.few figcaption { font-size: 1.8rem; }

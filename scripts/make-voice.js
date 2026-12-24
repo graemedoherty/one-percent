@@ -39,8 +39,9 @@ try { names = JSON.parse(fs.readFileSync(path.join(root, 'family.json'), 'utf8')
 names.push(...String(opt('names', '')).split(',').map((s) => s.trim()).filter(Boolean));
 for (const n of new Set(names)) {
   clips.set(`out-${VT.slug(n)}`, VT.outLine(n));
-  clips.set(`win-${VT.slug(n)}`, VT.winLine([n]));
 }
+for (const n of new Set(VT.splitNames(names))) clips.set(`name-${VT.slug(n)}`, n);
+for (const p of [...VT.winParts(['A']), ...VT.winParts(['A', 'B'])]) if (!p.key.startsWith('name-')) clips.set(p.key, p.text);
 clips.set('lose', VT.loseLine());
 
 const manifestFile = path.join(outDir, 'manifest.json');

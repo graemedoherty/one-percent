@@ -157,7 +157,8 @@
       "DRAW"
     ],
     "answer": 2,
-    "explanation": "The first letter of every word goes forward one place in the alphabet and the last letter goes back one: ABUZZ, BREEZY, COMPLEX, then DRAW."
+    "explanation": "The first letter of every word goes forward one place in the alphabet and the last letter goes back one: ABUZZ, BREEZY, COMPLEX, then DRAW.",
+    "speakPuzzle": true
   },
   {
     "id": "fam-10-happy",
@@ -167,7 +168,6 @@
     "kind": "code",
     "text": "Ella opens up an envelope posted through her letterbox and inside she sees this code written in the card. What do the Hs stand for?",
     "puzzle": "HBTY\nHBTY\nHBDE\nHBTY",
-    "puzzleSpoken": "H B T Y. H B T Y. H B D E. H B T Y.",
     "input": "text",
     "answers": [
       "happy"

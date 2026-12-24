@@ -113,7 +113,7 @@
     if (prev && prev.phase !== 'finished' && s.phase === 'finished') {
       const w = (s.standings || []).filter((x) => x.survived).map((x) => x.name);
       V.stop();
-      if (w.length) V.say(VT.winLine(w), clip(`win-${w.map(VT.slug).join('-')}`));
+      if (w.length) VT.winParts(w).forEach((p) => V.say(p.text, clip(p.key)));
       else V.say(VT.loseLine(), clip('lose'));
     }
     if (s.phase === 'reveal') {
@@ -266,8 +266,8 @@
 
   function finishedView() {
     const rows = (state && state.standings) || [];
-    const winners = rows.filter((p) => p.rank === 1 && p.survived);
-    const others = rows.filter((p) => !(p.rank === 1 && p.survived));
+    const winners = rows.filter((p) => p.survived);
+    const others = rows.filter((p) => !p.survived);
     const outChips = others.map((p) => `<span class="chip"><span class="rowav">${avatar(p.avatar)}</span><b>${esc(p.name)}</b><i>${p.survived ? 'Survived' : `Out in round ${p.outRound}`}</i></span>`).join('');
     if (!winners.length) {
       return `
@@ -279,7 +279,7 @@
       </section>`;
     }
     const many = winners.length > 1;
-    const size = winners.length === 1 ? 'one' : winners.length === 2 ? 'two' : 'many';
+    const size = winners.length === 1 ? 'one' : winners.length === 2 ? 'two' : winners.length <= 4 ? 'few' : winners.length <= 6 ? 'many' : 'lots';
     const faces = winners.map((w) => `<figure class="champ"><div class="frame">${avatar(w.avatar)}</div><figcaption>${esc(w.name)}</figcaption></figure>`).join('');
     return `
       <section class="fin win">
