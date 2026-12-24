@@ -460,3 +460,64 @@ body.bigpic .rv .pair ~ .why { display: none; }
 .howbtn.howtl { position: fixed; top: 1rem; left: 1.4rem; z-index: 30; font-size: 1.1rem; padding: .45rem 1.3rem; }
 .howbtn.howtl[hidden] { display: none; }
 body.bigpic .qtext.long { font-size: 1.2rem !important; line-height: 1.25; padding: .3rem 1rem; }
+
+/* ======================= Winners' screen ======================= */
+body.win[data-phase="finished"] .backdrop { background: #050203 url(/img/host.png) right calc(var(--u) * -110) center / auto 104% no-repeat; }
+body.win[data-phase="finished"] .backdrop .lights, body.win[data-phase="finished"] .backdrop .s, body.win[data-phase="finished"] .backdrop .floor { display: none; }
+body.win[data-phase="finished"] .backdrop::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, #050203 0%, rgba(5,2,3,.9) 38%, rgba(5,2,3,.4) 58%, rgba(5,2,3,0) 74%),
+    linear-gradient(0deg, #050203 0%, rgba(5,2,3,.75) 12%, rgba(5,2,3,0) 30%); }
+body.win .stage { display: none; }
+
+.fin.win { position: relative; width: 66%; margin-right: auto; align-items: center; gap: .55rem; padding-top: 3.2rem; z-index: 2; }
+.fin.win .burst { position: absolute; left: 50%; top: 42%; width: 46rem; height: 46rem; margin: -23rem 0 0 -23rem; z-index: -1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 205, 80, .38) 0 7deg, rgba(255, 205, 80, 0) 7deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%);
+  animation: spin 24s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.congrats { font: 900 4.6rem/1 var(--display); margin: 0; letter-spacing: .02em; animation: pop .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes pop { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.champs { display: flex; gap: 2rem; justify-content: center; align-items: flex-end; margin: .4rem 0; }
+.champ { margin: 0; text-align: center; animation: pop 1s .25s cubic-bezier(.2, 1.4, .4, 1) both; }
+.champ .frame { border-radius: 1.6rem; overflow: hidden; border: 6px solid #ffd75e; background: #000;
+  box-shadow: 0 0 0 4px #7b4709, 0 0 50px 12px rgba(255, 205, 80, .7); animation: glow 1.4s ease-in-out infinite alternate; }
+.champ .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.champ .frame .team { display: flex; width: 100%; height: 100%; }
+.champ .frame .team img { flex: 1 1 0; min-width: 0; }
+.champs.one .frame { width: 19rem; height: 19rem; }
+.champs.two .frame { width: 15rem; height: 15rem; }
+.champs.many .frame { width: 11.5rem; height: 11.5rem; }
+.champ figcaption { font: 900 3.4rem/1.1 var(--display); color: #fff; margin-top: .6rem; text-shadow: 0 0 22px rgba(255, 205, 80, .85), 0 4px 0 #000; }
+.champs.many figcaption { font-size: 2.2rem; }
+@keyframes glow { from { box-shadow: 0 0 0 4px #7b4709, 0 0 30px 6px rgba(255, 205, 80, .5); } to { box-shadow: 0 0 0 4px #7b4709, 0 0 70px 22px rgba(255, 215, 120, .95); } }
+.fin.win .crown { margin: .2rem 0 0; font-size: 1.7rem; color: #fff; }
+.fin.win .crown b { color: #ffd75e; }
+.fin.win .sub { margin: 0; font-size: 1.25rem; }
+.alsoran { display: flex; flex-wrap: wrap; gap: .5rem .7rem; justify-content: center; max-width: 56rem; margin: .6rem 0 .2rem; }
+.chip { display: inline-flex; align-items: center; gap: .5rem; background: rgba(0, 0, 0, .55); border: 1px solid rgba(233, 162, 59, .35); border-radius: 999px; padding: .2rem .9rem .2rem .25rem; font-size: 1rem; }
+.chip i { font-style: normal; color: #b9c4ee; font-size: .85rem; }
+.chip .rowav { width: 2rem; height: 2rem; }
+.chip .rowav img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+/* flashing bulbs + confetti, only on the winners' screen */
+.celebrate { position: fixed; inset: 0; z-index: 1; pointer-events: none; display: none; overflow: hidden; }
+body.win[data-phase="finished"] .celebrate { display: block; }
+.bulbs { position: absolute; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 1.2rem; }
+.bulbs.top { top: .7rem; } .bulbs.bottom { bottom: .7rem; }
+.bulbs i { width: 1.15rem; height: 1.15rem; border-radius: 50%; background: #ffe9a0; box-shadow: 0 0 14px 5px rgba(255, 215, 110, .9); animation: blink .8s steps(1) infinite; }
+.bulbs i:nth-child(even) { animation-delay: .4s; }
+@keyframes blink { 0% { opacity: 1; } 50% { opacity: .15; box-shadow: none; } }
+.confetti s { position: absolute; top: -3rem; border-radius: 2px; opacity: .9; animation: fall linear infinite; }
+@keyframes fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(115vh) rotate(720deg); } }
+@media (prefers-reduced-motion: reduce) { .bulbs i, .confetti s, .fin.win .burst, .champ .frame { animation: none; } }
+.fin.win { padding-top: 2.6rem; gap: .35rem; }
+.congrats { font-size: 3.4rem; }
+.champs.one .frame { width: 14.5rem; height: 14.5rem; }
+.champs.two .frame { width: 12rem; height: 12rem; }
+.champs.many .frame { width: 9.5rem; height: 9.5rem; }
+.champ figcaption { font-size: 2.8rem; margin-top: .35rem; }
+.champs.many figcaption { font-size: 1.8rem; }
+.fin.win .crown { font-size: 1.35rem; }
+.fin.win .sub { font-size: 1.05rem; }
+.fin.win .burst { top: 36%; width: 38rem; height: 38rem; margin: -19rem 0 0 -19rem; }
+.fin.win .go { margin-top: .3rem; }
