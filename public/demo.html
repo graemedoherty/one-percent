@@ -32,9 +32,10 @@
     <button data-preset="allwin">Everyone to the end</button>
     <button data-preset="two">Two reach the 1%</button>
     <button data-preset="random">Random</button>
+    <button data-preset="dispute">Dispute on round 1</button>
   </div>
   <table>
-    <thead><tr><th>Contestant</th><th>Gets one wrong in</th><th>Plays pass in</th></tr></thead>
+    <thead><tr><th>Contestant</th><th>Gets one wrong in</th><th>Plays pass in</th><th>Disputes</th></tr></thead>
     <tbody id="rows"></tbody>
   </table>
   <div class="row">
@@ -55,13 +56,16 @@
   rowsEl.innerHTML = fam.map((f, i) => `
     <tr data-i="${i}"><td><img src="${f.url}" alt=""> ${f.name || f.id}</td>
       <td><select class="out">${roundOpts('Never (to the end)', 'Round')}</select></td>
-      <td><select class="pass"><option value="0">Never</option>${Array.from({ length: 9 }, (_, k) => `<option value="${k + 1}">Round ${k + 1}</option>`).join('')}</select></td></tr>`).join('');
-  const set = (outs, passes) => [...rowsEl.children].forEach((tr, i) => {
+      <td><select class="pass"><option value="0">Never</option>${Array.from({ length: 9 }, (_, k) => `<option value="${k + 1}">Round ${k + 1}</option>`).join('')}</select></td>
+      <td><input type="checkbox" class="dispute" title="If knocked out on a typed answer, press Dispute and wait for the host"></td></tr>`).join('');
+  const set = (outs, passes, disputers) => [...rowsEl.children].forEach((tr, i) => {
+    tr.querySelector('.dispute').checked = (disputers || []).includes(i);
     tr.querySelector('.out').value = String(outs[i] ?? 0);
     tr.querySelector('.pass').value = String((passes || [])[i] ?? 0);
   });
   const presets = {
-    stagger: () => set([2, 3, 4, 5, 6, 8, 10, 0], [0, 0, 3, 0, 0, 0, 0, 0]),
+    stagger: () => set([2, 3, 4, 5, 6, 8, 10, 0], [0, 0, 3, 0, 0, 0, 0, 0], [0]),
+    dispute: () => set([1, 0, 0, 0, 0, 0, 0, 0], [], [0]),
     allwin: () => set([], []),
     two: () => set([1, 2, 3, 4, 5, 6, 0, 0], [0, 0, 0, 0, 0, 0, 4, 0]),
     random: () => set(fam.map(() => (Math.random() < .3 ? 0 : 1 + Math.floor(Math.random() * 10))), fam.map(() => (Math.random() < .4 ? 1 + Math.floor(Math.random() * 9) : 0))),
@@ -73,7 +77,7 @@
   document.getElementById('run').addEventListener('click', () => {
     const players = [...rowsEl.children].map((tr, i) => ({
       name: fam[i].name || fam[i].id, url: fam[i].url,
-      goesOutIn: Number(tr.querySelector('.out').value), passRound: Number(tr.querySelector('.pass').value),
+      goesOutIn: Number(tr.querySelector('.out').value), passRound: Number(tr.querySelector('.pass').value), disputes: tr.querySelector('.dispute').checked,
     }));
     socket.emit('demoStart', { players, speed: document.getElementById('speed').value }, (res) => {
       if (res && res.ok === false) { msg.className = 'err'; msg.textContent = res.error; return; }
