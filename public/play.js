@@ -205,6 +205,7 @@
     return `
       <header class="qhead"><span>Question ${state.roundNo} of ${state.totalRounds}</span></header>
       <div class="verdict ${tone}"><h1>${head}</h1>${sub ? `<p>${sub}</p>` : ''}</div>
+      ${disputeBlock()}
       <h2 class="qtext">${esc(q.text)}</h2>
       ${puzzleBox(q)}
       ${picture(q, true)}
@@ -226,6 +227,14 @@
         <span class="dim">${r.correctCount} of ${r.participants} of you did.</span></p>
       </div>
       ${endNote}`;
+  }
+
+  // Knocked out on a typed answer? Ask the host to look again. The game waits for the host's verdict.
+  function disputeBlock() {
+    if (state.dispute === 'pending') return '<p class="chip dispute-note">Dispute sent. Waiting for the host to decide.</p>';
+    if (state.dispute === 'rejected') return '<p class="chip dispute-note">The host looked again and the answer stands.</p>';
+    if (state.canDispute) return '<button class="btn dispute" data-act="dispute">I think my answer was right (Dispute)</button>';
+    return '';
   }
 
   function finishedView() {
@@ -311,6 +320,7 @@
     if (!el || el.disabled) return;
     const act = el.dataset.act;
     if (act === 'pick') socket.emit('answer', Number(el.dataset.i));
+    if (act === 'dispute') socket.emit('dispute');
     if (act === 'pass') { if (window.confirm('Use your one pass on this question?')) socket.emit('pass'); }
     if (act === 'lock') { socket.emit('lock'); if (navigator.vibrate) navigator.vibrate(30); }
     if (act === 'rejoin') { kicked = false; joinError = ''; render(); }

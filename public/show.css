@@ -534,3 +534,14 @@ body.win[data-phase="finished"] .celebrate { display: block; }
 .champs.few { gap: 1.4rem; flex-wrap: nowrap; }
 .champs.few .frame { width: 8.4rem; height: 8.4rem; }
 .champs.few figcaption { font-size: 1.8rem; }
+
+/* Disputes: knocked-out players ask the host to look again. A card over the pictures keeps the answer bar in view. */
+.disputes { position: fixed; z-index: 40; left: 50%; top: 27%; transform: translateX(-50%); width: min(58rem, 86vw); display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.6rem 2rem; border: 3px solid #d4af37; border-radius: 1.2rem; background: rgba(8,6,2,.95); box-shadow: 0 0 60px rgba(212,175,55,.45), 0 0 0 100vmax rgba(0,0,0,.35); }
+.disputes .small { color: #f3d36b; font-size: 1.1rem; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; }
+.dispute { display: flex; align-items: center; justify-content: space-between; gap: 1.6rem; width: 100%; font-size: 1.7rem; }
+.dispute .who { flex: 1 1 auto; }
+.dispute .who img { width: 1.6em; height: 1.6em; border-radius: 50%; object-fit: cover; vertical-align: middle; }
+.dispute button { font: inherit; font-size: 1.4rem; font-weight: 800; padding: .5rem 1.6rem; border-radius: .6rem; border: 0; cursor: pointer; pointer-events: auto; }
+.dispute .ok { background: #2fbf71; color: #04200f; }
+.dispute .no { background: #e5484d; color: #fff; }
+.go:disabled { opacity: .55; cursor: not-allowed; }

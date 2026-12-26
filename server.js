@@ -100,10 +100,11 @@ hostNs.on('connection', (socket) => {
   socket.emit('state', game.hostState());
   const reply = (ack, result) => { if (typeof ack === 'function') ack(result || { ok: true }); };
   socket.on('start', (_, ack) => reply(ack, game.start()));
-  socket.on('next', (_, ack) => { game.next(); reply(ack); });
+  socket.on('next', (_, ack) => reply(ack, game.next()));
   socket.on('reveal', (_, ack) => { game.forceReveal(); reply(ack); });
   socket.on('skipIntro', (_, ack) => { game.skipIntro(); reply(ack); });
   socket.on('reinstate', (id, ack) => { game.reinstate(id); reply(ack); });
+  socket.on('resolveDispute', (d, ack) => { game.resolveDispute(String(d && d.id), !!(d && d.accept)); reply(ack); });
   socket.on('revealDone', () => game.revealDone());
   socket.on('reset', (_, ack) => { autoplay.stop('Stopped'); game.reset(); reply(ack); });
   socket.on('demoStart', (cfg, ack) => reply(ack, autoplay.start(cfg)));
@@ -140,6 +141,7 @@ playNs.on('connection', (socket) => {
   });
   socket.on('answer', (choice) => { if (socket.data.token) game.select(socket.data.token, choice); });
   socket.on('pass', () => { if (socket.data.token) game.usePass(socket.data.token); });
+  socket.on('dispute', () => { if (socket.data.token) game.dispute(socket.data.token); });
   socket.on('lock', (text) => { if (socket.data.token) game.lock(socket.data.token, text); });
   socket.on('disconnect', () => {
     const t = socket.data.token;

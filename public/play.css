@@ -162,3 +162,6 @@
 .trio img { flex: 1 1 0; min-width: 0; width: 33%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
 
 .puzzle { white-space: pre-line; }
+
+.btn.dispute { margin-top: 1rem; background: transparent; border: 2px solid currentColor; }
+.dispute-note { margin-top: 1rem; }
